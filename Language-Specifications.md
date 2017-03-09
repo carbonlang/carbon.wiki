@@ -44,7 +44,7 @@ const_ptr
 
 const int x;  
 const int ptr x;  
-int const_ptr x;
+int const_ptr x;  
 const int const_ptr x;  
 
 ### Alias
