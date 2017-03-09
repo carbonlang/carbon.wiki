@@ -51,7 +51,25 @@ const int const_ptr x;
 
 alias int ptr x;
 
-### 
+### Composite datatypes
 
+array = []  
+
+struct = struct (on pass by value copy the values) & access using . & ->  
+
+string  
+
+enum = week.sunday  
+enum raw values ?  
+case ?  
+
+### Generic / Void values
+
+generic ptr x;
+
+### Custom datatype
+
+type int int64;  
+typedef ?
 
 
