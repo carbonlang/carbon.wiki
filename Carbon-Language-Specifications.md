@@ -1,0 +1,57 @@
+### Globals
+
+Prefix to access global variables - $
+
+### Preprocessor
+
+Prefix to use preprocessor directives - #
+
+### Basic datatypes
+
+(u)char  
+bool  
+(u)int(8|16|32|64)  
+float  
+double  
+utf8  
+
+short|long ?
+
+### Pointers
+
+Address of - @  
+Pointer dereference - *  
+
+int ptr a;  
+int ptr a[10];  
+(int ptr) a[10];  
+
+### Functions
+
+func f1(p1, p2) -> (r1, r2) {  
+}  
+
+Function type = (p1, p2) -> (r1, r2)
+
+Function pointer = (p1, p2) -> (r1, r2) ptr z;
+
+Array of function pointers = (p1, p2) -> (r1, r2) ptr z[];
+
+### Constants / Final / Readonly
+
+const  
+const_ptr
+
+const int x;  
+const int ptr x;  
+int const_ptr x;
+const int const_ptr x;  
+
+### Alias
+
+alias int ptr x;
+
+### 
+
+
+
