@@ -13,23 +13,23 @@ bool
 (u)int(8|16|32|64)  
 float  
 double  
-utf8  
+utf8
 
 short|long ?
 
 ### Pointers
 
 Address of - @  
-Pointer dereference - *  
+Pointer dereference - *
 
 int ptr a;  
 int ptr a[10];  
-(int ptr) a[10];  
+(int ptr) a[10];
 
 ### Functions
 
 func f1(p1, p2) -> (r1, r2) {  
-}  
+}
 
 Function type = (p1, p2) -> (r1, r2)
 
@@ -45,7 +45,7 @@ const_ptr
 const int x;  
 const int ptr x;  
 int const_ptr x;  
-const int const_ptr x;  
+const int const_ptr x;
 
 ### Alias
 
@@ -61,7 +61,7 @@ string
 
 enum = week.sunday  
 enum raw values ?  
-case ?  
+case ?
 
 ### Generic / Void values
 
@@ -88,7 +88,7 @@ shorthand x := 10 ??
 if __ {  
 }  
 if simple-statement; __ {  
-} else ...  
+} else ...
 
 ### Switch statements
 
@@ -138,7 +138,7 @@ label1: statements...
 
 ### Operators
 
-x++
+x++  
 x--
 
 ### Built-in functions
