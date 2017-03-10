@@ -53,11 +53,11 @@ alias int ptr x;
 
 ### Composite datatypes
 
-array = []  
+array = []
 
-struct = struct (on pass by value copy the values) & access using . & ->  
+struct = struct (on pass by value copy the values) & access using . & ->
 
-string  
+string
 
 enum = week.sunday  
 enum raw values ?  
@@ -79,7 +79,7 @@ typedef ?
 x = 5;  
 x, y = f();  
 x, y = 3, 4;  
-_ = f(); // blank, ignore  
+_ = f(); // blank, ignore
 
 shorthand x := 10 ??
 
@@ -96,7 +96,7 @@ switch simple-statement; __ {
 case 1, 2, 3 :  
 case i < 10 :  
 default :  
-}  
+}
 
 switch { // true  
 }
