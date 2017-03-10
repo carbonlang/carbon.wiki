@@ -138,8 +138,16 @@ label1: statements...
 
 ### Operators
 
-x++  
-x--
+Arithmetic operators : +, -, *, /, %  
+Bitwise operators : & (AND), | (OR), ^ (XOR), &^ (AND-NOT)  
+Shift operators : << , >>
+String concatenation : a + b, a += b  
+Comparison operators : ==, !=, <, >, <=, >=  
+Logical operators : && (AND), || (OR),  ^ (NOT)  
+Address of : @  
+Pointer to : *  
+Increament / Decrement : i++, i--  
+Type conversion : (new-type)x / newtype(x) ???
 
 ### Built-in functions
 
