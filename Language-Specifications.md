@@ -72,4 +72,76 @@ generic ptr x;
 type int int64;  
 typedef ?
 
+# Statements
+
+### Assignments
+
+x = 5;  
+x, y = f();  
+x, y = 3, 4;  
+_ = f(); // blank, ignore  
+
+shorthand x := 10 ??
+
+### If statements
+
+if __ {  
+}  
+if simple-statement; __ {
+} else ...  
+
+### Switch statements
+
+switch simple-statement; __ {
+case 1, 2, 3 :  
+case i < 10 :  
+default :  
+}
+
+switch { // true  
+}
+
+### For loop
+
+for {  
+}  
+for a < b {  
+}  
+for int i = 0; i < 10; i++ {  
+}
+for key, value = range 1..10 {  
+}  
+for value, counter = range arr {  
+}
+
+### Return
+
+return  
+return x, y
+return // if named parameters for result
+
+### Other statements
+
+break <label>  
+continue <label>  
+goto <label>  
+fallthough
+
+### Defer
+
+defer {  
+}
+
+### Label
+
+label1: statements...
+
+### Operators
+
+x++
+x--
+
+### Built-in functions
+
+len()
 
