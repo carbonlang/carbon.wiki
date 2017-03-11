@@ -14,6 +14,7 @@ bool
 float  
 double  
 utf8
+auto
 
 short|long ?
 
@@ -153,3 +154,36 @@ Type conversion : (new-type)x / newtype(x) ???
 
 len()
 
+### Namespace / Modules
+
+module <...> // file level
+
+module <...> {  
+}
+
+module <...> {  // nested module
+  module <...> {  
+  }  
+}
+
+module linux.fs.ext4 // nested module
+
+ren/use module <old name> // full include within current namespace  
+ren/use module <old name> as <new name>
+
+include "..."  // include file  
+include <...>
+
+
+
+
+
+
+
+### Pending
+
+overload operators / functions / modules  
+templates  
+generics  
+type methods + method chaining  
+swift try? try!
