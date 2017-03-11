@@ -161,7 +161,7 @@ module <...> // file level
 module <...> {  
 }
 
-module <...> {  // nested module
+module <...> {  // nested module  
   module <...> {  
   }  
 }
