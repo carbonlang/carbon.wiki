@@ -186,4 +186,7 @@ overload operators / functions / modules
 templates  
 generics  
 type methods + method chaining  
-swift try? try!
+swift try? try!  
+go  
+anonymous functions  
+function as first class object
