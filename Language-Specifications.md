@@ -38,6 +38,11 @@ Function pointer = (p1, p2) -> (r1, r2) ptr z;
 
 Array of function pointers = (p1, p2) -> (r1, r2) ptr z[];
 
+Arguments  
+- Pass by value (default). Note arrays are not allowed as pass by values.
+- Pass by reference
+- Pass by alias. Prefix with & / inout / alias ?? Parameters should be prefix with @ (address of) so can be used interchangably with reference. func param(& int c, & float z,...). Just syntatic sugar.
+
 ### Constants / Final / Readonly
 
 const  
@@ -54,7 +59,7 @@ alias int ptr x;
 
 ### Composite datatypes
 
-array = []
+array = [] // arrays are not pointers
 
 struct = struct (on pass by value copy the values) & access using . & ->
 
@@ -174,7 +179,12 @@ ren/use module <old name> as <new name>
 include "..."  // include file  
 include <...>
 
+### Assembly
 
+asm {  
+}
+
+register prefix with %
 
 
 
