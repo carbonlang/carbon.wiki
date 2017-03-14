@@ -27,6 +27,8 @@ int ptr a;
 int ptr a[10];  
 (int ptr) a[10];
 
+No array and pointer jugad. Pointer to array != first element of the array - applicable in add / del. 
+
 ### Functions
 
 func f1(p1, p2) -> (r1, r2) {  
