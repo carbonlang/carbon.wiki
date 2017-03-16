@@ -203,4 +203,5 @@ go
 anonymous functions  
 function as first class object  
 Assembly and low level code  
-Nullable types
+Nullable types  
+Error handling
