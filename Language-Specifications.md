@@ -204,7 +204,13 @@ register prefix with %
 #error Prints error message on stderr.  
 #pragma Issues special commands to the compiler, using a standardized method.
 
+Stringize (#) Operator - converts a macro parameter into a string constant.  
+#define message_for(a, b) printf(#a " and " #b ": are friends!\n") => Someone and Noone: are friends!
 
+Token Pasting (##) Operator - It permits two separate tokens in the macro definition to be joined into a single token.  
+#define sayhello(n) printf ("times " #n " = %d", greet##n) -> printf ("times 50 = %d", greet50);
+
+Macro Continuation (\) Operator.
 
 ### Pending
 
