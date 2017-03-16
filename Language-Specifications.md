@@ -8,11 +8,16 @@ Prefix to use preprocessor directives - #
 
 ### Basic datatypes
 
-(u)char  
+(u)char - 8  
 bool  
+byte - 8  
+short - 16  
+int - 32  
 (u)int(8|16|32|64)  
-float  
-double  
+long - 64  
+float - 32  
+double - 64  
+decimal - 128  
 utf8
 auto
 
