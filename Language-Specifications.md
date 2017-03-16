@@ -38,7 +38,9 @@ Function type = (p1, p2) -> (r1, r2)
 
 Function pointer = (p1, p2) -> (r1, r2) ptr z;
 
-Array of function pointers = (p1, p2) -> (r1, r2) ptr z[];
+Pointer to array of function pointers = (p1, p2) -> (r1, r2) ptr z[];
+
+Array of function pointers = ((p1, p2) -> (r1, r2) ptr) z[];
 
 Arguments  
 - Pass by value (default). Note arrays are not allowed as pass by values.
