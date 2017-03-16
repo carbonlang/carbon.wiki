@@ -119,9 +119,7 @@ for a < b {
 }  
 for int i = 0; i < 10; i++ {  
 }  
-for key, value = range 1..10 {  
-}  
-for value, counter = range arr {  
+foreach <index>, <value> in <collection> { // collection = array, range  
 }
 
 ### Return
