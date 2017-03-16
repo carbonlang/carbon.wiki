@@ -119,7 +119,7 @@ for a < b {
 }  
 for int i = 0; i < 10; i++ {  
 }  
-foreach <index>, <value> in <collection> { // collection = array, range  
+foreach < index >, < value > in < collection > { // collection = array, range  
 }
 
 ### Return
@@ -130,9 +130,9 @@ return // if named parameters for result
 
 ### Other statements
 
-break <label>  
-continue <label>  
-goto <label>  
+break < label >  
+continue < label >  
+goto < label >  
 fallthough
 
 ### Defer
@@ -148,9 +148,9 @@ label1: statements...
 
 Arithmetic operators : +, -, *, /, %  
 Bitwise operators : & (AND), | (OR), ^ (XOR), &^ (AND-NOT)  
-Shift operators : << , >>
+Shift operators : \<\< , \>\>
 String concatenation : a + b, a += b  
-Comparison operators : ==, !=, <, >, <=, >=  
+Comparison operators : ==, !=, \<, \>, \<=, \>=  
 Logical operators : && (AND), || (OR),  ^ (NOT)  
 Address of : @  
 Pointer to : *  
@@ -163,23 +163,23 @@ len()
 
 ### Namespace / Modules
 
-module <...> // file level
+module < ... > // file level
 
-module <...> {  
+module < ... > {  
 }
 
-module <...> {  // nested module  
-  module <...> {  
+module < ... > {  // nested module  
+  module < ... > {  
   }  
 }
 
 module linux.fs.ext4 // nested module
 
-ren/use module <old name> // full include within current namespace  
-ren/use module <old name> as <new name>
+ren/use module < old name > // full include within current namespace  
+ren/use module < old name > as < new name >
 
 include "..."  // include file  
-include <...>
+include < ... >
 
 ### Assembly
 
