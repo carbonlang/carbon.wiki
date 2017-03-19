@@ -32,7 +32,25 @@ int ptr a;
 int ptr a[10];  
 (int ptr) a[10];
 
-No array and pointer jugad. Pointer to array != first element of the array - applicable in add / del. 
+No array and pointer jugad. Pointer to array != first element of the array - applicable in add / del.
+
+### New and Delete operators
+
+int x[] = new int[100] {  
+  // on error  
+}
+
+def int $x[] // global declaration
+
+$x = new int[10] {  
+  // on error
+}
+
+delete($x)
+
+$x can be used later
+
+Useful for allocating memory on heap and using a normal variable name rather than pointer
 
 ### Functions
 
@@ -72,11 +90,19 @@ array = [] // arrays are not pointers
 
 struct = struct (on pass by value copy the values) & access using . & ->
 
-string
+string = "   "
 
 enum = week.sunday  
 enum raw values ?  
 case ?
+
+### Array boundary check
+
+if a[10]? {  
+  // valid  
+} else {  
+  // error  
+}
 
 ### Generic / Void values
 
@@ -105,6 +131,10 @@ if __ {
 if simple-statement; __ {  
 } else ...
 
+### Ternary operator (??)
+
+< condition > ? < if true > : < if false >
+
 ### Switch statements
 
 switch simple-statement; __ {  
@@ -126,6 +156,14 @@ for int i = 0; i < 10; i++ {
 }  
 foreach < index >, < value > in < collection > { // collection = array, range  
 }
+
+### While and Do - While Loops
+
+while < ... > {  
+}
+
+do {  
+} while < ... >
 
 ### Return
 
@@ -162,9 +200,10 @@ Pointer to : *
 Increament / Decrement : i++, i--  
 Type conversion : (new-type)x / newtype(x) ???
 
-### Built-in functions
+### Built-in functions / operators
 
 len()
+sizeof()
 
 ### Namespace / Modules
 
@@ -228,3 +267,4 @@ function as first class object
 Assembly and low level code  
 Nullable types  
 Error handling
+using ??
