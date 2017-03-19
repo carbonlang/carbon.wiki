@@ -43,7 +43,7 @@ int x[] = new int[100] {
 def int $x[] // global declaration
 
 $x = new int[10] {  
-  // on error
+  // on error  
 }
 
 delete($x)
