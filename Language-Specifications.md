@@ -21,7 +21,7 @@ decimal - 128
 utf8
 auto
 
-short|long ?
+< datatype > < variable1 >, < variable2 >, ... = value
 
 ### Pointers
 
