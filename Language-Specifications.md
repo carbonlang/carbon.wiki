@@ -23,6 +23,10 @@ auto
 
 < datatype > < variable1 >, < variable2 >, ... = value
 
+Prefix - 0x / 0X
+
+Suffix - U/L
+
 ### Pointers
 
 Address of - @  
