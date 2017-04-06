@@ -61,10 +61,10 @@ Useful for allocating memory on heap and using a normal variable name rather tha
 func f1(p1, p2) -> (r1, r2) {  
 }
 
-func f1(p1, p2) { // void return
+func f1(p1, p2) { // void return  
 }
 
-func f1(p1, p2) _noreturn { // function does not return
+func f1(p1, p2) _noreturn { // function does not return  
 }
 
 Function type = (p1, p2) -> (r1, r2)
