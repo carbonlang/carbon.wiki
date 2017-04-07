@@ -70,9 +70,11 @@ h3. Operators and Delimiters
 
 The following character sequences represent operators, delimiters, and other special tokens:
 
+<notextile>
 +    &     +=    &=     &&    ==    !=    (    )
 -    |     -=    |=     ||    <     <=    [    ]
 *    ^     *=    ^=     <-    >     >=    {    }
 /    <<    /=    <<=    ++    =     :=    ,    ;
 %    >>    %=    >>=    --    !     ...   .    :
      &^          &^=
+</notextile>
