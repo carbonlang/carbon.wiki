@@ -93,3 +93,26 @@ string_lit             = raw_string_lit | interpreted_string_lit ;
 raw_string_lit         = "`" { unicode_char | newline } "`" ;
 interpreted_string_lit = `"` { unicode_value | byte_value } `"` ;
 
+h3. Constants
+
+h3. Variables
+
+h3. Types
+
+Type = "type[def?]" TypeLit identifier
+TypeLit = BasicType | ArrayType | StructType | PointerType | FunctionType
+
+h3. Boolean types
+
+h3. Numeric types
+
+h3. String types
+
+h3. Array types
+
+h3. Struct types
+
+h3. Pointer types
+
+h3. Function types
+
