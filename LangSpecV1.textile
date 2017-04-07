@@ -2,13 +2,13 @@ h3. Notation
 
 The syntax is specified using Extended Backus-Naur Form (EBNF):
 
-Production  = [ Expression ]
-Expression  = Alternative { "|" Alternative }
-Alternative = Term { Term }
-Term        = production_name | token [ "..." token ] | Group | Option | Repetition
-Group       = "(" Expression ")"
-Option      = "[" Expression "]"
-Repetition  = "{" Expression "}"
+Production  = [ Expression ];
+Expression  = Alternative { "|" Alternative };
+Alternative = Term { Term };
+Term        = production_name | token [ "..." token ] | Group | Option | Repetition;
+Group       = "(" Expression ")";
+Option      = "[" Expression "]";
+Repetition  = "{" Expression "}";
 
 Productions are expressions constructed from terms and the following operators, in increasing precedence:
 
@@ -25,10 +25,10 @@ The form a ... b represents the set of characters from a through b as alternativ
 
 h3. Letter and Digits
 
-letter        = unicode_letter | "_" .
-decimal_digit = "0" ... "9" .
-octal_digit   = "0" ... "7" .
-hex_digit     = "0" ... "9" | "A" ... "F" | "a" ... "f" .
+letter        = unicode_letter | "_" ;
+decimal_digit = "0" ... "9" ;
+octal_digit   = "0" ... "7" ;
+hex_digit     = "0" ... "9" | "A" ... "F" | "a" ... "f" ;
 
 h3. Comments
 
@@ -56,7 +56,7 @@ h3. Identifiers
 
 Identifiers name program entities such as variables and types. An identifier is a sequence of one or more letters and digits. The first character in an identifier must be a letter.
 
-identifier = letter { letter | unicode_digit } .
+identifier = letter { letter | unicode_digit } ;
 
 h3. Keywords
 
@@ -74,7 +74,7 @@ The following character sequences represent operators, delimiters, and other spe
 
 h3. Integer literals
 
-int_lit     = decimal_lit | octal_lit | hex_lit .
-decimal_lit = ( "1" … "9" ) { decimal_digit } .
-octal_lit   = "0" { octal_digit } .
-hex_lit     = "0" ( "x" | "X" ) hex_digit { hex_digit } .
+int_lit     = decimal_lit | octal_lit | hex_lit ;
+decimal_lit = ( "1" … "9" ) { decimal_digit } ;
+octal_lit   = "0" { octal_digit } ;
+hex_lit     = "0" ( "x" | "X" ) hex_digit { hex_digit } ;
