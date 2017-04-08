@@ -223,13 +223,13 @@ enum raw values ?
 case ?
 Array boundary check
 
-if a[10]? {
+if a[num]? {
 // valid
 } else {
 // error
 }
 
-h3. Generic / Void values
+h3. Generic
 
 generic ptr x;
 
@@ -237,8 +237,8 @@ h3. Custom datatype
 
 type int int64;
 typedef ?
-Statements
-Assignments
+
+h3. Assignments
 
 x = 5;
 x, y = f();
@@ -320,10 +320,12 @@ Address of : @
 Pointer to : *
 Increament / Decrement : i++, i--
 Type conversion : (new-type)x / newtype(x) ???
-Built-in functions / operators
+
+h3. Built-in functions / operators
 
 len() sizeof()
-Namespace / Modules
+
+h3. Namespace / Modules
 
 module < ... > // file level
 
@@ -342,17 +344,20 @@ ren/use module < old name > as < new name >
 
 include "..." // include file
 include < ... >
-Assembly
+
+h3. Assembly
 
 asm {
 }
 
 register prefix with %
-Assert
+
+h3. Assert
 
 assert()
 static_assert()
-Pre-processor
+
+h3. Pre-processor
 
 #define Substitutes a preprocessor macro.
 #include Inserts a particular header from another file.
@@ -373,16 +378,3 @@ Token Pasting (##) Operator - It permits two separate tokens in the macro defini
 #define sayhello(n) printf ("times " #n " = %d", greet##n) -> printf ("times 50 = %d", greet50);
 
 Macro Continuation () Operator.
-Pending
-
-overload operators / functions / modules
-templates
-generics
-type methods + method chaining
-swift try? try!
-go
-anonymous functions
-function as first class object
-Assembly and low level code
-Nullable types
-Error handling using ?? _Alignas, _Alignof, _Atomic, _Complex, _Generic, _Imaginary, _Noreturn, _Thread_local, func
