@@ -136,14 +136,13 @@ double - 64
 decimal - 128
 utf8 auto
 
-<datatype> <variable1>, <variable2>, ... = value
+[datatype] [variable1], [variable2], ... = value
 
 Base prefix for numbers - 16#, 8#, 10# (default), 2#
 Numbers can be split by _ character
 Numeric literals are of type int by default hence we need to use suffix U/L/UL/LL/ULL at time of comparison/shift operations
 
-
-Pointers
+h3. Pointers
 
 Address of - @
 Pointer dereference - *
@@ -153,16 +152,17 @@ int ptr a;
 <notextile>(int ptr) a[10];</notextile>
 
 No array and pointer jugad. Pointer to array != first element of the array - applicable in add / del.
-New and Delete operators
+
+h3. New and Delete operators
 
 int x[] = new int[100] {
-// on error
+    // on error
 }
 
 def int $x[] // global declaration
 
 $x = new int[10] {
-// on error
+    // on error
 }
 
 delete($x)
@@ -170,7 +170,8 @@ delete($x)
 $x can be used later
 
 Useful for allocating memory on heap and using a normal variable name rather than pointer
-Functions
+
+h3. Functions
 
 func f1(p1, p2) -> (r1, r2) {
 }
@@ -189,13 +190,13 @@ Pointer to array of function pointers = (p1, p2) -> (r1, r2) ptr z[];
 
 Array of function pointers = ((p1, p2) -> (r1, r2) ptr) z[];
 
-Arguments
+h3. Arguments
 
-    Pass by value (default). Note arrays are not allowed as pass by values.
-    Pass by reference
-    Pass by alias. Prefix with & / inout / alias ?? Parameters should be prefix with @ (address of) so can be used interchangably with reference. func param(& int c, & float z,...). Just syntatic sugar.
+- Pass by value (default). Note arrays are not allowed as pass by values.
+- Pass by reference
+- Pass by alias. Prefix with & / inout / alias ?? Parameters should be prefix with @ (address of) so can be used interchangably with reference. func param(& int c, & float z,...). Just syntatic sugar.
 
-Constants / Final / Readonly
+h3. Constants / Final / Readonly
 
 const
 const_ptr
