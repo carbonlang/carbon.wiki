@@ -190,13 +190,13 @@ Pointer to array of function pointers = (p1, p2) -> (r1, r2) ptr z[];
 
 Array of function pointers = ((p1, p2) -> (r1, r2) ptr) z[];
 
-h3. Arguments
+h3. Arguments [1]
 
 - Pass by value (default). Note arrays are not allowed as pass by values.
 - Pass by reference
 - Pass by alias. Prefix with & / inout / alias ?? Parameters should be prefix with @ (address of) so can be used interchangably with reference. func param(& int c, & float z,...). Just syntatic sugar.
 
-h3. Constants / Final / Readonly
+h3. Constants
 
 const
 const_ptr
@@ -205,10 +205,12 @@ const int x;
 const int ptr x;
 int const_ptr x;
 const int const_ptr x;
-Alias
+
+h3. Alias
 
 alias int ptr x;
-Composite datatypes
+
+h3. Composite datatypes
 
 array = [] // arrays are not pointers
 
@@ -226,10 +228,12 @@ if a[10]? {
 } else {
 // error
 }
-Generic / Void values
+
+h3. Generic / Void values
 
 generic ptr x;
-Custom datatype
+
+h3. Custom datatype
 
 type int int64;
 typedef ?
@@ -242,16 +246,19 @@ x, y = 3, 4;
 _ = f(); // blank, ignore
 
 shorthand x := 10 ??
-If statements
+
+h3. If statements
 
 if __ {
 }
 if simple-statement; __ {
 } else ...
-Ternary operator (??)
+
+h3. Ternary operator (??)
 
 < condition > ? < if true > : < if false >
-Switch statements
+
+h3. Switch statements
 
 switch simple-statement; __ {
 case 1, 2, 3 :
@@ -261,7 +268,8 @@ default :
 
 switch { // true
 }
-For loop
+
+h3. For loop
 
 for {
 }
@@ -271,19 +279,22 @@ for int i = 0; i < 10; i++ {
 }
 foreach < index >, < value > in < collection > { // collection = array, range
 }
-While and Do - While Loops
+
+h3. While and Do - While Loops
 
 while < ... > {
 }
 
 do {
 } while < ... >
-Return
+
+h3. Return
 
 return
 return x, y
 return // if named parameters for result
-Other statements
+
+h3. Other statements
 
 break < label >
 continue < label >
@@ -293,10 +304,12 @@ Defer
 
 defer {
 }
-Label
+
+h3. Label
 
 label1: statements...
-Operators
+
+h3. Operators
 
 Arithmetic operators : +, -, *, /, %
 Bitwise operators : & (AND), | (OR), ^ (XOR), &^ (AND-NOT)
