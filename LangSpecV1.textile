@@ -155,6 +155,7 @@ No array and pointer jugad. Pointer to array != first element of the array - app
 
 h3. New and Delete operators
 
+<notextile>
 int x[] = new int[100] {
     // on error
 }
@@ -164,6 +165,7 @@ def int $x[] // global declaration
 $x = new int[10] {
     // on error
 }
+</notextile>
 
 delete($x)
 
