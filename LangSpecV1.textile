@@ -148,8 +148,8 @@ Address of - @
 Pointer dereference - *
 
 int ptr a;
-int ptr a[10];
-(int ptr) a[10];
+<notextile>int ptr a[10];</notextile>
+<notextile>(int ptr) a[10];</notextile>
 
 No array and pointer jugad. Pointer to array != first element of the array - applicable in add / del.
 New and Delete operators
