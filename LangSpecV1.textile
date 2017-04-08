@@ -148,24 +148,22 @@ Address of - @
 Pointer dereference - *
 
 int ptr a;
-<notextile>int ptr a[10];</notextile>
-<notextile>(int ptr) a[10];</notextile>
+int ptr a[num];
+(int ptr) a[num];
 
-No array and pointer jugad. Pointer to array != first element of the array - applicable in add / del.
+No array and pointer jugad. Pointer to array != first element of the array - applicable in add / del. [1]
 
 h3. New and Delete operators
 
-<notextile>
-int x[] = new int[100] {
+int x[] = new int[num] {
     // on error
 }
 
 def int $x[] // global declaration
 
-$x = new int[10] {
+$x = new int[num] {
     // on error
 }
-</notextile>
 
 delete($x)
 
@@ -181,7 +179,7 @@ func f1(p1, p2) -> (r1, r2) {
 func f1(p1, p2) { // void return
 }
 
-func f1(p1, p2) _noreturn { // function does not return
+func f1(p1, p2) _noreturn { // function does not return [1]
 }
 
 Function type = (p1, p2) -> (r1, r2)
