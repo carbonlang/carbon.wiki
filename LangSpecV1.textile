@@ -125,7 +125,7 @@ Prefix to access global variables - $
 h3. Basic datatypes
 
 (u)char - 8
-bool
+bool - 8
 byte - 8
 short - 16
 int - 32
@@ -142,7 +142,8 @@ Base prefix for numbers - 16#, 8#, 10# (default), 2#
 Numbers can be split by _ character
 Numeric literals are of type int by default hence we need to use suffix U/L/UL/LL/ULL at time of comparison/shift operations
 
-h3. Pointers
+
+Pointers
 
 Address of - @
 Pointer dereference - *
