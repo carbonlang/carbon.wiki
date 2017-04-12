@@ -319,10 +319,10 @@ label1: statements...
 
 h3. Operators
 
-Arithmetic operators : +, -, *, /, %
+Arithmetic operators : <notextile>+</notextile>, <notextile>-</notextile>, *, /, %
 Bitwise operators : & (AND), | (OR), ^ (XOR), &^ (AND-NOT)
 Shift operators : << , >>
-String concatenation : a + b, a += b
+String concatenation : a <notextile>+</notextile> b, a <notextile>+=</notextile> b
 Comparison operators : ==, !=, <, >, <=, >=
 Logical operators : && (AND), || (OR), ^ (NOT)
 Increament / Decrement : i++, i--
