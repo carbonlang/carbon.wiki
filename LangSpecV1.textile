@@ -212,31 +212,38 @@ alias int ptr x;
 
 h3. Composite datatypes
 
-array = [] // arrays are not pointers
+array = []
 
-struct = struct (on pass by value copy the values) & access using . & ->
-
-string = " "
-
-enum = week.sunday
-enum raw values ?
-case ?
-Array boundary check
-
-if a[num]? {
-// valid
+if a[num]? { [1]
+// array boundary check
 } else {
 // error
 }
 
-h3. Generic
+struct // on pass by value copy the values and access using . & -> operators
+
+string = " "
+
+enum weekdays { SUNDAY = 1, MONDAY, .... };
+
+enum weekdays { SUNDAY = 1, MONDAY, .... } iso_week = .SUNDAY @long; // enum attribute [1]
+
+enum weekdays iso_week = .MONDAY;
+
+iso_week = .SUNDAY;
+
+switch enum {
+case .SUNDAY : ... // all cases MUST be listed
+}
+
+h3. Generic (void)
 
 generic ptr x;
 
 h3. Custom datatype
 
 type int int64;
-typedef ?
+typedef [1]
 
 h3. Assignments
 
@@ -245,18 +252,19 @@ x, y = f();
 x, y = 3, 4;
 _ = f(); // blank, ignore
 
-shorthand x := 10 ??
-
 h3. If statements
 
 if __ {
 }
 if simple-statement; __ {
-} else ...
+} else {
+}
 
 h3. Ternary operator (??)
 
-< condition > ? < if true > : < if false >
+If condition is true, first expression is evaluated and becomes the result, if false the second expression is evaluated and becomes the result. Only one of two expressions is ever evaluated.
+
+[variable] = [condition] ? [if true] : [if false]
 
 h3. Switch statements
 
@@ -277,30 +285,30 @@ for a < b {
 }
 for int i = 0; i < 10; i++ {
 }
-foreach < index >, < value > in < collection > { // collection = array, range
+foreach [index], [value] in [collection] { // collection = array, range
 }
 
 h3. While and Do - While Loops
 
-while < ... > {
+while [condition] {
 }
 
 do {
-} while < ... >
+} while [condition]
 
 h3. Return
 
-return
+return // no return or named parameter for result
 return x, y
-return // if named parameters for result
 
 h3. Other statements
 
-break < label >
-continue < label >
-goto < label >
-fallthough
-Defer
+break [label]
+continue [label]
+goto [label]
+continue // for fall through in switch statements
+
+h3. Defer
 
 defer {
 }
@@ -313,13 +321,12 @@ h3. Operators
 
 Arithmetic operators : +, -, *, /, %
 Bitwise operators : & (AND), | (OR), ^ (XOR), &^ (AND-NOT)
-Shift operators : << , >> String concatenation : a + b, a += b
+Shift operators : << , >>
+String concatenation : a + b, a += b
 Comparison operators : ==, !=, <, >, <=, >=
 Logical operators : && (AND), || (OR), ^ (NOT)
-Address of : @
-Pointer to : *
 Increament / Decrement : i++, i--
-Type conversion : (new-type)x / newtype(x) ???
+Type conversion : (new-type)x / newtype(x) [1]
 
 h3. Built-in functions / operators
 
@@ -378,3 +385,4 @@ Token Pasting (##) Operator - It permits two separate tokens in the macro defini
 #define sayhello(n) printf ("times " #n " = %d", greet##n) -> printf ("times 50 = %d", greet50);
 
 Macro Continuation () Operator.
+
