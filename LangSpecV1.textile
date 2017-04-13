@@ -245,6 +245,11 @@ h3. Custom datatype
 type int int64;
 typedef [1]
 
+Defines a totally new type.
+
+type intarr = int ptr [10] // integer array
+type funcsq = (p1, p2) -> (r1, r2) // function type
+
 h3. Assignments
 
 x = 5;
