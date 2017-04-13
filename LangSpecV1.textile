@@ -161,7 +161,7 @@ int x[] = new int[num] {
 
 def int $x[] // global declaration
 
-$x = new int[num] {
+$x = new int[num] ? {
     // on error
 }
 
@@ -214,10 +214,8 @@ h3. Composite datatypes
 
 array = []
 
-if a[num]? { [1]
-// array boundary check
-} else {
-// error
+if a[num] ? {
+    // error
 }
 
 struct // on pass by value copy the values and access using . & -> operators
