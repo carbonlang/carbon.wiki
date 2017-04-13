@@ -334,23 +334,23 @@ len() sizeof()
 
 h3. Namespace / Modules
 
-module < ... > // file level
+module [...] // file level
 
-module < ... > {
+module [...] {
 }
 
-module < ... > { // nested module
-module < ... > {
-}
+module [...] { // nested module
+   module [...] {
+   }
 }
 
 module linux.fs.ext4 // nested module
 
-ren/use module < old name > // full include within current namespace
-ren/use module < old name > as < new name >
+ren/use module [old name] // full include within current namespace
+ren/use module [old name] as [new name]
 
 include "..." // include file
-include < ... >
+include <...>
 
 h3. Assembly
 
@@ -366,17 +366,17 @@ static_assert()
 
 h3. Pre-processor
 
-#define Substitutes a preprocessor macro.
-#include Inserts a particular header from another file.
-#undef Undefines a preprocessor macro.
-#ifdef Returns true if this macro is defined.
-#ifndef Returns true if this macro is not defined.
-#if Tests if a compile time condition is true.
-#else The alternative for #if.
-#elif #else and #if in one statement.
-#endif Ends preprocessor conditional.
-#error Prints error message on stderr.
-#pragma Issues special commands to the compiler, using a standardized method.
+#define - Substitutes a preprocessor macro.
+#include - Inserts a particular header from another file.
+#undef - Undefines a preprocessor macro.
+#ifdef - Returns true if this macro is defined.
+#ifndef - Returns true if this macro is not defined.
+#if - Tests if a compile time condition is true.
+#else - The alternative for #if.
+#elif - #else and #if in one statement.
+#endif - Ends preprocessor conditional.
+#error - Prints error message on stderr.
+#pragma - Issues special commands to the compiler, using a standardized method.
 
 Stringize (#) Operator - converts a macro parameter into a string constant.
 #define message_for(a, b) printf(#a " and " #b ": are friends!\n") => Someone and Noone: are friends!
@@ -384,5 +384,5 @@ Stringize (#) Operator - converts a macro parameter into a string constant.
 Token Pasting (##) Operator - It permits two separate tokens in the macro definition to be joined into a single token.
 #define sayhello(n) printf ("times " #n " = %d", greet##n) -> printf ("times 50 = %d", greet50);
 
-Macro Continuation () Operator.
+Macro Continuation () Operator [1]
 
