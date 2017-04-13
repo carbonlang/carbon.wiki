@@ -240,12 +240,12 @@ h3. Generic (void)
 
 generic ptr x;
 
-h3. Custom datatype
+h3. Custom datatype [1]
 
 Defines a totally new type.
 
 type largeint = int64
-type intarr = int ptr [10] // integer array
+type intarr = int ptr [size] // integer array
 type funcsq = (p1, p2) -> (r1, r2) // function type
 
 h3. Assignments
