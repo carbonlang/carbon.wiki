@@ -207,7 +207,7 @@ String concatenation : a <notextile>+</notextile> b, a <notextile>+=</notextile>
 Comparison operators : ==, !=, <, >, <=, >=
 Logical operators : && (AND), || (OR), ^ (NOT)
 Increament / Decrement : i++, i--
-Type conversion : (new-type)x / newtype(x) [1]
+Type conversion : (new-type)x
 
 h3. Built-in functions / operators
 
