@@ -110,8 +110,10 @@ enum weekdays iso_week = weekdays.MONDAY;
 
 iso_week = weekdays.SUNDAY;
 
+int x = (int)weekdays.SUNDAY; // explicit convert to int or respective type
+
 switch iso_week {
-case weekdays.SUNDAY : ... // all cases MUST be listed
+    case weekdays.SUNDAY : ... // all cases MUST be listed
 }
 
 h3. Generic (void)
