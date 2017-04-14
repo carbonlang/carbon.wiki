@@ -104,14 +104,14 @@ string = " "
 
 enum weekdays { SUNDAY = 1, MONDAY, .... };
 
-enum weekdays { SUNDAY = 1, MONDAY, .... } iso_week = .SUNDAY @long; // enum attribute [1]
+enum weekdays { SUNDAY = 1, MONDAY, .... } iso_week = weekdays.SUNDAY @long; // enum attribute [1]
 
-enum weekdays iso_week = .MONDAY;
+enum weekdays iso_week = weekdays.MONDAY;
 
-iso_week = .SUNDAY;
+iso_week = weekdays.SUNDAY;
 
-switch enum {
-case .SUNDAY : ... // all cases MUST be listed
+switch iso_week {
+case weekdays.SUNDAY : ... // all cases MUST be listed
 }
 
 h3. Generic (void)
