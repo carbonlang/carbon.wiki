@@ -31,7 +31,13 @@ int ptr a;
 int ptr a[num];
 (int ptr) a[num];
 
-No array and pointer jugad. Pointer to array != first element of the array - applicable in add / del. [1]
+h3. Pointers and arrays
+
+int x[10] => @x = @x[0]
+int ptr p[]
+p = @x => @x[0]
+*p = *@x => *@x[0] => x[0]
+*(p + 1) = *(@x + 1) => *(@x[0] + 1) => *(@x[1]) => x[1]
 
 h3. New and Delete operators
 
@@ -72,9 +78,9 @@ Array of function pointers = ((p1, p2) -> (r1, r2) ptr) z[];
 
 h3. Arguments [1]
 
-- Pass by value (default). Note arrays are not allowed as pass by values.
-- Pass by reference
-- Pass by alias. Prefix with & / inout / alias ?? Parameters should be prefix with @ (address of) so can be used interchangably with reference. func param(& int c, & float z,...). Just syntatic sugar.
+- Pass by value for all datatypes (default). Note arrays are not allowed as pass by values.
+- Pass by reference using pointers
+- ref / out
 
 h3. Constants
 
@@ -246,6 +252,10 @@ h3. Assert
 
 assert()
 static_assert()
+
+h3. Miscellaneous
+
+static keyword - variable that saves its state even after function exits.
 
 h3. Pre-processor
 
