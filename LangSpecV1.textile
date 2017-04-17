@@ -89,7 +89,7 @@ double(ref a);
 func double(ref int z) {
     z = 10;
 }
-int z[100];
+int z[size];
 double(z);
 func double(ref int b[]) {
 }
