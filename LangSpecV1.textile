@@ -33,11 +33,11 @@ int ptr a[num];
 
 h3. Pointers and arrays
 
-int x[num] => @x = @x[zero]
+int x[num] => @ x = @ x[zero]
 int ptr p[]
-p = @x => @x[zero]
-*p = *@x => *@x[zero] => x[zero]
-*(p + 1) = *(@x + 1) => *(@x[zero] + 1) => *(@x[one]) => x[one]
+p = @ x => @ x[zero]
+*p = *@ x => *@ x[zero] => x[zero]
+*(p + 1) = *(@ x + 1) => *(@ x[zero] + 1) => *(@ x[one]) => x[one]
 
 h3. New and Delete operators
 
