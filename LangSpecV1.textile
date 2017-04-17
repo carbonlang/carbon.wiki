@@ -76,11 +76,28 @@ Pointer to array of function pointers = (p1, p2) -> (r1, r2) ptr z[];
 
 Array of function pointers = ((p1, p2) -> (r1, r2) ptr) z[];
 
-h3. Arguments [1]
+h3. Arguments
 
 - Pass by value for all datatypes (default). Note arrays are not allowed as pass by values.
 - Pass by reference using pointers
-- ref / out
+- Pass as alias using reference variables (ref)
+
+h3. Reference variables
+
+int a = 100;
+double(ref a);
+func double(ref int z) {
+    z = 10;
+}
+int z[100];
+double(z);
+func double(ref int b[]) {
+}
+
+- z and a have same value in symbol table. value type.
+- z cannot be dereferenced. *a is not allowed.
+- address of operator is permitted. @z = @a.
+- can create reference types of pointer variables.
 
 h3. Constants
 
