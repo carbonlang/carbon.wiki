@@ -270,6 +270,10 @@ h3. Assert
 assert()
 static_assert()
 
+h3. Data and function attributes (:)
+
+:< Name of attribute > (Value1, Value2 = ...)
+
 h3. Miscellaneous
 
 static keyword - variable that saves its state even after function exits.
@@ -296,3 +300,4 @@ Token Pasting (##) Operator - It permits two separate tokens in the macro defini
 
 Macro Continuation () Operator [1]
 
+Macros ??? [1]
