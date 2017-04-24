@@ -270,6 +270,11 @@ h3. Assert
 assert()
 static_assert()
 
+h3. Comments
+
+// single line comment
+/* multi line comment */
+
 h3. Data and function attributes (:)
 
 :< Name of attribute > (Value1, Value2 = ...)
