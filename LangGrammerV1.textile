@@ -24,11 +24,6 @@ decimal_digit = "0" ... "9" ;
 octal_digit   = "0" ... "7" ;
 hex_digit     = "0" ... "9" | "A" ... "F" | "a" ... "f" ;
 
-h3. Comments
-
-// single line comment
-/* multi line comment */
-
 h3. Tokens
 
 - Identifiers
@@ -44,6 +39,7 @@ Programs may omit most of these semicolons using the following two rules:
 - an integer, floating-point, imaginary, rune, or string literal
 - one of the keywords break, continue, fallthrough, or return
 - one of the operators and delimiters ++, --, ), ], or }
+
 2. To allow complex statements to occupy a single line, a semicolon may be omitted before a closing ")" or "}".
 
 h3. Identifiers
@@ -52,18 +48,81 @@ Identifiers name program entities such as variables and types. An identifier is 
 
 identifier = letter { letter | unicode_digit } ;
 
-h3. Keywords
+h3. Reserved Keywords
 
 The following keywords are reserved and may not be used as identifiers.
 
-break        default      func         interface    select       case         defer        go           map          struct       chan         else         goto         package      switch       const        fallthrough  if           range        type         continue     for          import       return       var
+break
+default
+func
+select
+case
+defer
+struct
+else
+goto
+module
+switch
+const
+if
+range
+type
+continue
+for
+import
+return
+var
 
 h3. Operators and Delimiters
 
 The following character sequences represent operators, delimiters, and other special tokens:
 
 <notextile>
-+    &     +=    &=     &&    ==    !=    (    )    -    |     -=    |=     ||    <     <=    [    ]    *    ^     *=    ^=     <-    >     >=    {    }    /    <<    /=    <<=    ++    =     :=    ,    ;    %    >>    %=    >>=    --    !     ...   .    :    &^    &^=
++
+&
++=
+&=
+&&
+==
+!=
+(
+)
+-
+|
+-=
+|=
+||
+<
+<=
+[
+]
+*
+^
+*=
+^=
+>
+>=
+{
+}
+/
+<<
+/=
+<<=
+++
+=
+,
+;
+%
+>>
+%=
+>>=
+--
+!
+...
+.
+:
+&^
+&^=
 </notextile>
 
 h3. Integer literals
