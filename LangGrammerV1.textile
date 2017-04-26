@@ -47,9 +47,9 @@ Programs may omit most of these semicolons using the following two rules:
 
 h3. Identifiers
 
-Identifiers name program entities such as variables and types. An identifier is a sequence of one or more letters and digits. The first character in an identifier must be a letter.
+Identifiers name program entities such as variables and types. An identifier is a sequence of one or more letters, digits and underscore. The first character in an identifier must be a letter.
 
-identifier = letter { letter | digit } ;
+identifier = letter { letter | digit | "_" } ;
 
 h3. Reserved Keywords
 
