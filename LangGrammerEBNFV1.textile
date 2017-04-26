@@ -55,26 +55,39 @@ h3. Reserved Keywords
 
 The following keywords are reserved and may not be used as identifiers.
 
-break
-default
-func
-select
-case
-defer
-struct
-else
-goto
-module
-switch
+auto
+ref
+new
+delete
 const
-if
-range
-type
-continue
-for
-import
+const_ptr
+func
+defer
 return
-var
+static
+struct
+enum
+type
+if
+else
+switch
+case
+default
+for
+foreach
+while
+do
+break
+continue
+goto
+len
+sizeof
+module
+use
+include
+asm
+assert
+static_assert
 
 h3. Operators and Delimiters
 
