@@ -20,9 +20,10 @@ The form a ... b represents the set of characters from a through b as alternativ
 h3. Letter and Digits
 
 letter        = { unicode_letter | "_" } ;
-digit         = "0" ... "9" ;
-decimal_digit = [ "10#" ] "0" ... "9" ;
-octal_digit   = "8#" "0" ... "7" ;
+digit         = { "0" ... "9" } ;
+decimal_digit = [ "10#" ] { "0" ... "9" } ;
+binary_digit  = "2#" { "0" | "1" } ;
+octal_digit   = "8#" { "0" ... "7" } ;
 hex_digit     = "16#" { "0" ... "9" | "A" ... "F" | "a" ... "f" } ;
 
 h3. Tokens
