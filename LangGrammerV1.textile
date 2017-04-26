@@ -19,10 +19,11 @@ The form a ... b represents the set of characters from a through b as alternativ
 
 h3. Letter and Digits
 
-letter        = unicode_letter | "_" ;
-decimal_digit = "0" ... "9" ;
-octal_digit   = "0" ... "7" ;
-hex_digit     = "0" ... "9" | "A" ... "F" | "a" ... "f" ;
+letter        = { unicode_letter | "_" } ;
+digit         = "0" ... "9" ;
+decimal_digit = [ "10#" ] "0" ... "9" ;
+octal_digit   = "8#" "0" ... "7" ;
+hex_digit     = "16#" { "0" ... "9" | "A" ... "F" | "a" ... "f" } ;
 
 h3. Tokens
 
@@ -31,12 +32,13 @@ h3. Tokens
 - Operators and delimiters
 - Literals
 
-h3. Semicolon 
+h3. Semicolon ??
 
 Programs may omit most of these semicolons using the following two rules:
+
 1. When the input is broken into tokens, a semicolon is automatically inserted into the token stream immediately after a line's final token if that token is
 - an identifier
-- an integer, floating-point, imaginary, rune, or string literal
+- an integer, floating-point, or string literal
 - one of the keywords break, continue, fallthrough, or return
 - one of the operators and delimiters ++, --, ), ], or }
 
@@ -46,7 +48,7 @@ h3. Identifiers
 
 Identifiers name program entities such as variables and types. An identifier is a sequence of one or more letters and digits. The first character in an identifier must be a letter.
 
-identifier = letter { letter | unicode_digit } ;
+identifier = letter { letter | digit } ;
 
 h3. Reserved Keywords
 
