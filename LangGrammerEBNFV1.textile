@@ -93,53 +93,30 @@ h3. Operators and Delimiters
 
 The following character sequences represent operators, delimiters, and other special tokens:
 
-<notextile>
-+
-&
-+=
-&=
-&&
-==
-!=
-(
-)
--
-|
--=
-|=
-||
-<
-<=
-[
-]
-*
-^
-*=
-^=
->
->=
-{
-}
-/
-<<
-/=
-<<=
-++
-=
-,
-;
-%
->>
-%=
->>=
---
-!
-...
-.
-:
-&^
-&^=
-</notextile>
+Arithmetic operators : +, -, *, /, %
+Bitwise operators : & (AND), | (OR), ^ (XOR), &^ (AND-NOT)
+Shift operators : << , >>
+String concatenation : a + b, a += b
+Comparison operators : ==, !=, <, >, <=, >=
+Logical operators : && (AND), || (OR), ^ (NOT)
+Increament / Decrement : i++, i—
+Assignment operators : +=, -=, *=, /=, %=, &=, |=, ^=, >>= <<=, &^=
+Address of : @
+Value pointed to : *
+Pointer declaration : ptr
+Function return values : ->
+Ternary operator : ? :
+If error operator : ? { }
+Range operator : in
+Parameter operator : (, )
+Array access operator : [, ]
+Block operator : {, }
+Multiple parameters and return separator : ,
+End of line : ;
+Structure access : .
+Type conversion : (new-type)value
+Asm register prefix : %
+Data and function attributes : :
 
 h3. Integer literals
 
