@@ -26,13 +26,6 @@ binary_digit  = "2#" { "0" | "1" } ;
 octal_digit   = "8#" { "0" ... "7" } ;
 hex_digit     = "16#" { "0" ... "9" | "A" ... "F" | "a" ... "f" } ;
 
-h3. Tokens
-
-- Identifiers
-- Keywords
-- Operators and delimiters
-- Literals
-
 h3. Semicolon ??
 
 Programs may omit most of these semicolons using the following two rules:
@@ -42,6 +35,13 @@ Programs may omit most of these semicolons using the following two rules:
 - an integer, floating-point, or string literal
 - one of the keywords break, continue, fallthrough, or return
 - one of the operators and delimiters ++, --, ), ], or }
+
+h3. Tokens
+
+- Identifiers
+- Keywords
+- Operators and delimiters
+- Literals
 
 2. To allow complex statements to occupy a single line, a semicolon may be omitted before a closing ")" or "}".
 
