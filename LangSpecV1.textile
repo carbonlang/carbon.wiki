@@ -108,10 +108,6 @@ const int ptr x;
 int const_ptr x;
 const int const_ptr x;
 
-h3. Alias
-
-alias int ptr x;
-
 h3. Composite datatypes
 
 array = []
