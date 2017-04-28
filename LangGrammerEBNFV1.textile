@@ -145,8 +145,11 @@ h3. Variables
 
 h3. Types
 
-Type = "type[def?]" TypeLit identifier
-TypeLit = BasicType | ArrayType | StructType | PointerType | FunctionType
+Defines new type.
+
+Type = "type" TypeLiteral identifier
+
+h3. Character types
 
 h3. Boolean types
 
@@ -157,6 +160,8 @@ h3. String types
 h3. Array types
 
 h3. Struct types
+
+h3. Enumeration types
 
 h3. Pointer types
 
