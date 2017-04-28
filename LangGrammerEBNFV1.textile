@@ -96,7 +96,7 @@ The following character sequences represent operators, delimiters, and other spe
 Arithmetic operators : + , -, *, /, %
 Bitwise operators : & (AND), | (OR), ^ (XOR), &^ (AND-NOT)
 Shift operators : << , >>
-String concatenation : a + b, a += b
+String concatenation : a + b, a + = b
 Comparison operators : ==, !=, <, >, <=, >=
 Logical operators : && (AND), || (OR), ^ (NOT)
 Increament / Decrement : i++, i—
