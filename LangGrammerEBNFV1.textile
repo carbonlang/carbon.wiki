@@ -93,7 +93,7 @@ h3. Operators and Delimiters
 
 The following character sequences represent operators, delimiters, and other special tokens:
 
-Arithmetic operators : +, -, *, /, %
+Arithmetic operators : + , -, *, /, %
 Bitwise operators : & (AND), | (OR), ^ (XOR), &^ (AND-NOT)
 Shift operators : << , >>
 String concatenation : a + b, a += b
