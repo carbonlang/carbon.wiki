@@ -4,16 +4,17 @@ Prefix to access global variables - $
 
 h3. Basic datatypes
 
-(u)char - 8
-bool - 8
-(u)byte - 8
-(u)short - 16
-(u)int - 32
-(u)long - 64
+char - 8 (uint8)
+bool - 8 (uint8)
+(u)int - (depends on processor 32/64)
 (u)int(8|16|32|64)
-float - 32
-double - 64
-decimal - 128
+float(32|64|128)
+
+//(u)byte - 8
+//(u)short - 16
+//(u)long - 64
+//double - 64
+//decimal - 128
 
 [datatype] [variable1], [variable2], ... = value
 
@@ -273,6 +274,12 @@ h3. Comments
 h3. Data and function attributes (:)
 
 :< Name of attribute > (Value1, Value2 = ...)
+
+h3. Zero values
+
+- 0 for numeric types,
+- false for the boolean type, and
+- "" (the empty string) for strings.
 
 h3. Miscellaneous
 
