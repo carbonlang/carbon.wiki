@@ -100,7 +100,7 @@ String concatenation : a + b, a += b
 Comparison operators : ==, !=, <, >, <=, >=
 Logical operators : && (AND), || (OR), ^ (NOT)
 Increament / Decrement : i++, i—
-Assignment operators : +=, -=, *=, /=, %=, &=, |=, ^=, >>= <<=, &^=
+Assignment operators : + =, -=, *=, /=, %=, &=, |=, ^=, >>= <<=, &^=
 Address of : @
 Value pointed to : *
 Pointer declaration : ptr
