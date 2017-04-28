@@ -149,20 +149,20 @@ Defines new type.
 
 Type = "type" TypeLiteral identifier
 
-h3. Character types
+h4. Character types
 
-h3. Boolean types
+h4. Boolean types
 
-h3. Numeric types
+h4. Numeric types
 
-h3. String types
+h4. String types
 
-h3. Array types
+h4. Array types
 
-h3. Struct types
+h4. Struct types
 
-h3. Enumeration types
+h4. Enumeration types
 
-h3. Pointer types
+h4. Pointer types
 
-h3. Function types
+h4. Function types
