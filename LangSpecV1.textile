@@ -286,6 +286,9 @@ h3. Miscellaneous
 static keyword - variable that saves its state even after function exits.
 const, restrict, volatile, atomic
 extern, static, thread_local, auto, register
+const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
+
+
 
 h3. Pre-processor
 
