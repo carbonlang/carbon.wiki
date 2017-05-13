@@ -284,6 +284,8 @@ h3. Zero values
 h3. Miscellaneous
 
 static keyword - variable that saves its state even after function exits.
+const, restrict, volatile, atomic
+extern, static, thread_local, auto, register
 
 h3. Pre-processor
 
