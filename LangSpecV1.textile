@@ -1,6 +1,7 @@
 h3. Globals
 
 Prefix to access global variables - $
+global $varname
 
 h3. Basic datatypes
 
