@@ -34,7 +34,7 @@ p = @ x => @ x[zero]
 *p = *@ x => *@ x[zero] => x[zero]
 *(p + 1) = *(@ x + 1) => *(@ x[zero] + 1) => *(@ x[one]) => x[one]
 
-h3. New and Delete operators
+h3. New and Delete operators (del)
 
 int x[] = new int[num] {
     // on error
@@ -77,7 +77,7 @@ h3. Arguments
 - Pass by reference using pointers
 - Pass as alias using reference variables (ref)
 
-h3. Reference variables
+h3. Reference variables (del)
 
 int a = 100;
 double(ref a);
@@ -94,7 +94,7 @@ func double(ref int b[]) {
 - address of operator is permitted. @z = @a.
 - can create reference types of pointer variables.
 
-h3. Constants
+h3. Constants (ok)
 
 const int x;
 const ptr x : int
