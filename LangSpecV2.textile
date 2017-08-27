@@ -1,9 +1,9 @@
-h3. Globals
+h3. Globals (ok)
 
 $ - Prefix to declare and access global variables
 datatype $varname
 
-h3. Basic datatypes
+h3. Basic datatypes (ok)
 
 char - 8 (uint8)
 bool - 8 (uint8)
@@ -15,9 +15,9 @@ float(32|64|128)
 
 Base prefix for numbers - 16x, 10x, 8x, 2x
 Numbers can be split by _ character
-Numeric literals are of type int by default hence we need to use suffix U/L/UL/LL/ULL at time of comparison/shift operations
+Numeric literals are of type int by default hence we need to use suffix U/L/UL/LL/ULL at time of comparison/shift operations ???
 
-h3. Pointers
+h3. Pointers (ok)
 
 Address of - @
 Pointer dereference - *
@@ -29,7 +29,7 @@ ptr a : int[num]
 h3. Pointers and arrays
 
 int x[num] => @ x = @ x[zero]
-int ptr p[]
+ptr p : int []
 p = @ x => @ x[zero]
 *p = *@ x => *@ x[zero] => x[zero]
 *(p + 1) = *(@ x + 1) => *(@ x[zero] + 1) => *(@ x[one]) => x[one]
