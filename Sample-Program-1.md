@@ -29,9 +29,9 @@ def main() -> int
   p1.age = 1
 
   # On heap
-  p2 = Person.new {
+  struct Person ptr p2 = Person.new do
     return 1
-  }
+  end
   *p2.name = "Lang"
   *p2.age = 2
 
