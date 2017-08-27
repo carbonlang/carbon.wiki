@@ -19,9 +19,6 @@ def main() -> int
 
   a1 = @i
 
-  int a1 = 16#FFFFFFFF
-  int a2 = 8#77777777
-  int a3 = 2#00001111
   int a1 = 16xFFFFFFFF
   int a2 = 8x77777777
   int a3 = 2x00001111
