@@ -23,7 +23,7 @@ def main() -> int
   int code = 8x7777
   int bit = 2x01010101
   struct Person p1 # On stack
-  addr p : ptr : int
+  addr p : addr : int
 
   i = 0
   c = 'a'
