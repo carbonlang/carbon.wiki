@@ -22,9 +22,9 @@ h3. Pointers
 Address of - @
 Pointer dereference - *
 
-int ptr a;
-int ptr a[num];
-(int ptr) a[num];
+ptr a : int
+ptr a[num] : int
+ptr a : int[num]
 
 h3. Pointers and arrays
 
