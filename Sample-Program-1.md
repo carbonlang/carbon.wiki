@@ -1,19 +1,24 @@
 ```
+
+# Structure definition
 struct Person
   string name
   int age
-  def init(string n, int a)
-    name = n
-    age = a
+  def print()
+    puts "name = #{name} and age = #{age}"
   end
 end
 
+# Global variable
 int $timestamp = 0 
 
+# Global constants
+const float PI = 3.14
+
 def main() -> int
-  int i
-  char c
-  float f
+  int i = 0
+  char c = '\0'
+  float f = 0.0
   struct Person p1 # On stack
 
   i = 0
