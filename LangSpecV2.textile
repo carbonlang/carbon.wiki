@@ -13,7 +13,7 @@ float(32|64|128)
 
 [datatype] [variable1], [variable2], ... = value
 
-Base prefix for numbers - 16#, 8#, 10# (default), 2# / 16x, 8x, 10x, 2x
+Base prefix for numbers - 16x, 10x, 8x, 2x
 Numbers can be split by _ character
 Numeric literals are of type int by default hence we need to use suffix U/L/UL/LL/ULL at time of comparison/shift operations
 
