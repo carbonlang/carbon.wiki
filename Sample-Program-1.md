@@ -19,6 +19,9 @@ def main() -> int
   int i = 0
   char c = '\0'
   float f = 0.0
+  int addr = 16#FFFFFFFF
+  int code = 8#7777
+  int bit = 2#01010101
   struct Person p1 # On stack
 
   i = 0
