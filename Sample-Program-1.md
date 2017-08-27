@@ -32,7 +32,7 @@ def main() -> int
   p1.age = 1
 
   # On heap
-  struct Person ptr p2 = Person.new do
+  struct Person *p2 = Person.new do
     return 1
   end
   *p2.name = "Lang"
