@@ -96,13 +96,10 @@ func double(ref int b[]) {
 
 h3. Constants
 
-const
-const_ptr
-
 const int x;
-const int ptr x;
-int const_ptr x;
-const int const_ptr x;
+const ptr x : int
+ptr x : const int
+const ptr x : const int
 
 h3. Composite datatypes
 
