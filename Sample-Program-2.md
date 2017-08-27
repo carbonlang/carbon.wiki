@@ -1,0 +1,15 @@
+```
+# Pointer program addr/ptr
+def main() -> int
+  int i = 100
+  ptr a1 : int # Pointer to integer
+  ptr a2 : ptr : ptr : int[] # Pointer to pointer to pointer to integer array
+  ptr a3 : int[100] # Pointer to integer array of 100 elements
+  ptr a4[100] : int # Array of 100 integer pointers
+
+  ptr f1 : (int, int) -> ptr : float[]
+
+  a1 = @i
+
+end
+```
