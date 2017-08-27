@@ -23,7 +23,7 @@ def main() -> int
   int code = 8x7777
   int bit = 2x01010101
   struct Person p1 # On stack
-  ptr p : ptr : int
+  addr p : ptr : int
 
   i = 0
   c = 'a'
@@ -33,7 +33,7 @@ def main() -> int
   p1.age = 1
 
   # On heap
-  ptr p2 : struct Person = Person.new do
+  addr p2 : struct Person = Person.new do
     return 1
   end
   *p2.name = "Lang"
