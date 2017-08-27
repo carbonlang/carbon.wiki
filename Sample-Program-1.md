@@ -41,5 +41,8 @@ def main() -> int
   end
 
   $timestamp = 1
+
+  # Exit main program with success
+  return 0
 end
 ```
