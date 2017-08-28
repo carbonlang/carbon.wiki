@@ -139,58 +139,66 @@ type large_int = int64
 type int_arr = int ptr [size] // integer array
 type func_sq = (p1, p2) -> (r1, r2) // function type
 
-h3. Assignments
+h3. Assignments (ok)
 
-x = 5;
-x, y = f();
-x, y = 3, 4;
-_ = f(); // blank, ignore
+x = 5
+x, y = f()
+x, y = 3, 4
+_ = f() // blank, ignore
 
-h3. If statements
+h3. If statements (ok)
 
-if __ {
-}
-if simple-statement; __ {
-} else {
-}
+if __
+end
 
-h3. Ternary operator (??)
+if __
+...
+elif
+...
+else
+...
+end
+
+h3. Ternary operator (ok)
 
 If condition is true, first expression is evaluated and becomes the result, if false the second expression is evaluated and becomes the result. Only one of two expressions is ever evaluated.
 
 [variable] = [condition] ? [if true] : [if false]
 
-h3. Switch statements
+h3. Switch statements (ok)
 
-switch simple-statement; __ {
-case 1, 2, 3 :
-case i < 10 :
-default :
-}
+switch __
+  case 1, 2, 3 :
+  case i < 10 :
+  default :
+end
 
-switch { // true
-}
+switch //true
+end
 
-h3. For loop
+h3. For loop (ok)
 
-for {
-}
-for a < b {
-}
-for int i = 0; i < 10; i++ {
-}
-foreach [index], [value] in [collection] { // collection = array, range
-}
+for
+end
 
-h3. While and Do - While Loops
+for a < b
+end
 
-while [condition] {
-}
+for i = 0; i < 10; i++
+end
 
-do {
-} while [condition]
+foreach [index], [value] in [collection] // collection = array, range
+end
 
-h3. Return
+h3. While and Do - While Loops (ok)
+
+while [condition]
+end
+
+do
+while [condition]
+
+h3. Return (ok)
 
 return // no return or named parameter for result
 return x, y
