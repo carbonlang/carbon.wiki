@@ -52,7 +52,7 @@ free(c3)
 
 size(datatype)
 
-h3. Functions
+h3. Functions (ok)
 
 def f1(p1, p2) -> (r1, r2)
 end
