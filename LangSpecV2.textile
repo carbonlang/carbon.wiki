@@ -198,8 +198,9 @@ continue // for fall through in switch statements
 
 h3. Defer
 
-defer {
-}
+defer
+  ...
+end
 
 h3. Label (ok)
 
