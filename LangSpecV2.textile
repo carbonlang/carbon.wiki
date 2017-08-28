@@ -50,6 +50,8 @@ c3 = calloc(num) # allocate by size in bytes, returns generic pointer address
 free(c2)
 free(c3)
 
+size(datatype)
+
 h3. Functions
 
 def f1(p1, p2) -> (r1, r2)
