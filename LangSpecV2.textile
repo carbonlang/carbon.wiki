@@ -129,16 +129,16 @@ switch iso_week {
     case weekdays.SUNDAY : ... // all cases MUST be listed
 }
 
-h3. Generic pointer
+h3. Generic pointer (ok)
 
 ptr z : generic # It can point to any address, no need of type cast.
 
-h3. Custom datatype
+h3. Custom datatype (ok)
 
 Defines a totally new type.
 
-type large_int = int64
-type int_arr = int ptr [size] // integer array
+type large_int = int64 // integer type
+type int_arr = ptr : int[size] // integer array type
 type func_sq = (p1, p2) -> (r1, r2) // function type
 
 h3. Assignments (ok)
