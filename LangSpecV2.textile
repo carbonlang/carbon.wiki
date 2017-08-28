@@ -189,7 +189,7 @@ h3. Return (ok)
 return // no return or named parameter for result
 return x, y
 
-h3. Other statements
+h3. Other statements (ok)
 
 break [label]
 continue [label]
@@ -201,11 +201,11 @@ h3. Defer
 defer {
 }
 
-h3. Label
+h3. Label (ok)
 
 label1: statements...
 
-h3. Operators
+h3. Operators (ok)
 
 Arithmetic operators : <notextile>+</notextile>, <notextile>-</notextile>, *, /, %
 Bitwise operators : & (AND), | (OR), ^ (XOR), &^ (AND-NOT)
@@ -218,7 +218,9 @@ Type conversion : (new-type)x
 
 h3. Built-in functions / operators
 
-len() sizeof()
+len()
+size()
+new(), alloc(), calloc(), free()
 
 h3. Namespace / Modules
 
