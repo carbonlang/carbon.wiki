@@ -24,7 +24,7 @@ Pointer dereference - *
 
 ptr a : int
 ptr a[num] : int
-ptr a : int[num]
+ptr a : int [num]
 
 ptr z : generic # generic address
 
@@ -50,40 +50,24 @@ c3 = calloc(num) # allocate by size in bytes, returns generic pointer address
 free(c2)
 free(c3)
 
-int x[] = new int[num] {
-    // on error
-}
-
-def int $x[] // global declaration
-
-$x = new int[num] ? {
-    // on error
-}
-
-delete($x)
-
-$x can be used later
-
-Useful for allocating memory on heap and using a normal variable name rather than pointer
-
 h3. Functions
 
-func f1(p1, p2) -> (r1, r2) {
-}
+def f1(p1, p2) -> (r1, r2)
+end
 
-func f1(p1, p2) { // void return
-}
+def f1(p1, p2)
+end
 
-func f1(p1, p2) _noreturn { // function does not return [1]
-}
+def f1(p1, p2)
+end
 
 Function type = (p1, p2) -> (r1, r2)
 
-Function pointer = (p1, p2) -> (r1, r2) ptr z;
+Function pointer = ptr fn : (p1, p2) -> (r1, r2)
 
-Pointer to array of function pointers = (p1, p2) -> (r1, r2) ptr z[];
+Pointer to array of function pointers = ptr fn : (p1, p2) -> (r1, r2) [num]
 
-Array of function pointers = ((p1, p2) -> (r1, r2) ptr) z[];
+Array of function pointers = ptr fn[num] : (p1, p2) -> (r1, r2)
 
 h3. Arguments
 
