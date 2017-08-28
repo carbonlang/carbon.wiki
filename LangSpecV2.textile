@@ -28,7 +28,7 @@ ptr a : int [num]
 
 ptr z : generic # generic address
 
-h3. Pointers and arrays
+h3. Pointers and arrays (ok)
 
 int x[num] => @ x = @ x[zero]
 ptr p : int []
@@ -71,11 +71,10 @@ Pointer to array of function pointers = ptr fn : (p1, p2) -> (r1, r2) [num]
 
 Array of function pointers = ptr fn[num] : (p1, p2) -> (r1, r2)
 
-h3. Arguments
+h3. Arguments (ok)
 
 - Pass by value for all datatypes (default). Note arrays are not allowed as pass by values.
 - Pass by reference using pointers
-- Pass as alias using reference variables (ref)
 
 h3. Constants (ok)
 
