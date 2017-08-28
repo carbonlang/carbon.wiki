@@ -19,8 +19,22 @@ def main() -> int
 
   a1 = @i
 
-  int a1 = 16xFFFFFFFF
-  int a2 = 8x77777777
-  int a3 = 2x00001111
+  int b1 = 16xFFFFFFFF
+  int b2 = 8x77777777
+  int b3 = 2x00001111
+
+
+  ptr c1 : int
+  c1 = new(int)
+  if c1 == nil
+    # error handling
+  end
+  free(c1)
+
+  c2 = alloc(num) # returns generic pointer address
+  c3 = calloc(num) # returns generic pointer address
+  free(c2)
+  free(c3)
+
 end
 ```
