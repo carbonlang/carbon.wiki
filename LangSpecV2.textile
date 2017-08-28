@@ -26,6 +26,8 @@ ptr a : int
 ptr a[num] : int
 ptr a : int[num]
 
+ptr z : generic # generic address
+
 h3. Pointers and arrays
 
 int x[num] => @ x = @ x[zero]
