@@ -129,9 +129,9 @@ switch iso_week {
     case weekdays.SUNDAY : ... // all cases MUST be listed
 }
 
-h3. Generic (void)
+h3. Generic pointer
 
-generic ptr x;
+ptr z : generic # It can point to any address, no need of type cast.
 
 h3. Custom datatype
 
