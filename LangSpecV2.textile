@@ -77,23 +77,6 @@ h3. Arguments
 - Pass by reference using pointers
 - Pass as alias using reference variables (ref)
 
-h3. Reference variables (del)
-
-int a = 100;
-double(ref a);
-func double(ref int z) {
-    z = 10;
-}
-int z[size];
-double(z);
-func double(ref int b[]) {
-}
-
-- z and a have same value in symbol table. value type.
-- z cannot be dereferenced. *a is not allowed.
-- address of operator is permitted. @z = @a.
-- can create reference types of pointer variables.
-
 h3. Constants (ok)
 
 const int x;
@@ -101,31 +84,35 @@ const ptr x : int
 ptr x : const int
 const ptr x : const int
 
-h3. Composite datatypes
+h3. Composite datatypes (part ok)
 
-array = []
+int a[num] # Arrays
 
 if a[num] ? {
-    // error
+    // TODO
 }
 
-struct // on pass by value copy the values and access using . & -> operators
+struct Person # When passed by value copy the values and access using . & when pass as pointer use -> operator
+
+end
 
 string = " "
 
-enum weekdays { SUNDAY = 1, MONDAY, .... };
+enum Weekdays : long
+  SUNDAY = 1,
+  MONDAY,
+  ....
+end
 
-enum weekdays { SUNDAY = 1, MONDAY, .... } iso_week = weekdays.SUNDAY @long; // enum attribute [1]
+struct Weekdays iso_week = Weekdays.SUNDAY
 
-enum weekdays iso_week = weekdays.MONDAY;
+iso_week = Weekdays.SUNDAY;
 
-iso_week = weekdays.SUNDAY;
+int x = (int)Weekdays.SUNDAY; # explicit convert to int or respective type
 
-int x = (int)weekdays.SUNDAY; // explicit convert to int or respective type
-
-switch iso_week {
-    case weekdays.SUNDAY : ... // all cases MUST be listed
-}
+switch iso_week
+    case weekdays.SUNDAY : ... # all cases MUST be listed
+end
 
 h3. Generic pointer (ok)
 
