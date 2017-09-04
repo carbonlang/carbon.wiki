@@ -3,3 +3,5 @@
 [ANSI C Flex Code](http://www.quut.com/c/ANSI-C-grammar-l-2011.html)
 
 [ANSI C YACC Code](http://www.quut.com/c/ANSI-C-grammar-y-2011.html)
+
+[Go Compiler](https://github.com/golang/go/tree/release-branch.go1.4/src/cmd/gc)
