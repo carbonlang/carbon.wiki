@@ -221,23 +221,34 @@ new(), alloc(), calloc(), free()
 
 h3. Namespace / Modules
 
-module [...] // file level
+module m1 # file level
 
-module [...] {
-}
+module m2
+end
 
-module [...] { // nested module
-   module [...] {
-   }
-}
+module m3 # nested module
+   module c3
+   end
+end
 
-module linux.fs.ext4 // nested module
+module linux.fs.ext4 # nested module
+end
 
-ren/use module [old name] // full include within current namespace
-ren/use module [old name] as [new name]
+require 'f1' # full include within current namespace
+require "./f2" # include module from current path
+require './f3.crb' # include a source file
 
-include "..." // include file
-include <...>
+use m2 = m1.x1.c1 #rename a module, scope rules apply
+
+Notes :
+- require is a executable statement, hence it can be used anywhere
+- access module using the "." operator
+- scope rules apply
+
+h3. Strings
+
+'...'
+"..."
 
 h3. Assembly (ok)
 
