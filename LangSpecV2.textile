@@ -41,7 +41,7 @@ h3. New/Alloc/Calloc/Free (ok)
 ptr c1 : int
 c1 = new(int) # allocation by data type, zero out the memory
 if c1 == nil
-  # error handling
+...
 end
 free(c1)
 
@@ -78,7 +78,7 @@ h3. Arguments (ok)
 
 h3. Constants (ok)
 
-const int x;
+const int x
 const ptr x : int
 ptr x : const int
 const ptr x : const int
@@ -87,11 +87,7 @@ h3. Composite datatypes (part ok)
 
 int a[num] # Arrays
 
-if a[num] ? {
-    // TODO
-}
-
-struct Person # When passed by value copy the values and access using . & when pass as pointer use -> operator
+struct Person # When passed by value copy the values and access using "." and when pass as pointer use -> operator
 
 end
 
@@ -243,14 +239,14 @@ ren/use module [old name] as [new name]
 include "..." // include file
 include <...>
 
-h3. Assembly
+h3. Assembly (ok)
 
-asm {
-}
+asm
+end
 
-register prefix with %
+register prefix with @
 
-h3. Assert
+h3. Assert (ok)
 
 assert()
 static_assert()
