@@ -1,7 +1,11 @@
-h3. Globals (ok)
+h3. Globals (todo)
 
 $ - Prefix to declare and access global variables
 datatype $varname
+
+module Global
+...
+end
 
 h3. Basic datatypes (ok)
 
