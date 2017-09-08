@@ -198,6 +198,10 @@ defer
   ...
 end
 
+h3. Error handling
+
+No exceptions
+
 h3. Label (ok)
 
 label1: statements...
