@@ -227,7 +227,7 @@ len()
 size()
 new(), alloc(), calloc(), free()
 
-h3. Namespace / Modules
+h3. Namespace / Modules (todo)
 
 module m1 # file level
 
@@ -244,7 +244,10 @@ end
 
 require 'f1' # full include within current namespace
 require "./f2" # include module from current path
+
 require './f3.crb' # include a source file
+or
+include './f3.crb'
 
 use m2 = m1.x1.c1 #rename a module, scope rules apply
 
