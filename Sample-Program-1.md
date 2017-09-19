@@ -10,10 +10,14 @@ struct Person
 end
 
 # Global variable
-int $timestamp = 0 
+module Global
+  int timestamp = 0 
+end
 
 # Global constants
-const float PI = 3.14
+module Global
+  const float PI = 3.14
+end
 
 def main() -> int
   int i = 0
@@ -23,12 +27,12 @@ def main() -> int
   int code = 8x7777
   int bit = 2x01010101
   struct Person p1 # On stack
-  const ptr r1 : addr : int = @i
+  const ptr r1 : int = @i
   ptr r2 : const int
 
   i = 0
   c = 'a'
-  f = 23.45
+  f = Global.PI + 23.45
 
   p1.name = "Carbon"
   p1.age = 1
@@ -45,7 +49,7 @@ def main() -> int
     puts "The value of i = #{i}"
   end
 
-  $timestamp = 1
+  Global.timestamp = 1
 
   # Exit main program with success
   return 0
