@@ -196,7 +196,7 @@ continue [label]
 goto [label]
 continue // for fall through in switch statements
 
-h3. Defer
+h3. Defer (ok)
 
 defer
   ...
@@ -221,7 +221,7 @@ Logical operators : && (AND), || (OR), ^ (NOT)
 Increament / Decrement : i++, i--
 Type conversion : (new-type)x
 
-h3. Built-in functions / operators
+h3. Built-in functions / operators (ok)
 
 len()
 size()
@@ -256,7 +256,7 @@ Notes :
 - access module using the "." operator
 - scope rules apply
 
-h3. Strings
+h3. Strings (ok)
 
 '...'
 "..."
@@ -273,7 +273,7 @@ h3. Assert (ok)
 assert()
 static_assert()
 
-h3. Comments
+h3. Comments (todo)
 
 // single line comment
 /* multi line comment */
@@ -284,9 +284,9 @@ h3. Data and function attributes (:)
 
 h3. Zero values
 
-- 0 for numeric types,
-- false for the boolean type, and
-- "" (the empty string) for strings.
+- 0 for numeric types
+- false for the boolean type
+- "" (the empty string) for strings
 
 h3. Miscellaneous
 
