@@ -22,9 +22,19 @@ $define PI 3.146
 
 def main() -> int
   float f = 0.0
+
   $ifdef PI
     f = PI
   $endif
+
+  <ifdef> PI
+    f = PI
+  <endif>
+
+  $ifdef PI
+    f = PI
+  [endif]
+
 end
 
 ```
