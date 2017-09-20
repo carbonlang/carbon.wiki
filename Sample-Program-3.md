@@ -31,7 +31,7 @@ def main() -> int
     f = PI
   <endif>
 
-  $ifdef PI
+  [ifdef] PI
     f = PI
   [endif]
 
