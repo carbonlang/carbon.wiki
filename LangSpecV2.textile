@@ -299,23 +299,22 @@ const restrict - if an underlying hardware mechanism updates the value every sec
 
 h3. Pre-processor
 
-#define - Substitutes a preprocessor macro.
-#include - Inserts a particular header from another file.
-#undef - Undefines a preprocessor macro.
-#ifdef - Returns true if this macro is defined.
-#ifndef - Returns true if this macro is not defined.
-#if - Tests if a compile time condition is true.
-#else - The alternative for #if.
-#elif - #else and #if in one statement.
-#endif - Ends preprocessor conditional.
-#error - Prints error message on stderr.
-#pragma - Issues special commands to the compiler, using a standardized method.
+$define - Substitutes a preprocessor macro.
+$undef - Undefines a preprocessor macro.
+$ifdef - Returns true if this macro is defined.
+$ifndef - Returns true if this macro is not defined.
+$if - Tests if a compile time condition is true.
+$else - The alternative for #if.
+$elseif - #else and #if in one statement.
+$end - Ends preprocessor conditional.
+$error - Prints error message on stderr.
+$pragma - Issues special commands to the compiler, using a standardized method.
 
-Stringize (#) Operator - converts a macro parameter into a string constant.
-#define message_for(a, b) printf(#a " and " #b ": are friends!\n") => Someone and Noone: are friends!
+Stringize ($) Operator - converts a macro parameter into a string constant.
+$define message_for(a, b) printf($a " and " $b " : are friends!\n") => Someone and None : are friends!
 
 Token Pasting (##) Operator - It permits two separate tokens in the macro definition to be joined into a single token.
-#define sayhello(n) printf ("times " #n " = %d", greet##n) -> printf ("times 50 = %d", greet50);
+$define sayhello(n) printf ("times " $n " = %d", greet$$n) -> printf ("times 50 = %d", greet50);
 
 Macro Continuation () Operator [1]
 
