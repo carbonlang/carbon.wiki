@@ -295,9 +295,7 @@ const, restrict, volatile, atomic
 extern, static, thread_local, auto, register
 const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
 
-
-
-h3. Pre-processor
+h3. Pre-processor (todo)
 
 $define - Substitutes a preprocessor macro.
 $undef - Undefines a preprocessor macro.
@@ -316,6 +314,4 @@ $define message_for(a, b) printf($a " and " $b " : are friends!\n") => Someone a
 Token Pasting ($$) Operator - It permits two separate tokens in the macro definition to be joined into a single token.
 $define sayhello(n) printf ("times " $n " = %d", greet$$n) -> printf ("times 50 = %d", greet50);
 
-Macro Continuation () Operator [1]
-
-Macros ??? [1]
+__LINE__, __FILE__, __DATE__, __TIME__
