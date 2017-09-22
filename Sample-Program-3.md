@@ -17,6 +17,9 @@ def main() -> int
   $ifdef PI
     f = PI
   $end
+
+  DEBUG(f)
+
 end
 
 ```
