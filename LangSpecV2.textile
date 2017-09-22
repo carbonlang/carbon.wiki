@@ -314,4 +314,4 @@ $define message_for(a, b) printf($a " and " $b " : are friends!\n") => Someone a
 Token Pasting ($$) Operator - It permits two separate tokens in the macro definition to be joined into a single token.
 $define sayhello(n) printf ("times " $n " = %d", greet$$n) -> printf ("times 50 = %d", greet50);
 
-__LINE__, __FILE__, __DATE__, __TIME__
+__ LINE __, __ FILE __, __ DATE __, __ TIME __
