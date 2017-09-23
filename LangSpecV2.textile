@@ -291,9 +291,10 @@ h3. Zero values
 h3. Miscellaneous
 
 static keyword - variable that saves its state even after function exits.
-const, restrict, volatile, atomic
-extern, static, thread_local, auto, register
 const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
+
+Type qualifiers - const, volatile, restrict, atomic
+Storage class - extern, auto, register, static
 
 h3. Pre-processor (todo)
 
