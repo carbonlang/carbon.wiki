@@ -316,3 +316,14 @@ Token Pasting ($$) Operator - It permits two separate tokens in the macro defini
 $define sayhello(n) printf ("times " $n " = %d", greet$$n) -> printf ("times 50 = %d", greet50);
 
 __ LINE __, __ FILE __, __ DATE __, __ TIME __
+
+h3. TODO
+- Globals
+- Composite datatype
+- Error handling
+- Namespace / modules
+- Srtings
+- Comments
+- Data and function attributes
+- Preprocessor
+- Public / Private - function, variables, struct
