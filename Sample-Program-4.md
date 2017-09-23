@@ -1,3 +1,4 @@
+```
 # Public and private functions
 
 # Structure definition
@@ -16,3 +17,4 @@ end
 _def math() -> float
   return 0.0
 end
+```
