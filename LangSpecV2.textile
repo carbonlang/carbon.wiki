@@ -281,7 +281,7 @@ h3. Comments (todo)
 h3. Data and function attributes (:)
 
 [attribute(param1, param2 = value2, ...)]
-:< Name of attribute > (Value1, Value2 = ...)
+:Name of attribute(param1, pram2 = value2, ...)
 
 h3. Zero values
 
