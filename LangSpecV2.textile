@@ -1,9 +1,4 @@
-h3. Globals (todo)
-
-% - Prefix to declare and access global variables
-int %g1
-
-%g1 = 100
+h3. Globals (ok)
 
 module Global
 ...
