@@ -261,6 +261,8 @@ Notes :
 
 h3. Strings (todo)
 
+string var1
+
 '...'
 "..."
 
