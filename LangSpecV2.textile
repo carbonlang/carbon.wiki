@@ -84,15 +84,13 @@ const ptr x : int
 ptr x : const int
 const ptr x : const int
 
-h3. Composite datatypes - Array, Struct, Enum (part ok)
+h3. Composite datatypes - Array, Struct, Enum (ok)
 
 int a[num] // Arrays
 
 struct Person // When passed by value copy the values and access using "." and when pass as pointer use -> operator
-
+...
 end
-
-string = " "
 
 enum Weekdays : long
   SUNDAY = 1,
@@ -132,6 +130,7 @@ _ = f() // blank, ignore
 h3. If statements (ok)
 
 if __
+...
 end
 
 if __
@@ -157,28 +156,35 @@ switch __
 end
 
 switch // true
+...
 end
 
 h3. For loop (ok)
 
 for
+...
 end
 
 for a < b
+...
 end
 
 for i = 0; i < 10; i++
+...
 end
 
 foreach [index], [value] in [collection] // collection = array, range
+...
 end
 
 h3. While and Do - While Loops (ok)
 
 while [condition]
+...
 end
 
 do
+...
 while [condition]
 
 h3. Return (ok)
@@ -253,7 +259,7 @@ Notes :
 - access module using the "." operator
 - scope rules apply
 
-h3. Strings (ok)
+h3. Strings (todo)
 
 '...'
 "..."
