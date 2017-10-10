@@ -2,7 +2,8 @@ h3. Globals (todo)
 
 % - Prefix to declare and access global variables
 int %g1
-datatype %varname
+
+%g1 = 100
 
 module Global
 ...
