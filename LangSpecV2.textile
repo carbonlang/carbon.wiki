@@ -84,7 +84,7 @@ const ptr x : int
 ptr x : const int
 const ptr x : const int
 
-h3. Composite datatypes (part ok)
+h3. Composite datatypes - Array, Struct, Enum (part ok)
 
 int a[num] // Arrays
 
@@ -261,9 +261,10 @@ h3. Strings (ok)
 h3. Assembly (ok)
 
 asm
+  mov %r1, 100
 end
 
-register prefix with @
+register prefix with %
 
 h3. Assert (ok)
 
