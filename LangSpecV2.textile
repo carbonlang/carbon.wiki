@@ -27,7 +27,7 @@ ptr a : int
 ptr a[num] : int
 ptr a : int [num]
 
-ptr z : generic # generic address
+ptr z : generic // generic address
 
 h3. Pointers and arrays (ok)
 
@@ -40,14 +40,14 @@ p = @ x => @ x[zero]
 h3. New/Alloc/Calloc/Free (ok)
 
 ptr c1 : int
-c1 = new(int) # allocation by data type, zero out the memory
+c1 = new(int) // allocation by data type, zero out the memory
 if c1 == nil
 ...
 end
 free(c1)
 
-c2 = alloc(num) # allocate by size in bytes, returns generic pointer address
-c3 = calloc(num) # allocate by size in bytes, returns generic pointer address
+c2 = alloc(num) // allocate by size in bytes, returns generic pointer address
+c3 = calloc(num) // allocate by size in bytes, returns generic pointer address
 free(c2)
 free(c3)
 
@@ -86,9 +86,9 @@ const ptr x : const int
 
 h3. Composite datatypes (part ok)
 
-int a[num] # Arrays
+int a[num] // Arrays
 
-struct Person # When passed by value copy the values and access using "." and when pass as pointer use -> operator
+struct Person // When passed by value copy the values and access using "." and when pass as pointer use -> operator
 
 end
 
@@ -102,17 +102,17 @@ end
 
 struct Weekdays iso_week = Weekdays.SUNDAY
 
-iso_week = Weekdays.SUNDAY;
+iso_week = Weekdays.SUNDAY
 
-int x = (int)Weekdays.SUNDAY; # explicit convert to int or respective type
+int x = (int)Weekdays.SUNDAY // explicit convert to int or respective type
 
 switch iso_week
-    case weekdays.SUNDAY : ... # all cases MUST be listed
+    case weekdays.SUNDAY : ... // all cases MUST be listed
 end
 
 h3. Generic pointer (ok)
 
-ptr z : generic # It can point to any address, no need of type cast.
+ptr z : generic // It can point to any address, no need of type cast.
 
 h3. Custom datatype (ok)
 
@@ -156,7 +156,7 @@ switch __
   default :
 end
 
-switch //true
+switch // true
 end
 
 h3. For loop (ok)
@@ -226,27 +226,27 @@ new(), alloc(), calloc(), free()
 
 h3. Namespace / Modules (todo)
 
-module m1 # file level
+module m1 // file level
 
 module m2
 end
 
-module m3 # nested module
+module m3 // nested module
    module c3
    end
 end
 
-module linux.fs.ext4 # nested module
+module linux.fs.ext4 // nested module
 end
 
-require 'f1' # full include within current namespace
-require "./f2" # include module from current path
+require 'f1' // full include within current namespace
+require "./f2" // include module from current path
 
-require './f3.crb' # include a source file
+require './f3.crb' // include a source file
 or
 include './f3.crb'
 
-use m2 = m1.x1.c1 #rename a module, scope rules apply
+use m2 = m1.x1.c1 // rename a module, scope rules apply
 
 Notes :
 - require is a executable statement, hence it can be used anywhere
@@ -272,7 +272,7 @@ static_assert()
 
 h3. Comments (todo)
 
-# single line comment
+// single line comment
 /* multi line comment */
 
 h3. Data and function attributes (:)
@@ -296,31 +296,31 @@ Storage class - extern, auto, register, static
 
 h3. Pre-processor (todo)
 
-$define - Substitutes a preprocessor macro.
-$undef - Undefines a preprocessor macro.
-$ifdef - Returns true if this macro is defined.
-$ifndef - Returns true if this macro is not defined.
-$if - Tests if a compile time condition is true.
-$else - The alternative for #if.
-$elseif - #else and #if in one statement.
-$end - Ends preprocessor conditional.
-$error - Prints error message on stderr.
-$pragma - Issues special commands to the compiler, using a standardized method.
+#define - Substitutes a preprocessor macro.
+#undef - Undefines a preprocessor macro.
+#ifdef - Returns true if this macro is defined.
+#ifndef - Returns true if this macro is not defined.
+#if - Tests if a compile time condition is true.
+#else - The alternative for #if.
+#elseif - #else and #if in one statement.
+#end - Ends preprocessor conditional.
+#error - Prints error message on stderr.
+#pragma - Issues special commands to the compiler, using a standardized method.
 
-Stringize ($) Operator - converts a macro parameter into a string constant surrounded by quotes.
-$define message_for(a, b) printf($a " and " $b " : are friends!\n") => Someone and None : are friends!
+Stringize (#) Operator - converts a macro parameter into a string constant surrounded by quotes.
+#define message_for(a, b) printf(#a " and " #b " : are friends!\n") => Someone and None : are friends!
 
-Token Pasting ($$) Operator - It permits two separate tokens in the macro definition to be joined into a single token.
-$define sayhello(n) printf ("times " $n " = %d", greet$$n) -> printf ("times 50 = %d", greet50);
+Token Pasting (##) Operator - It permits two separate tokens in the macro definition to be joined into a single token.
+#define sayhello(n) printf ("times " #n " = %d", greet##n) -> printf ("times 50 = %d", greet50);
 
 __ LINE __, __ FILE __, __ DATE __, __ TIME __
 
 h3. TODO
+
 - Composite datatype
 - Error handling
 - Namespace / modules
-- Srtings
-- Comments Vs Pre-processor
+- Strings
 - Data and function attributes
 - Preprocessor
 - Public / Private - function, variables, struct
