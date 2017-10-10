@@ -261,10 +261,28 @@ Notes :
 
 h3. Strings (todo)
 
-string var1
+- immutable
+- equivalent to struct { length, encoding, data pointer }
 
-'...'
-"..."
+string[char|utf8|utf16|utf32] str1
+
+'...' = %q{...} // raw string
+"..." = %Q{...}
+
+"... #{var1} ..." // variable substitution
+
+"..." + "..." // contact string
+
+print("hello world") - normal print
+printn("hello world") - print with new line added automatically at the end of line
+printf("hello world from %s", name) - print with support for formatted output
+
+string heredoc = ~ <<++  // ~ = remove extra space from start of line & [++] optional marker
+  data starts from here
+  optional marker can be any character(s)
+  start-marker if it contains { or [ like characters then it will automatically substitute the } or ] as end-marker
+  data ends here
+++>> // extra spaces are removed from the start of heredoc-end line
 
 h3. Assembly (ok)
 
@@ -326,7 +344,6 @@ __ LINE __, __ FILE __, __ DATE __, __ TIME __
 
 h3. TODO
 
-- Composite datatype
 - Error handling
 - Namespace / modules
 - Strings
