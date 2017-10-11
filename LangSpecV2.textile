@@ -1,5 +1,8 @@
 h3. Globals (ok)
 
+- Explicit global variables not allowed
+- Use module variables / constants
+
 module Global
 ...
 end
@@ -230,7 +233,7 @@ len()
 size()
 new(), alloc(), calloc(), free()
 
-h3. Namespace / Modules (todo)
+h3. Modules (todo)
 
 modules can have module level variables / constants.
 
@@ -299,15 +302,14 @@ h3. Assert (ok)
 assert()
 static_assert()
 
-h3. Comments (todo)
+h3. Comments (ok)
 
 // single line comment
 /* multi line comment */
 
-h3. Data and function attributes (:)
+h3. Data and function attributes (todo)
 
 [attribute(param1, param2 = value2, ...)]
-:Name of attribute(param1, pram2 = value2, ...)
 
 h3. Zero values
 
@@ -355,7 +357,7 @@ __ LINE __, __ FILE __, __ DATE __, __ TIME __
 h3. TODO
 
 - Error handling
-- Namespace / modules
+- Modules
 - Strings
 - Data and function attributes
 - Preprocessor
