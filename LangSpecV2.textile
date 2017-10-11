@@ -328,6 +328,12 @@ h3. Access modifiers (todo)
 
 - function / modules variables / structure definition
 
+h3. Custom types
+
+type fun = int // new type
+
+type int = integer // type alias
+
 h3. Miscellaneous (todo)
 
 static keyword - variable that saves its state even after function exits.
