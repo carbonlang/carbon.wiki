@@ -315,6 +315,14 @@ h3. Zero values
 - false for the boolean type
 - "" (the empty string) for strings
 
+h3. Access modifiers
+
+- public (default, anyone can access)
+- private (access only within the same module)
+- protected (access only within the same module or sub-modules)
+
+- function / modules variables / structure definition
+
 h3. Miscellaneous
 
 static keyword - variable that saves its state even after function exits.
