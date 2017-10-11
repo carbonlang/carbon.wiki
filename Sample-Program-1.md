@@ -1,20 +1,20 @@
 ```
 
-# Structure definition
+// Structure definition
 struct Person
   string name
   int age
   def print()
-    puts "name = #{name} and age = #{age}"
+    print "name = #{name} and age = #{age}"
   end
 end
 
-# Global variable
+// Global variable
 module Global
   int timestamp = 0 
 end
 
-# Global constants
+// Global constants
 module Global
   const float PI = 3.14
 end
@@ -44,14 +44,14 @@ def main() -> int
   *p2.name = "Lang"
   *p2.age = 2
 
-  # This is a single line comment
+  // This is a single line comment
   for i = 0; i < 100; i++
     puts "The value of i = #{i}"
   end
 
   Global.timestamp = 1
 
-  # Exit main program with success
+  // Exit main program with success
   return 0
 end
 ```
