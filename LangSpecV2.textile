@@ -259,6 +259,9 @@ include './f3.crb'
 
 use m2 = m1.x1.c1 // rename a module, scope rules apply
 
+- module name independent of file name
+- when compiling specify output file name as -o parameter
+
 Notes :
 - require is a executable statement, hence it can be used anywhere
 - access module using the "." operator
