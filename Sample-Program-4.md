@@ -1,7 +1,7 @@
 ```
-# Public and private functions
+// Public and private access specifier
 
-# Structure definition
+// Structure definition
 public struct Person
   string name
   int age
@@ -14,7 +14,8 @@ public def calculate() -> int
   return 10
 end
 
-_def math() -> float
+private def math() -> float
   return 0.0
 end
+
 ```
