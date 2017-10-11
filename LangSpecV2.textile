@@ -232,6 +232,8 @@ new(), alloc(), calloc(), free()
 
 h3. Namespace / Modules (todo)
 
+modules can have module level variables / constants.
+
 module m1 // file level
 
 module m2
