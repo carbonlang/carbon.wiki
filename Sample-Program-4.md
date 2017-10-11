@@ -1,4 +1,6 @@
 ```
+module demo
+
 // Public and private access specifier
 
 // Structure definition
@@ -15,6 +17,10 @@ public def calculate() -> int
 end
 
 private def math() -> float
+  return 0.0
+end
+
+protect def sin()
   return 0.0
 end
 
