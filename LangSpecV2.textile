@@ -311,21 +311,21 @@ h3. Data and function attributes (todo)
 
 [attribute(param1, param2 = value2, ...)]
 
-h3. Zero values
+h3. Zero values (ok)
 
 - 0 for numeric types
 - false for the boolean type
 - "" (the empty string) for strings
 
-h3. Access modifiers
+h3. Access modifiers (todo)
 
 - public (default, anyone can access)
 - private (access only within the same module)
-- protected (access only within the same module or sub-modules)
+- protect (access only within the same module or sub-modules)
 
 - function / modules variables / structure definition
 
-h3. Miscellaneous
+h3. Miscellaneous (todo)
 
 static keyword - variable that saves its state even after function exits.
 const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
