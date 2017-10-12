@@ -237,7 +237,7 @@ h3. Modules (todo)
 
 modules can have module level variables / constants.
 
-module m1 // file level
+module m1 : // anything after it till the end of the file part of the module
 
 module m2
 end
