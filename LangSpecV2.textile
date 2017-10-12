@@ -250,19 +250,15 @@ end
 module linux.fs.ext4 // nested module
 end
 
-require 'f1' // full include within current namespace
-require "./f2" // include module from current path
-
-require './f3.crb' // include a source file
-or
-include './f3.crb'
+require 'f1' // include from $LOAD_PATH
+require "./f2" // include from current path
+require './f3.crb' // include a source file from current path
 
 use m2 = m1.x1.c1 // rename a module, scope rules apply
 
+Notes :
 - module name independent of file name
 - when compiling specify output file name as -o parameter
-
-Notes :
 - require is a executable statement, hence it can be used anywhere
 - access module using the "." operator
 - scope rules apply
