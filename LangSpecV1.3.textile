@@ -3,9 +3,11 @@ h3. Globals (ok)
 - Explicit global variables not allowed
 - Use module variables / constants
 
+```
 module Global
-...
-end
+    int counter
+    const int PI = 3.14
+```
 
 h3. Basic datatypes (ok)
 
@@ -26,27 +28,31 @@ h3. Pointers (ok)
 Address of - @
 Pointer dereference - *
 
+```
 ptr a : int
 ptr a[num] : int
 ptr a : int [num]
 
 ptr z : generic // generic address
+```
 
 h3. Pointers and arrays (ok)
 
+```
 int x[num] => @ x = @ x[zero]
 ptr p : int []
 p = @ x => @ x[zero]
 *p = *@ x => *@ x[zero] => x[zero]
 *(p + 1) = *(@ x + 1) => *(@ x[zero] + 1) => *(@ x[one]) => x[one]
+```
 
 h3. New/Alloc/Calloc/Free (ok)
 
+```
 ptr c1 : int
 c1 = new(int) // allocation by data type, zero out the memory
 if c1 == nil
-...
-end
+    // error handling
 free(c1)
 
 c2 = alloc(num) // allocate by size in bytes, returns generic pointer address
@@ -54,18 +60,21 @@ c3 = calloc(num) // allocate by size in bytes, returns generic pointer address
 free(c2)
 free(c3)
 
-size(datatype)
+size(int)
+```
 
 h3. Functions (ok)
 
+```
 def f1(p1, p2) -> (r1, r2)
-end
+    ...
 
 def f1(p1, p2)
-end
+    ...
 
 def f1(p1, p2)
-end
+    ...
+```
 
 Function type = (p1, p2) -> (r1, r2)
 
@@ -82,24 +91,26 @@ h3. Arguments (ok)
 
 h3. Constants (ok)
 
+```
 const int x
 const ptr x : int
 ptr x : const int
 const ptr x : const int
+```
 
 h3. Composite datatypes - Array, Struct, Enum (ok)
 
+```
 int a[num] // Arrays
 
 struct Person // When passed by value copy the values and access using "." and when pass as pointer use -> operator
-...
-end
+    int age
+    ...
 
 enum Weekdays : long
-  SUNDAY = 1,
-  MONDAY,
-  ....
-end
+    SUNDAY = 1,
+    MONDAY,
+    ...
 
 struct Weekdays iso_week = Weekdays.SUNDAY
 
@@ -109,40 +120,46 @@ int x = (int)Weekdays.SUNDAY // explicit convert to int or respective type
 
 switch iso_week
     case weekdays.SUNDAY : ... // all cases MUST be listed
-end
+```
 
 h3. Generic pointer (ok)
 
+```
 ptr z : generic // It can point to any address, no need of type cast.
+```
 
 h3. Custom datatype (ok)
 
 Defines a totally new type.
 
+```
 type large_int = int64 // integer type
 type int_arr = ptr : int[size] // integer array type
 type func_sq = (p1, p2) -> (r1, r2) // function type
+```
 
 h3. Assignments (ok)
 
+```
 x = 5
 x, y = f()
 x, y = 3, 4
 _ = f() // blank, ignore
+```
 
 h3. If statements (ok)
 
+```
 if __
-...
-end
+    ...
 
 if __
-...
+    ...
 else if __
-...
+    ...
 else
-...
-end
+    ...
+```
 
 h3. Ternary operator (ok)
 
@@ -152,61 +169,64 @@ If condition is true, first expression is evaluated and becomes the result, if f
 
 h3. Switch statements (ok)
 
+```
 switch __
-  case 1, 2, 3 :
-  case i < 10 :
-  default :
-end
+    case 1, 2, 3 :
+    case i < 10 :
+    default :
 
 switch // true
-...
-end
+    ...
+```
 
 h3. For loop (ok)
 
+```
 for
-...
-end
+    ...
 
 for a < b
-...
-end
+    ...
 
 for i = 0; i < 10; i++
-...
-end
+    ...
 
 foreach [index], [value] in [collection] // collection = array, range
-...
-end
+    ...
+```
 
 h3. While and Do - While Loops (ok)
 
+```
 while [condition]
-...
-end
+    ...
 
 do
-...
+    ...
 while [condition]
 
 h3. Return (ok)
 
+```
 return // no return or named parameter for result
 return x, y
+```
 
 h3. Other statements (ok)
 
+```
 break [label]
 continue [label]
 goto [label]
 continue // for fall through in switch statements
+```
 
 h3. Defer (ok)
 
+```
 defer
-  ...
-end
+    ...
+```
 
 h3. Error handling
 
@@ -214,7 +234,9 @@ No exceptions
 
 h3. Label (ok)
 
+```
 label1: statements...
+```
 
 h3. Operators (ok)
 
@@ -237,24 +259,25 @@ h3. Modules (ok)
 
 modules can have module level variables / constants.
 
+```
 module m1 : // anything after it till the end of the file part of the module
 
 module m2
-end
+    ...
 
 module m3 // nested module
-   module c3
-   end
-end
+    module c3
+        ...
 
 module linux.fs.ext4 // nested module
-end
+    ...
 
 use m2 = m1.x1.c1 // rename a module, scope rules apply
 
 require 'f1' // include from $LOAD_PATH
 require "./f2" // include from current path
 require './f3.crb' // include a source file from current path
+```
 
 Notes :
 - module name independent of file name
@@ -268,6 +291,7 @@ h3. Strings (ok)
 - immutable
 - equivalent to struct { length, encoding, data pointer }
 
+```
 string[char|utf8|utf16|utf32] str1
 
 '...' = %q{...} // raw string
@@ -282,33 +306,40 @@ printn("hello world") - print with new line added automatically at the end of li
 printf("hello world from %s", name) - print with support for formatted output
 
 string heredoc = ~ <<--  // ~ = remove extra space from start of line & [--] optional marker
-  data starts from here
-  optional marker can be any character(s)
-  start-marker if it contains { or [ like characters then it will automatically substitute the } or ] as end-marker
-  data ends here
--->> // extra spaces are removed from the start of heredoc-end line
+    data starts from here
+    optional marker can be any character(s)
+    start-marker if it contains { or [ like characters then it will automatically substitute the } or ] as end-marker
+    data ends here
+    -->> // extra spaces are removed from the start of heredoc-end line
 
 h3. Assembly (ok)
 
+```
 asm
-  mov %r1, 100
-end
+    mov %r1, 100
+```
 
 register prefix with %
 
 h3. Assert (ok)
 
+```
 assert()
 static_assert()
+```
 
 h3. Comments (ok)
 
+```
 // single line comment
 /* multi line comment */
+```
 
 h3. Data and function attributes (ok)
 
+```
 [attribute(param1, param2 = value2, ...)]
+```
 
 h3. Zero values (ok)
 
@@ -324,15 +355,11 @@ h3. Access modifiers (ok)
 
 - function / modules variables / structure definition
 
+```
 public def...
 public int ...
 public struct ...
-
-h3. Custom types
-
-type fun = int // new type
-
-type int = integer // type alias
+```
 
 h3. Miscellaneous (ok)
 
