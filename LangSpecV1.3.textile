@@ -33,8 +33,9 @@ Pointer dereference - *
 
 ```
 ptr a : int
-ptr a[num] : int
-ptr a : int [num]
+ptr a[num] : int // array of pointers to int
+ptr a : int [num] // pointer to an array of int where num is the size of the array of int
+ptr a[num1] : int [num2] // array of pointers to array of int
 
 ptr z : generic // generic address
 ```
