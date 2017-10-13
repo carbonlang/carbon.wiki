@@ -20,13 +20,10 @@ def main() -> int
   c1 = new(int)
   if c1 == nil
     // error handling
-  end
   free(c1)
 
   c2 = alloc(num) // returns generic pointer address
   c3 = calloc(num) // returns generic pointer address
   free(c2)
   free(c3)
-
-end
 ```
