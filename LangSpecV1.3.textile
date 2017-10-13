@@ -315,6 +315,7 @@ string heredoc = ~ <<--  // ~ = remove extra space from start of line & [--] opt
     start-marker if it contains { or [ like characters then it will automatically substitute the } or ] as end-marker
     data ends here
     -->> // extra spaces are removed from the start of heredoc-end line
+```
 
 h3. Assembly (ok)
 
