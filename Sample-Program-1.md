@@ -6,18 +6,14 @@ struct Person
   int age
   def print()
     print "name = #{name} and age = #{age}"
-  end
-end
 
 // Global variable
 module Global
   int timestamp = 0 
-end
 
 // Global constants
 module Global
   const float PI = 3.14
-end
 
 def main() -> int
   int i = 0
@@ -40,18 +36,16 @@ def main() -> int
   # On heap
   ptr p2 : struct Person = Person.new do
     return 1
-  end
+
   *p2.name = "Lang"
   *p2.age = 2
 
   // This is a single line comment
   for i = 0; i < 100; i++
     puts "The value of i = #{i}"
-  end
 
   Global.timestamp = 1
 
   // Exit main program with success
   return 0
-end
 ```
