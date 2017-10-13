@@ -19,7 +19,4 @@ def main() -> int
   #end
 
   DEBUG(f)
-
-end
-
 ```
