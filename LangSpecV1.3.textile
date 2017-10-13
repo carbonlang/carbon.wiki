@@ -357,7 +357,6 @@ h3. Access modifiers (ok)
 - public (default, anyone can access)
 - private (access only within the same module)
 - protect (access only within the same module or sub-modules)
-
 - function / modules variables / structure definition
 
 ```
@@ -368,11 +367,11 @@ public struct ...
 
 h3. Miscellaneous (ok)
 
-static keyword - variable that saves its state even after function exits.
-const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
-
-Type qualifiers - const, volatile, restrict, atomic
-Storage class - extern, auto, register, static
+- static keyword - variable that saves its state even after function exits.
+- const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
+- blank identifier - "_"
+- Type qualifiers - const, volatile, restrict, atomic
+- Storage class - extern, auto, register, static
 
 h3. Pre-processor (todo)
 
