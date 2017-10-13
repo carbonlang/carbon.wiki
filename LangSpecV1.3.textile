@@ -402,3 +402,11 @@ h3. TODO
 - Data and function attributes
 - Preprocessor
 - Public / Private - function, variables, struct
+- overload operators / functions / modules
+- templates
+- generics
+- type methods + method chaining
+- swift try? try!
+- anonymous functions
+- function as first class object
+- nullable types
