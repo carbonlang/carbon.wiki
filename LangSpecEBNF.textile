@@ -134,7 +134,8 @@ h3. Variables
 
 h3. Custom Types
 
+```
 CustomType = "Type" TypeName "=" TypeLit
 TypeName  = identifier
 TypeLit   = ArrayType | StructType | PointerType | FunctionType ...
-
+```
