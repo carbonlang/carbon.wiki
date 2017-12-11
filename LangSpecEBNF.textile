@@ -1,5 +1,6 @@
 The syntax is specified using Extended Backus-Naur Form (EBNF):
 
+```
 Production  = production_name "=" [ Expression ] "."
 Expression  = Alternative { "|" Alternative }
 Alternative = Term { Term }
@@ -7,6 +8,7 @@ Term        = production_name | token [ "…" token ] | Group | Option | Repetit
 Group       = "(" Expression ")"
 Option      = "[" Expression "]"
 Repetition  = "{" Expression "}"
+```
 
 h3. Characters
 
@@ -14,11 +16,13 @@ TODO
 
 h3. Digits
 
+```
 letter        = unicode_letter | "_" .
 decimal_digit = "0" ... "9"
 binary_digit  = "0" | "1"
 octal_digit   = "0" ... "7"
 hex_digit     = "0" ... "9" | "A" ... "F" | "a" ... "f"
+```
 
 h1. Lexical elements
 
@@ -51,13 +55,22 @@ h3. Identifiers
 
 Identifiers name program entities such as variables and types. An identifier is a sequence of one or more letters and digits. The first character in an identifier must be a letter.
 
+```
 identifier = letter { letter | unicode_digit }
+```
 
 h3. Keywords
 
 The following keywords are reserved and may not be used as identifiers.
 
-alloc, asm, assert, atomic, auto, bool, break, calloc, case, char, const, continue, def, default, defer, do, else if, else, enum, extern, false, float32, float64, float128, for, foreach, free, generic, goto, if, in, int, int8, int16, int32, int64, len, module, new, nil, private, protect, ptr, public, register, require, restrict, return, size, static, static_assert, string, struct, switch, true, type, uint, uint8, uint16, uint32, uint64, union, use, utf8, utf16, utf32, volatile, while
+```
+alloc, asm, assert, atomic, auto, bool, break, calloc, case, char, const, continue,
+def, default, defer, do, else if, else, enum, extern, false, float32, float64,
+float128, for, foreach, free, generic, goto, if, in, int, int8, int16, int32, int64,
+len, module, new, nil, private, protect, ptr, public, register, require, restrict,
+return, size, static, static_assert, string, struct, switch, true, type, uint, uint8,
+uint16, uint32, uint64, union, use, utf8, utf16, utf32, volatile, while
+```
 
 h3. Operators and punctuation
 
