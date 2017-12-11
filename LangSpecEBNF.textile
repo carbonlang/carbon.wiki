@@ -60,3 +60,10 @@ The following keywords are reserved and may not be used as identifiers.
 alloc, asm, assert, atomic, auto, bool, break, calloc, case, char, const, continue, def, default, defer, do, else if, else, enum, extern, false, float32, float64, float128, for, foreach, free, generic, goto, if, in, int, int8, int16, int32, int64, len, module, new, nil, private, protect, ptr, public, register, require, restrict, return, size, static, static_assert, string, struct, switch, true, type, uint, uint8, uint16, uint32, uint64, union, use, utf8, utf16, utf32, volatile, while
 
 h3. Operators and punctuation
+
+```
+"<<--", "-->>", ">>=", "<<=", ">>", "<<", "==", "!=", ">=", "<=", "&&", "||", "++", "--", "+=", "-=", "*=", "/=",
+"%=", "&=", "|=", "^=", "->", "#{", "%q", "%Q", "=", "+", "-", "*", "/", "%", "&", "|", "^", "@", "<", ">", "(",
+")", "{", "}", "[", "]", ",", ";", ":", ".", "~"
+```
+
