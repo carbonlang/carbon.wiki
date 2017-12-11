@@ -139,3 +139,20 @@ CustomType = "Type" TypeName "=" TypeLit
 TypeName  = identifier
 TypeLit   = ArrayType | StructType | PointerType | FunctionType ...
 ```
+
+h3. Boolean types
+
+h3. Numeric types
+
+h3. String types
+
+h3. Array types
+
+h3. Slice types
+
+h3. Struct types
+
+h3. Pointer types
+
+h3. Function types
+
