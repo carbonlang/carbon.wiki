@@ -134,8 +134,10 @@ h3. Variables
 
 h3. Types
 
+```
 Type = BooleanType | NumericType | StringType |
        ArrayType | StructType | PointerType | FunctionType
+```
 
 h3. Boolean types
 
@@ -175,11 +177,29 @@ FieldDecl  = IdentifierList Type "\n"
 
 h3. Pointer types
 
+// Pending array of pointers
+
+```
+PointerType  = "ptr" [ PointerArray ] ":" BaseType
+PointerArray = "[" ArrayLength "]" [ PointerArray ]
+ArrayLength  = Expression
+BaseType     = Type
+```
+
 h3. Function types
+
+```
+FunctionType   = "func" Signature
+Signature      = Parameters [ Result ]
+Result         = Parameters | Type
+Parameters     = "(" [ ParameterList [ "," ] ] ")"
+ParameterList  = ParameterDecl { "," ParameterDecl }
+ParameterDecl  = [ IdentifierList ] [ "..." ] Type
+```
 
 h3. Custom Types
 
 ```
-CustomType = "type" TypeName "=" TypeLit
+CustomType = "type" TypeName "=" Type
 TypeName   = identifier
 ```
