@@ -5,20 +5,20 @@ h3. Globals (ok)
 
 ```
 module Global
-    int counter
-    const int PI = 3.14
+    counter int
+    PI int +const = 3.14
 ```
 
 h3. Basic datatypes (ok)
 
 ```
-char c // 8 (uint8)
-bool b // 8 (uint8)
-(u)int i // (depends on processor 32/64)
+char // 8 (uint8)
+bool // 8 (uint8)
+(u)int // (depends on processor 32/64)
 (u)int(8|16|32|64)
 float(32|64|128)
 
-int var1, var2, ... = value
+var1, var2, ... int = value
 ```
 
 Notes :
@@ -32,19 +32,19 @@ Address of - @
 Pointer dereference - *
 
 ```
-ptr a : int
-ptr a[num] : int // array of pointers to int
-ptr a : int [num] // pointer to an array of int where num is the size of the array of int
-ptr a[num1] : int [num2] // array of pointers to array of int
+a ptr : int
+a ptr[num] : int // array of pointers to int
+a ptr : int[num] // pointer to an array of int where num is the size of the array of int
+a ptr[num1] : int[num2] // array of pointers to array of int
 
-ptr z : generic // generic address
+z ptr : generic // generic address
 ```
 
 h3. Pointers and arrays (ok)
 
 ```
-int x[num] => @ x = @ x[zero]
-ptr p : int []
+x int[num] => @ x = @ x[zero]
+p ptr : int []
 p = @ x => @ x[zero]
 *p = *@ x => *@ x[zero] => x[zero]
 *(p + 1) = *(@ x + 1) => *(@ x[zero] + 1) => *(@ x[one]) => x[one]
@@ -53,7 +53,7 @@ p = @ x => @ x[zero]
 h3. New/Alloc/Calloc/Free (ok)
 
 ```
-ptr c1 : int
+c1 ptr : int
 c1 = new(int) // allocation by data type, zero out the memory
 if c1 == nil
     // error handling
@@ -96,19 +96,19 @@ h3. Arguments (ok)
 h3. Constants (ok)
 
 ```
-const int x
-const ptr x : int
-ptr x : const int
-const ptr x : const int
+x int +const
+x ptr +const : int
+x ptr : int +const
+x ptr +const : int +const +static +restrict
 ```
 
 h3. Composite datatypes - Array, Struct, Enum (ok)
 
 ```
-int a[num] // Arrays
+a int[num] // Arrays
 
 struct Person // When passed by value copy the values and access using "." and when pass as pointer use -> operator
-    int age
+    age int
     ...
 
 enum Weekdays : long
@@ -116,11 +116,11 @@ enum Weekdays : long
     MONDAY,
     ...
 
-struct Weekdays iso_week = Weekdays.SUNDAY
+iso_week struct Weekdays = Weekdays.SUNDAY
 
 iso_week = Weekdays.SUNDAY
 
-int x = (int)Weekdays.SUNDAY // explicit convert to int or respective type
+x int = (int)Weekdays.SUNDAY // explicit convert to int or respective type
 
 switch iso_week
     case weekdays.SUNDAY : ... // all cases MUST be listed
@@ -129,7 +129,7 @@ switch iso_week
 h3. Generic pointer (ok)
 
 ```
-ptr z : generic // It can point to any address, no need of type cast.
+z ptr : generic // It can point to any address, no need of type cast.
 ```
 
 h3. Custom datatype (ok)
@@ -310,7 +310,7 @@ print("hello world") - normal print
 printn("hello world") - print with new line added automatically at the end of line
 printf("hello world from %s", name) - print with support for formatted output
 
-string heredoc = ~ <<--  // ~ = remove extra space from start of line & [--] optional marker
+heredoc1 string = ~ <<--  // ~ = remove extra space from start of line & [--] optional marker
     data starts from here
     optional marker can be any character(s)
     start-marker if it contains { or [ like characters then it will automatically substitute the } or ] as end-marker
@@ -357,7 +357,7 @@ h3. Access modifiers (ok)
 
 - public (default, anyone can access)
 - private (access only within the same module)
-- protect (access only within the same module or sub-modules)
+- protected (access only within the same module or sub-modules)
 - function / modules variables / structure definition
 
 ```
@@ -371,8 +371,8 @@ h3. Miscellaneous (ok)
 - static keyword - variable that saves its state even after function exits.
 - const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
 - blank identifier - "_"
-- Type qualifiers - const, volatile, restrict, atomic
-- Storage class - extern, auto, register, static
+- Type qualifiers - +const, +volatile, +restrict, +atomic
+- Storage class - +extern, +auto, +register, +static
 
 h3. Pre-processor (todo)
 
