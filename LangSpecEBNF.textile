@@ -203,3 +203,37 @@ h3. Custom Types
 CustomType = "type" TypeName "=" Type
 TypeName   = identifier
 ```
+
+h1. Declarations and scope
+
+```
+Declaration   = ConstDecl | TypeDecl | VarDecl
+```
+
+h3. Blank identifier
+
+```
+BlankIdentifier = "_"
+```
+
+h3. Predeclared identifiers
+
+The following identifiers are implicitly declared :
+
+```
+Types:
+	bool float32 float64
+	int int8 int16 int32 int64
+	uint uint8 uint16 uint32 uint64
+        char string
+        ptr
+
+Constants:
+	true false
+
+Zero value:
+	nil
+
+Functions:
+	delete len new print println size
+```
