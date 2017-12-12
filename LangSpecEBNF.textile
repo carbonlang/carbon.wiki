@@ -167,6 +167,12 @@ ElementType = Type
 
 h3. Struct types
 
+```
+StructType = "struct" TypeName "\n" { FieldDecl }
+TypeName   = identifier
+FieldDecl  = IdentifierList Type "\n"
+```
+
 h3. Pointer types
 
 h3. Function types
