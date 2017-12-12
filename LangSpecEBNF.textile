@@ -189,12 +189,12 @@ BaseType     = Type
 h3. Function types
 
 ```
-FunctionType   = "func" Signature
-Signature      = Parameters [ Result ]
-Result         = Parameters | Type
+FunctionType   = "def" Signature
+Signature      = Parameters [ "->" Result ]
+Result         = Parameters
 Parameters     = "(" [ ParameterList [ "," ] ] ")"
 ParameterList  = ParameterDecl { "," ParameterDecl }
-ParameterDecl  = [ IdentifierList ] [ "..." ] Type
+ParameterDecl  = [ IdentifierList ] Type
 ```
 
 h3. Custom Types
