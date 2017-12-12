@@ -134,31 +134,36 @@ h3. Variables
 
 h3. Types
 
-TypeLit = BooleanType | NumericType | StringType |
-          ArrayType | StructType | PointerType | FunctionType
-
-h3. Custom Types
-
-```
-CustomType = "type" TypeName "=" TypeLit
-TypeName   = identifier
-```
+Type = BooleanType | NumericType | StringType |
+       ArrayType | StructType | PointerType | FunctionType
 
 h3. Boolean types
 
+```
+BooleanType = "bool"
+```
+
 h3. Numeric types
 
+```
+NumericType = "uint" | "uint8" | "uint16" | "uint32" | "uint64" |
+              "int" | "int8" | "int16" | "int32" | "int64" |
+              "float32" | "float64" | "float128"
+```
+
 h3. String types
+
+```
+StringType = "string"
+```
 
 h3. Array types
 
 ```
 ArrayType   = ElementType "[" ArrayLength "]"
 ArrayLength = Expression
-ElementType = TypeLit
+ElementType = Type
 ```
-
-h3. Slice types
 
 h3. Struct types
 
@@ -166,3 +171,9 @@ h3. Pointer types
 
 h3. Function types
 
+h3. Custom Types
+
+```
+CustomType = "type" TypeName "=" TypeLit
+TypeName   = identifier
+```
