@@ -132,12 +132,16 @@ h3. Constants
 
 h3. Variables
 
+h3. Types
+
+TypeLit = BooleanType | NumericType | StringType |
+          ArrayType | StructType | PointerType | FunctionType
+
 h3. Custom Types
 
 ```
-CustomType = "Type" TypeName "=" TypeLit
-TypeName  = identifier
-TypeLit   = ArrayType | StructType | PointerType | FunctionType ...
+CustomType = "type" TypeName "=" TypeLit
+TypeName   = identifier
 ```
 
 h3. Boolean types
@@ -147,6 +151,12 @@ h3. Numeric types
 h3. String types
 
 h3. Array types
+
+```
+ArrayType   = ElementType "[" ArrayLength "]"
+ArrayLength = Expression
+ElementType = TypeLit
+```
 
 h3. Slice types
 
