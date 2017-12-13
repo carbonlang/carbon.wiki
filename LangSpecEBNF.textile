@@ -170,14 +170,14 @@ ElementType = Type
 h3. Struct types
 
 ```
-StructType = "struct" TypeName "\n" { FieldDecl }
+StructType = "type" "struct" TypeName "\n" { FieldDecl }
 TypeName   = identifier
 FieldDecl  = IdentifierList Type "\n"
 ```
 
 h3. Pointer types
 
-// Pending array of pointers
+// todo 
 
 ```
 PointerType  = "ptr" [ PointerArray ] ":" BaseType
@@ -189,7 +189,8 @@ BaseType     = Type
 h3. Function types
 
 ```
-FunctionType  = "def" Signature
+FunctionType  = "def" FunctionName Signature
+FunctionName  = identifier
 Signature     = Parameters [ "->" Result ]
 Result        = Parameters
 Parameters    = "(" [ ParameterList [ "," ] ] ")"
@@ -207,7 +208,7 @@ TypeName   = identifier
 h1. Declarations and scope
 
 ```
-Declaration   = ConstDecl | TypeDecl | VarDecl
+Declaration = ConstDecl | TypeDecl | VarDecl
 ```
 
 h3. Blank identifier
@@ -236,4 +237,13 @@ Zero value:
 
 Functions:
 	delete len new print println size
+```
+
+h3. Constant declarations
+
+```
+ConstDecl      = "const" ConstSpec
+ConstSpec      = [ Type ] IdentifierList [ "=" ExpressionList ]
+IdentifierList = identifier { "," identifier }
+ExpressionList = Expression { "," Expression }
 ```
