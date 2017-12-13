@@ -247,3 +247,29 @@ ConstSpec      = [ Type ] IdentifierList [ "=" ExpressionList ]
 IdentifierList = identifier { "," identifier }
 ExpressionList = Expression { "," Expression }
 ```
+
+h3. Type declarations
+
+A type declaration binds an identifier, the type name, to a type. Type declarations come in two forms: alias declarations and type definitions.
+
+```
+TypeDecl = "type" TypeSpec
+TypeSpec = AliasDecl | TypeDef
+```
+
+h4. Alias declarations
+
+An alias declaration binds an identifier to the given type.
+
+```
+AliasDecl = identifier "=" Type
+```
+
+Within the scope of the identifier, it serves as an alias for the type.
+
+h4. Type definitions
+
+A type definition creates a new, distinct type with the same underlying type and operations as the given type, and binds an identifier to it.
+
+TypeDef = identifier Type
+
