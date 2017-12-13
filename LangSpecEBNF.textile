@@ -274,3 +274,12 @@ A type definition creates a new, distinct type with the same underlying type and
 ```
 TypeDef = identifier Type
 ```
+
+Variable declarations
+
+A variable declaration creates one or more variables, binds corresponding identifiers to them, and gives each a type and an initial value.
+
+```
+VarDecl     = Type VarSpec
+VarSpec     = IdentifierList [ "=" ExpressionList ]
+```
