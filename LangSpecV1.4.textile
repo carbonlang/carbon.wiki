@@ -5,8 +5,8 @@ h3. Globals (ok)
 
 ```
 module Global
-    counter int
-    const PI int = 3.14
+    int counter
+    const int PI = 3.14
 ```
 
 h3. Basic datatypes (ok)
@@ -18,7 +18,7 @@ bool // 8 (uint8)
 (u)int(8|16|32|64)
 float(32|64|128)
 
-var1, var2, ... int = value
+int var1, var2, ... = value
 ```
 
 Notes :
@@ -32,12 +32,12 @@ Address of - @
 Pointer dereference - *
 
 ```
-a ptr : int
-a ptr[num] : int // array of pointers to int
-a ptr : int[num] // pointer to an array of int where num is the size of the array of int
-a ptr[num1] : int[num2] // array of pointers to array of int
+ptr a : int
+ptr[num] a : int // array of pointers to int
+ptr a : int[num] // pointer to an array of int where num is the size of the array of int
+ptr[num1] a : int[num2] // array of pointers to array of int
 
-z ptr : generic // generic address
+ptr z : generic // generic address
 ```
 
 h3. Pointers and arrays (ok)
@@ -53,7 +53,7 @@ p = @ x => @ x[zero]
 h3. New/Alloc/Calloc/Free (ok)
 
 ```
-c1 ptr : int
+ptr c1 : int
 c1 = new(int) // allocation by data type, zero out the memory
 if c1 == nil
     // error handling
@@ -86,7 +86,7 @@ Function pointer = ptr fn : (p1, p2) -> (r1, r2)
 
 Pointer to array of function pointers = ptr fn : (p1, p2) -> (r1, r2) [num]
 
-Array of function pointers = ptr fn[num] : (p1, p2) -> (r1, r2)
+Array of function pointers = ptr[num] fn : (p1, p2) -> (r1, r2)
 
 h3. Arguments (ok)
 
@@ -96,16 +96,16 @@ h3. Arguments (ok)
 h3. Constants (ok)
 
 ```
-const x int
-const x ptr : int
-const x ptr : const int
-const x ptr : const int
+const int x
+const ptr x : int
+const ptr x : const int
+const ptr x : const int
 ```
 
 h3. Composite datatypes - Array, Struct, Enum (ok)
 
 ```
-a int[num] // Arrays
+int[num] arr // Arrays
 
 struct Person // When passed by value copy the values and access using "." and when pass as pointer use -> operator
     age int
@@ -116,11 +116,11 @@ enum Weekdays : long
     MONDAY,
     ...
 
-iso_week struct Weekdays = Weekdays.SUNDAY
+struct Weekdays iso_week = Weekdays.SUNDAY
 
 iso_week = Weekdays.SUNDAY
 
-x int = (int)Weekdays.SUNDAY // explicit convert to int or respective type
+int x = (int)Weekdays.SUNDAY // explicit convert to int or respective type
 
 switch iso_week
     case weekdays.SUNDAY : ... // all cases MUST be listed
@@ -138,7 +138,7 @@ p.name
 h3. Generic pointer (ok)
 
 ```
-z ptr : generic // It can point to any address, no need of type cast.
+ptr z : generic // It can point to any address, no need of type cast.
 ```
 
 h3. Custom datatype (ok)
@@ -319,7 +319,7 @@ print("hello world") - normal print
 printn("hello world") - print with new line added automatically at the end of line
 printf("hello world from %s", name) - print with support for formatted output
 
-heredoc1 string = ~ <<--  // ~ = remove extra space from start of line & [--] optional marker
+string heredoc1 = ~ <<--  // ~ = remove extra space from start of line & [--] optional marker
     data starts from here
     optional marker can be any character(s)
     start-marker if it contains { or [ like characters then it will automatically substitute the } or ] as end-marker
