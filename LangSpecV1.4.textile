@@ -6,7 +6,7 @@ h3. Globals (ok)
 ```
 module Global
     counter int
-    PI int +const = 3.14
+    const PI int = 3.14
 ```
 
 h3. Basic datatypes (ok)
@@ -96,10 +96,10 @@ h3. Arguments (ok)
 h3. Constants (ok)
 
 ```
-x int +const
-x ptr +const : int
-x ptr : int +const
-x ptr +const : int +const +static +restrict
+const x int
+const x ptr : int
+const x ptr : const int
+const x ptr : const int
 ```
 
 h3. Composite datatypes - Array, Struct, Enum (ok)
@@ -380,8 +380,8 @@ h3. Miscellaneous (ok)
 - static keyword - variable that saves its state even after function exits.
 - const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
 - blank identifier - "_"
-- Type qualifiers - +const, +volatile, +restrict, +atomic
-- Storage class - +extern, +auto, +register, +static
+- Type qualifiers - const, volatile, restrict, atomic
+- Storage class - extern, auto, register, static
 
 h3. Pre-processor (todo)
 
