@@ -43,8 +43,8 @@ ptr z : generic // generic address
 h3. Pointers and arrays (ok)
 
 ```
-x int[num] => @ x = @ x[zero]
-p ptr : int []
+int[num] x => @ x = @ x[zero]
+ptr p : int []
 p = @ x => @ x[zero]
 *p = *@ x => *@ x[zero] => x[zero]
 *(p + 1) = *(@ x + 1) => *(@ x[zero] + 1) => *(@ x[one]) => x[one]
