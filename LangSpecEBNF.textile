@@ -188,9 +188,10 @@ BaseType     = Type
 
 h3. Function types
 
+// TODO
+
 ```
-FunctionType  = "def" FunctionName Signature
-FunctionName  = identifier
+FunctionType  = Signature
 Signature     = Parameters [ "->" Result ]
 Result        = Parameters
 Parameters    = "(" [ ParameterList [ "," ] ] ")"
@@ -275,11 +276,22 @@ A type definition creates a new, distinct type with the same underlying type and
 TypeDef = identifier Type
 ```
 
-h4. Variable declarations
+h3. Variable declarations
 
 A variable declaration creates one or more variables, binds corresponding identifiers to them, and gives each a type and an initial value.
 
 ```
 VarDecl     = Type VarSpec
 VarSpec     = IdentifierList [ "=" ExpressionList ]
+```
+
+h3. Function declarations
+
+A function declaration binds an identifier, the function name, to a function.
+
+```
+FunctionDecl = "def" FunctionName ( Function | Signature )
+FunctionName = identifier
+Function     = Signature FunctionBody
+FunctionBody = Block
 ```
