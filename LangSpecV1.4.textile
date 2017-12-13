@@ -107,11 +107,11 @@ h3. Composite datatypes - Array, Struct, Enum (ok)
 ```
 int[num] arr // Arrays
 
-struct Person // When passed by value copy the values and access using "." and when pass as pointer use -> operator
+type struct Person // When passed by value copy the values and access using "." and when pass as pointer use -> operator
     age int
     ...
 
-enum Weekdays : long
+type enum Weekdays : long
     SUNDAY = 1,
     MONDAY,
     ...
