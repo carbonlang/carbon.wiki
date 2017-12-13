@@ -271,5 +271,6 @@ h4. Type definitions
 
 A type definition creates a new, distinct type with the same underlying type and operations as the given type, and binds an identifier to it.
 
+```
 TypeDef = identifier Type
-
+```
