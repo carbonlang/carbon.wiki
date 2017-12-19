@@ -328,6 +328,7 @@ h3. Module clause
 ModuleClause = "module" ModuleName
 ModuleName   = identifier { "." ModuleName }
 ```
+
 h3. Use statement
 
 ```
