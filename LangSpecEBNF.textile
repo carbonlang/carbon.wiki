@@ -321,3 +321,22 @@ Element       = Expression | LiteralValue .
 OperandName = identifier | QualifiedIdent
 QualifiedIdent = ModuleName "." identifier
 ```
+
+h3. Module clause
+
+```
+ModuleClause = "module" ModuleName
+ModuleName   = identifier { "." ModuleName }
+```
+h3. Use statement
+
+```
+UseStmt = "use" identifier "=" ModuleName
+```
+
+h3. Require declarations
+
+```
+RequireDecl = "require" RequirePath
+RequirePath = string_lit
+```
