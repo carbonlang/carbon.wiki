@@ -321,6 +321,59 @@ Element       = Expression | LiteralValue .
 OperandName = identifier | QualifiedIdent
 QualifiedIdent = ModuleName "." identifier
 ```
+h1. Statements
+
+```
+Statement = Declaration | LabeledStmt | SimpleStmt |
+            ReturnStmt | BreakStmt | ContinueStmt | GotoStmt |
+            FallthroughStmt | Block | IfStmt | SwitchStmt | SelectStmt |
+            ForStmt | WhileStmt | DoWhileStmt |
+            DeferStmt
+
+SimpleStmt = ExpressionStmt | IncDecStmt | Assignment 
+```
+
+h3. Labeled statements
+
+```
+LabeledStmt = Label ":" Statement .
+Label       = identifier .
+```
+
+h3. Expression statements
+
+With the exception of specific built-in functions, all function calls can appear in statement context.
+
+```
+ExpressionStmt = Expression .
+```
+
+h3. IncDec statements
+
+The "++" and "--" statements increment or decrement their operands by the untyped constant 1. As with an assignment, the operand must be addressable.
+
+```
+IncDecStmt = Expression ( "++" | "--" )
+```
+
+h3. Assignments
+
+```
+Assignment = ExpressionList assign_op ExpressionList
+assign_op = [ add_op | mul_op ] "="
+```
+
+Each left-hand side operand must be addressable, or the blank identifier (for = assignments only). Operands may be parenthesized. The number of operands on the left must equal the number of expressions on the right, each of which must be single-valued, and the nth expression on the right is assigned to the nth operand on the left. In assignments, each value must be assignable to the type of the operand to which it is assigned, with the exception that any typed value may be assigned to the blank identifier.
+
+h3. If statements
+
+"If" statements specify the conditional execution of two branches according to the value of a boolean expression. If the expression evaluates to true, the "if" branch is executed, otherwise, if present, the "else" branch is executed.
+
+```
+IfStmt = "if" [ SimpleStmt ";" ] Expression Block [ "else" ( IfStmt | Block ) ] .
+```
+
+
 
 h3. Module clause
 
