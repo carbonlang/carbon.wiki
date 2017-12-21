@@ -308,15 +308,15 @@ Operand     = Literal | OperandName | "(" Expression ")"
 Literal     = BasicLit | CompositeLit | FunctionLit
 BasicLit    = int_lit | float_lit | char_lit | string_lit
 
-CompositeLit  = LiteralType LiteralValue .
+CompositeLit  = LiteralType LiteralValue
 LiteralType   = StructType | ArrayType | "[" "..." "]" ElementType |
-                SliceType | MapType | TypeName .
-LiteralValue  = "{" [ ElementList [ "," ] ] "}" .
-ElementList   = KeyedElement { "," KeyedElement } .
-KeyedElement  = [ Key ":" ] Element .
-Key           = FieldName | Expression | LiteralValue .
-FieldName     = identifier .
-Element       = Expression | LiteralValue .
+                SliceType | MapType | TypeName
+LiteralValue  = "{" [ ElementList [ "," ] ] "}"
+ElementList   = KeyedElement { "," KeyedElement }
+KeyedElement  = [ Key ":" ] Element
+Key           = FieldName | Expression | LiteralValue
+FieldName     = identifier
+Element       = Expression | LiteralValue
 
 OperandName = identifier | QualifiedIdent
 QualifiedIdent = ModuleName "." identifier
@@ -336,8 +336,8 @@ SimpleStmt = ExpressionStmt | IncDecStmt | Assignment
 h3. Labeled statements
 
 ```
-LabeledStmt = Label ":" Statement .
-Label       = identifier .
+LabeledStmt = Label ":" Statement
+Label       = identifier
 ```
 
 h3. Expression statements
@@ -345,7 +345,7 @@ h3. Expression statements
 With the exception of specific built-in functions, all function calls can appear in statement context.
 
 ```
-ExpressionStmt = Expression .
+ExpressionStmt = Expression
 ```
 
 h3. IncDec statements
@@ -370,7 +370,7 @@ h3. If statements
 "If" statements specify the conditional execution of two branches according to the value of a boolean expression. If the expression evaluates to true, the "if" branch is executed, otherwise, if present, the "else" branch is executed.
 
 ```
-IfStmt = "if" [ SimpleStmt ";" ] Expression Block [ "else" ( IfStmt | Block ) ] .
+IfStmt = "if" [ SimpleStmt ";" ] Expression Block [ "else" ( IfStmt | Block ) ]
 ```
 
 
