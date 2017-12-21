@@ -374,7 +374,21 @@ h3. If statements
 IfStmt = "if" [ SimpleStmt ";" ] Expression Block [ "else" ( IfStmt | Block ) ]
 ```
 
+h3. Switch statements
 
+"Switch" statements provide multi-way execution. An expression or type specifier is compared to the "cases" inside the "switch" to determine which branch to execute.
+
+The switch expression is evaluated and the case expressions, which need not be constants, are evaluated left-to-right and top-to-bottom; the first one that equals the switch expression triggers execution of the statements of the associated case; the other cases are skipped. If no case matches and there is a "default" case, its statements are executed. There can be at most one default case and it may appear anywhere in the "switch" statement. A missing switch expression is equivalent to the boolean value true.
+
+```
+SwitchStmt       = "switch" [ SimpleStmt ";" ] [ Expression ] "\n" { SwitchCaseClause } "\n"
+SwitchCaseClause = SwitchCase ":" StatementList [ "fallthrough" ]
+SwitchCase   = "case" ExpressionList | "default"
+```
+
+In a case or default clause, the last non-empty statement may be a (possibly labeled) "fallthrough" statement to indicate that control should flow from the end of this clause to the first statement of the next clause. Otherwise control flows to the end of the "switch" statement. A "fallthrough" statement may appear as the last statement of all but the last clause of an switch.
+
+The switch expression may be preceded by a simple statement, which executes before the expression is evaluated. 
 
 h3. Module clause
 
