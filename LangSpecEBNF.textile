@@ -434,6 +434,44 @@ ReturnStmt = "return" [ ExpressionList ]
 
 In a function without a result type, a "return" statement must not specify any result values. 
 
+h3. Break statements
+
+A "break" statement terminates execution of the innermost "for", "switch" statement within the same function.
+
+```
+BreakStmt = "break" [ Label ]
+```
+
+If there is a label, it must be that of an enclosing "for" or "switch" statement, and that is the one whose execution terminates.
+
+h3. Continue statements
+
+A "continue" statement begins the next iteration of the innermost "for" loop at its post statement. The "for" loop must be within the same function.
+
+```
+ContinueStmt = "continue" [ Label ]
+```
+
+If there is a label, it must be that of an enclosing "for" statement, and that is the one whose execution advances. 
+
+h3. Goto statements
+
+A "goto" statement transfers control to the statement with the corresponding label within the same function.
+
+```
+GotoStmt = "goto" Label .
+```
+
+Executing the "goto" statement must not cause any variables to come into scope that were not already in scope at the point of the goto. A "goto" statement outside a block cannot jump to a label inside that block.
+
+h3. Fallthrough statements
+
+A "fallthrough" statement transfers control to the first statement of the next case clause in an expression "switch" statement. It may be used only as the final non-empty statement in such a clause.
+
+```
+FallthroughStmt = "fallthrough"
+```
+
 h3. Module clause
 
 ```
