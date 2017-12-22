@@ -383,12 +383,54 @@ The switch expression is evaluated and the case expressions, which need not be c
 ```
 SwitchStmt       = "switch" [ SimpleStmt ";" ] [ Expression ] "\n" { SwitchCaseClause } "\n"
 SwitchCaseClause = SwitchCase ":" StatementList [ "fallthrough" ]
-SwitchCase   = "case" ExpressionList | "default"
+SwitchCase       = "case" ExpressionList | "default"
 ```
 
 In a case or default clause, the last non-empty statement may be a (possibly labeled) "fallthrough" statement to indicate that control should flow from the end of this clause to the first statement of the next clause. Otherwise control flows to the end of the "switch" statement. A "fallthrough" statement may appear as the last statement of all but the last clause of an switch.
 
 The switch expression may be preceded by a simple statement, which executes before the expression is evaluated. 
+
+h3. For statements
+
+A "for" statement specifies repeated execution of a block. There are three forms: The iteration may be controlled by a single condition, a "for" clause, or a "range" clause.
+
+```
+ForStmt = "for" [ Condition | ForClause ] Block
+Condition = Expression
+```
+
+h5. For statements with single condition
+
+In its simplest form, a "for" statement specifies the repeated execution of a block as long as a boolean condition evaluates to true. The condition is evaluated before each iteration. If the condition is absent, it is equivalent to the boolean value true.
+
+For statements with for clause
+
+A "for" statement with a ForClause is also controlled by its condition, but additionally it may specify an init and a post statement, such as an assignment, an increment or decrement statement. Variables declared by the init statement are re-used in each iteration.
+
+ForClause = [ InitStmt ] ";" [ Condition ] ";" [ PostStmt ]
+InitStmt = SimpleStmt
+PostStmt = SimpleStmt
+
+If non-empty, the init statement is executed once before evaluating the condition for the first iteration; the post statement is executed after each execution of the block (and only if the block was executed). Any element of the ForClause may be empty but the semicolons are required unless there is only a condition.
+
+h3. Foreach statements
+
+A "foreach" statement specifies repeated execution of a block. The iteration is controlled by a "range" clause.
+
+```
+ForEachStmt = "foreach"  [ ExpressionList "in" Collection ]
+Collection  = identifier | "range" "(" Literal .. Literal ")"
+```
+
+h3. Return statements
+
+A "return" statement in a function F terminates the execution of F, and optionally provides one or more result values. Any functions deferred by F are executed before F returns to its caller.
+
+```
+ReturnStmt = "return" [ ExpressionList ]
+```
+
+In a function without a result type, a "return" statement must not specify any result values. 
 
 h3. Module clause
 
