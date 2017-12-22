@@ -206,6 +206,15 @@ CustomType = "type" TypeName "=" Type
 TypeName   = identifier
 ```
 
+h3. Blocks
+
+A block is a sequence of declarations and statements within a scope.
+
+```
+Block = StatementList
+StatementList = { Statement ( "\n" | ";" ) }
+```
+
 h1. Declarations and scope
 
 ```
