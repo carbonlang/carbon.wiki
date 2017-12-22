@@ -459,7 +459,7 @@ h3. Goto statements
 A "goto" statement transfers control to the statement with the corresponding label within the same function.
 
 ```
-GotoStmt = "goto" Label .
+GotoStmt = "goto" Label
 ```
 
 Executing the "goto" statement must not cause any variables to come into scope that were not already in scope at the point of the goto. A "goto" statement outside a block cannot jump to a label inside that block.
