@@ -472,6 +472,12 @@ A "fallthrough" statement transfers control to the first statement of the next c
 FallthroughStmt = "fallthrough"
 ```
 
+h3. Defer statements
+
+```
+DeferStmt = "defer" StatementList
+```
+
 h3. Module clause
 
 ```
