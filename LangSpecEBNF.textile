@@ -403,7 +403,7 @@ h5. For statements with single condition
 
 In its simplest form, a "for" statement specifies the repeated execution of a block as long as a boolean condition evaluates to true. The condition is evaluated before each iteration. If the condition is absent, it is equivalent to the boolean value true.
 
-For statements with for clause
+h5. For statements with for clause
 
 A "for" statement with a ForClause is also controlled by its condition, but additionally it may specify an init and a post statement, such as an assignment, an increment or decrement statement. Variables declared by the init statement are re-used in each iteration.
 
