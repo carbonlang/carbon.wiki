@@ -16,7 +16,7 @@ public def calculate() -> (int)
 private def math() -> (float)
   return 0.0
 
-protect def sin()
+protected def sin()
   return 0.0
 
 ```
