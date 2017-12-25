@@ -10,10 +10,10 @@ public struct Person
   def print()
     puts "name = #{name} and age = #{age}"
 
-public def calculate() -> int
+public def calculate() -> (int)
   return 10
 
-private def math() -> float
+private def math() -> (float)
   return 0.0
 
 protect def sin()
