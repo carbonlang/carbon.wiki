@@ -381,7 +381,7 @@ h3. Miscellaneous (ok)
 - const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
 - blank identifier - "_"
 - Type qualifiers - const, volatile, restrict, atomic
-- Storage class - extern, auto, register, static
+- Storage class - register, static
 
 h3. Pre-processor (todo)
 
