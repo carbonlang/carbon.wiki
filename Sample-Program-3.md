@@ -11,7 +11,7 @@ include "lib.crb" // actual include the file
 
 #define PI 3.146
 
-def main() -> int
+def main() -> (int)
   float f = 0.0
 
   #ifdef PI
