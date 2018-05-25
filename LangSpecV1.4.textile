@@ -12,7 +12,7 @@ module Global
 h3. Basic datatypes (ok)
 
 ```
-char // 8 (uint8)
+byte // 8 (uint8)
 bool // 8 (uint8)
 (u)int // (depends on processor 32/64)
 (u)int(8|16|32|64)
