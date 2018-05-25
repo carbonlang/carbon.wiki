@@ -303,10 +303,15 @@ Notes :
 h3. Strings (ok)
 
 - immutable
-- equivalent to struct { length, encoding, data pointer }
+- internally stored as struct { length, data pointer }
+- actual string stored in array of bytes, it is independent of the format (ASCII, utf-8, utf-16, utf-32, etc)
+- all strings are utf-8 encoded
+- foreach loop -> each char (utf-8)
+- for loop -> each byte
+- size = ???
 
 ```
-string[char|utf8|utf16|utf32] str1
+string str1
 
 '...' = %q{...} // raw string
 "..." = %Q{...}
