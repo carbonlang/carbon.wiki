@@ -416,16 +416,22 @@ __ LINE __, __ FILE __, __ DATE __, __ TIME __
 h3. TODO
 
 - Error handling
-- Modules
-- Strings
+- Variable arguments
+- Null operator
+- Segmentation fault / Panic
+- Type methods
+- Function / operator overloading
+- Struct methods
+- Extension
+- Generic
+- Protocol
+- Interface
+- Nullable types
+- Modules / Import
 - Data and function attributes
 - Preprocessor
-- Public / Private - function, variables, struct
-- overload operators / functions / modules
-- templates
-- generics
+- Templates
 - type methods + method chaining
 - swift try? try!
-- anonymous functions
 - function as first class object
-- nullable types
+
