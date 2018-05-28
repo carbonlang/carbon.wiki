@@ -36,8 +36,12 @@ ptr a : int
 ptr[num] a : int // array of pointers to int
 ptr a : int[num] // pointer to an array of int where num is the size of the array of int
 ptr[num1] a : int[num2] // array of pointers to array of int
-
-ptr z : generic // generic address
+ptr z // generic pointer
+ptr f2 : (int) -> (int) = &f1 // function pointer
+(*f2)() // call a function using function pointer
+def f3(ptr a : int[num]) -> () // pass pointer to array of integers since cannot pass arrays by value
+    (*a)[4] // access the array
+def f4(ptr f : () -> ()) -> () // pass pointer to function since cannot pass functions by value
 ```
 
 h3. Pointers and arrays (ok)
