@@ -435,3 +435,21 @@ h3. TODO
 - swift try? try!
 - function as first class object
 
+h3. Operator / Function overloading
+
+```
+def op+(int a, int b) -> (....)       // both parameters by value
+def op-(int a, ptr b : int) -> (....) // second parameter by reference
+```
+
+List of op that can be overloaded ???
+
+h3. Struct methods
+
+First parameter is the struct variable of the same type either by value or reference.
+
+```
+struct Person
+    def go(struct Person p, ....) -> (....)       // Pass the struct variable by value
+    def go(ptr p : struct Person, ....) -> (....) // Pass the struct variable by reference
+```
