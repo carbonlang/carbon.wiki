@@ -450,6 +450,12 @@ First parameter is the struct variable of the same type either by value or refer
 
 ```
 struct Person
-    def go(struct Person p, ....) -> (....)       // Pass the struct variable by value
-    def go(ptr p : struct Person, ....) -> (....) // Pass the struct variable by reference
+    def (struct Person p) : go(....) -> (....)       // Pass the struct variable by value
+    def (ptr p : struct Person) : go(....) -> (....) // Pass the struct variable by reference
+```
+
+h3. Type methods
+
+```
+def (int x) : go(....) -> (....)
 ```
