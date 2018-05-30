@@ -458,4 +458,5 @@ h3. Type methods
 
 ```
 def (int x) : go(....) -> (....)
+def (ptr x : int) : go(....) -> (....)
 ```
