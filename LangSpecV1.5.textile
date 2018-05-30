@@ -460,3 +460,11 @@ h3. Type methods
 def (int x) : go(....) -> (....)
 def (ptr x : int) : go(....) -> (....)
 ```
+
+h3. Variable arguments
+
+ptr va_start : byte
+ptr va_end : byte
+ptr va_cur : byte
+va_next(int)
+va_reset()
