@@ -291,6 +291,7 @@ module linux.fs.ext4 // nested module
     ...
 
 use m2 = m1.x1.c1 // rename a module, scope rules apply
+```
 
 h3. Imports (Modules / Source files)
 
