@@ -292,17 +292,41 @@ module linux.fs.ext4 // nested module
 
 use m2 = m1.x1.c1 // rename a module, scope rules apply
 
-require 'f1' // include from $LOAD_PATH
-require "./f2" // include from current path
-require './f3.crb' // include a source file from current path
+h3. Imports (Modules / Source files)
+
+Import modules
+
+```
+import 'app/math' // Import a entire library
+import 'trig' from 'app/math' // Import a specific module or function from a library
+import 'trig' from 'app/math' as calc // Import a specific module or function from a library and rename it
+import 'trig' from 'app/math' as . // Import a specific module or function from a library and insert in local scope
 ```
 
-Notes :
-- module name independent of file name
-- when compiling specify output file name as -o parameter
-- require is a executable statement, hence it can be used anywhere
-- scope rules apply
-- access module using the "." operator
+Import source files
+
+```
+import './f1.crb' // Import from relative path
+import '../../gen.crb' // Import from relative path but parent folders
+import '/usr/src/projects/f3.crb' // Import from absolute path
+import 'f1.crb' // Import as per import path rules
+```
+
+General rules :-
+- There is one main source file per application
+- As per import statements in the source files it will automatically import all modules and source files and there is no need to compile individual files separately and link them
+- If you want to use any function in parent file, then will have to include the parent file also\
+- If file not found compile will fail
+- Module name is independent of file name
+- When compiling specify output executable file name as -o parameter
+- Import can be used anywhere within the source file
+- Scope rules apply
+- Access the modules using the "."
+
+Import path rules :-
+- Relative local path
+- Full path
+- $LOAD_PATH
 
 h3. Strings (ok)
 
