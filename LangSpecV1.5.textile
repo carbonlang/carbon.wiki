@@ -300,7 +300,7 @@ module m2 = m1.x1.c1 // rename a module, scope rules apply
 - Use fully qualified name if want to access a identifier in the parent module
 - Modules can have module level variables / constants
 - Global variables and constants not permitted, use a module called "global"
-- If you want to access a function in global scope then prepend it with a "." for example : .main()
+- If you want to access a function in global scope then prepend it with a "."
 
 h3. Imports (Modules / Source files)
 
