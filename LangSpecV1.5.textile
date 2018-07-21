@@ -302,9 +302,9 @@ module m2 = m1.x1.c1 // rename a module, scope rules apply
 - Global variables and constants not permitted, use a module called "global"
 - If you want to access a function in global scope then prepend it with a "."
 
-h3. Imports (Modules / Source files)
+h3. Imports (Libraries / Source files)
 
-Import modules
+Import libraries
 
 ```
 import 'app/math' // Import a entire library
@@ -329,7 +329,7 @@ General rules :-
 - If file not found compile will fail
 - Module name is independent of file name
 - When compiling specify output executable file name as -o parameter
-- Import can be used anywhere within the source file
+- Import can be used anywhere within the source file ??
 - Scope rules apply
 - Access the modules using the "."
 
