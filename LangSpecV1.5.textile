@@ -275,8 +275,6 @@ new(), alloc(), calloc(), free()
 
 h3. Modules (ok)
 
-modules can have module level variables / constants.
-
 ```
 module m2
     ...
@@ -288,15 +286,20 @@ module m3 // nested module
 module linux.fs.ext4 // nested module
     ...
 
+use m1.x1 // introduce a name in current declaration thus avoid need to qualify. it can be a single identifier or a entire namespace
+
+.main() // acccess function from global scope
+
 use m2 = m1.x1.c1 // rename a module, scope rules apply
 ```
 
-Executable program has one main() function in global scope where the execution begins
-
-Library files do not have main() function
-
-Module declaration comes after the import declarations in the file
-
+- Executable program has one main() function in global scope where the execution begins
+- Library files do not have main() function
+- Module declaration comes after the import declarations in the file
+- Use fully qualified name if want to access a identifier in the parent module
+- Modules can have module level variables / constants
+- Global variables and constants not permitted, use a module called "global"
+- If you want to access a function in global scope then prepend it with a "." for example : .main()
 - Global and parent scope ?
 
 h3. Imports (Modules / Source files)
