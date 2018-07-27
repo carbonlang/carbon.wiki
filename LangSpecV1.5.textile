@@ -513,11 +513,16 @@ def (ptr x : int) : go(....) -> (....)
 
 h3. Variable arguments
 
+The variables are automatically defined in a variable argument function
+
 ```
-ptr va_start : byte
-ptr va_end : byte
-va_arg(cur, int)
+def varfunc(...) // function accepting variable arguments
+ptr va_start : byte // pointer to 1st byte of 1st argument, if no arguments then the value is nil
+ptr va_end : byte   // pointer to the last byte of the last argument
+ptr va_next : byte  // pointer to starting byte of next variable
+va_arg(int) // return value of the current argument and advance va_next to next argument
 ```
+
 h3. Reference types
 
 - string - ""
