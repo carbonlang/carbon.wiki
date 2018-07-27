@@ -556,7 +556,7 @@ union
 h3. Function / operator overloading
 
 ```
-def op+(struct Person p, ptr q : int) -> (...)
+def +(struct Person p, ptr q : int) -> (...)
 ```
 
 - Arguments can be pass by value or reference
