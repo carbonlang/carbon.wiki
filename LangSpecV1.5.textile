@@ -342,17 +342,33 @@ h3. Strings (ok)
 
 - immutable
 - internally stored as struct { length, data pointer }
-- actual string stored in array of bytes, it is independent of the format (ASCII, utf-8, utf-16, utf-32, etc)
+- actual string stored in array of bytes (unit8), it is independent of the format (ASCII, utf-8, utf-16, utf-32, etc)
 - all strings are utf-8 encoded
-- foreach loop -> each char (utf-8)
+- foreach loop -> each char / rune (uint32)
 - for loop -> each byte
-- size = ???
+- len(s) -> number of bytes in a string
+- % used as format specifier
+- raw string does not support unicode \u{...}
+- raw string does not support variable expansion, used in regular expressions
+- raw string no language specific interpretation
+- string is always pass by reference
+- each character can be mutable individual but not extension or reduction of length is permitted
+- unicode character - hex data is stored in actual file
 
 ```
 string str1
 
-'...' = %q{...} // raw string
-"..." = %Q{...}
+r'...' // raw string
+r"..." // raw string
+'...'  // interpreted string
+"..."  // interpreted string
+
+r'''...''' // raw heredoc string
+r"""...""" // raw heredoc string
+'''...'''  // interpreted heredoc string
+"""..."""  // interpreted heredoc string
+
+\u{...} // unicode character
 
 "... #{var1} ..." // variable substitution
 
@@ -362,12 +378,12 @@ print("hello world") - normal print
 printn("hello world") - print with new line added automatically at the end of line
 printf("hello world from %s", name) - print with support for formatted output
 
-string heredoc1 = ~ <<--  // ~ = remove extra space from start of line & [--] optional marker
+string heredoc1 = """  // string starts from next line
     data starts from here
     optional marker can be any character(s)
     start-marker if it contains { or [ like characters then it will automatically substitute the } or ] as end-marker
     data ends here
-    -->> // extra spaces are removed from the start of heredoc-end line
+    """ // string ends on previous lines, extra space on this line is removed
 ```
 
 h3. Assembly (ok)
