@@ -518,4 +518,17 @@ ptr va_start : byte
 ptr va_end : byte
 va_arg(cur, int)
 ```
+h3. Reference types
 
+- string - ""
+- array - []
+- pointer - nil
+
+h3. Zero values
+
+bool = false
+numeric  = 0 or 0.0
+char = "\0"
+struct
+enum
+union
