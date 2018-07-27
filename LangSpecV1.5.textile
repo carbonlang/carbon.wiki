@@ -147,13 +147,11 @@ switch iso_week
     case weekdays.SUNDAY : ... // all cases MUST be listed
 ```
 
-h3. Structures and pointers (TODO)
+h3. Structures and pointers (ok)
 
 ```
 (*p).name
 p1~>name 
-p1-->name
-p.name
 ```
 
 h3. Generic pointer (ok)
