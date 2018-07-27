@@ -52,6 +52,13 @@ ptr p : int []
 p = @ x => @ x[zero]
 *p = *@ x => *@ x[zero] => x[zero]
 *(p + 1) = *(@ x + 1) => *(@ x[zero] + 1) => *(@ x[one]) => x[one]
+
+int[10] a
+int[10] b
+a = b // not permitted
+f1(a) // passing array as argument to function, not permitted
+f1(@a) // passing pointer to the array is permitted
+f1(ptr x : int[]) // definition of function receiving a array as parameter ???
 ```
 
 h3. New/Alloc/Calloc/Free (ok)
@@ -510,15 +517,15 @@ First parameter is the struct variable of the same type either by value or refer
 
 ```
 struct Person
-    def (struct Person p) : go(....) -> (....)       // Pass the struct variable by value
-    def (ptr p : struct Person) : go(....) -> (....) // Pass the struct variable by reference
+    def (struct Person p) go(....) -> (....)       // Pass the struct variable by value
+    def (ptr p : struct Person) go(....) -> (....) // Pass the struct variable by reference
 ```
 
 h3. Type methods
 
 ```
-def (int x) : go(....) -> (....)
-def (ptr x : int) : go(....) -> (....)
+def (int x) go(....) -> (....)
+def (ptr x : int) go(....) -> (....)
 ```
 
 h3. Variable arguments
@@ -547,3 +554,11 @@ char = "\0"
 struct
 enum
 union
+
+h3. Function / operator overloading
+
+```
+def op+(struct Person p, ptr q : int) -> (...)
+```
+
+- Arguments can be pass by value or reference
