@@ -510,7 +510,7 @@ def -(int a, ptr b : int) -> (....) // second parameter by reference
 
 List of op that can be overloaded ???
 
-h3. Struct methods
+h3. Struct / Union / Enum methods
 
 ```
 struct Person
@@ -532,7 +532,7 @@ extend int
     def up() -> ()
         this // pointer to the object
 ```
-- Can be basic type, struct, union, array ???
+- Can be basic or user defined type, struct, union, array ???
 
 h3. Variable arguments
 
