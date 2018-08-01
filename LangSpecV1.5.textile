@@ -128,7 +128,8 @@ h3. Composite datatypes - Array, Struct, Enum (ok)
 ```
 int[num] arr // Arrays
 
-type struct Person // When passed by value copy the values and access using "." and when pass as pointer use -> operator
+// When passed by value copy the values and access using "." and when pass as pointer use ~> operator
+type struct Person
     age int
     ...
 
@@ -529,10 +530,9 @@ h3. Type methods
 ```
 extend int
     def up() -> ()
-
-X def (int x) go(....) -> (....)
-X def (ptr x : int) go(....) -> (....)
+        this // pointer to the object
 ```
+- Can be basic type, struct, union, array ???
 
 h3. Variable arguments
 
@@ -568,3 +568,5 @@ def +(struct Person p, ptr q : int) -> (...)
 ```
 
 - Arguments can be pass by value or reference
+- Same function name with different parameters
+- List of operators that can be overloaded ???
