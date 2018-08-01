@@ -503,27 +503,35 @@ h3. TODO
 h3. Operator / Function overloading
 
 ```
-def op+(int a, int b) -> (....)       // both parameters by value
-def op-(int a, ptr b : int) -> (....) // second parameter by reference
+def +(int a, int b) -> (....)       // both parameters by value
+def -(int a, ptr b : int) -> (....) // second parameter by reference
 ```
 
 List of op that can be overloaded ???
 
 h3. Struct methods
 
-First parameter is the struct variable of the same type either by value or reference.
-
 ```
 struct Person
-    def (struct Person p) go(....) -> (....)       // Pass the struct variable by value
-    def (ptr p : struct Person) go(....) -> (....) // Pass the struct variable by reference
+    def sing(....) -> (....) // struct function defined within the struct
+        this // pointer to the object
+        *this // value of the object
+
+extend struct Person
+    def sleep(....) -> (....) // struct function defined outside of the struct
+        this // pointer to the object
+        *this // value of the object
+
 ```
 
 h3. Type methods
 
 ```
-def (int x) go(....) -> (....)
-def (ptr x : int) go(....) -> (....)
+extend int
+    def up() -> ()
+
+X def (int x) go(....) -> (....)
+X def (ptr x : int) go(....) -> (....)
 ```
 
 h3. Variable arguments
