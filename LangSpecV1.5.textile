@@ -138,7 +138,7 @@ type enum Weekdays : long
     MONDAY,
     ...
 
-struct Weekdays iso_week = Weekdays.SUNDAY
+enum Weekdays iso_week = Weekdays.SUNDAY
 
 iso_week = Weekdays.SUNDAY
 
@@ -146,6 +146,12 @@ int x = (int)Weekdays.SUNDAY // explicit convert to int or respective type
 
 switch iso_week
     case weekdays.SUNDAY : ... // all cases MUST be listed
+
+struct Person p1 = (age: 34, gender: "M") // declare variable with initial values
+struct Person p2 = (
+    age : 34,
+    ...
+)
 ```
 
 h3. Structures and pointers (ok)
