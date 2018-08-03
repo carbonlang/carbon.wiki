@@ -519,7 +519,7 @@ List of op that can be overloaded ???
 h3. Struct / Union / Enum methods
 
 ```
-struct Person
+type struct Person
     def sing(....) -> (....) // struct function defined within the struct
         this // pointer to the object
         *this // value of the object
@@ -576,3 +576,15 @@ def +(struct Person p, ptr q : int) -> (...)
 - Arguments can be pass by value or reference
 - Same function name with different parameters
 - List of operators that can be overloaded ???
+
+h3. Protocols
+
+```
+type protocol error
+    int code // data
+    def Error() -> () // function
+
+type protocol empty { }
+```
+
+A type automatically implements a protocol if it satisfies the protocol requirements
