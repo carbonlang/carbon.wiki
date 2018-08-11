@@ -586,6 +586,13 @@ type protocol error
     def Error() -> () // function
 
 type protocol empty { }
+
+// how to check the type of protocol
+switch file.type()
+    case int : ...
+
+file.is_type(int) // returns true or false
 ```
 
-A type automatically implements a protocol if it satisfies the protocol requirements
+- A type automatically implements a protocol if it satisfies the protocol requirements
+- One cannot create a variable of the type protocol, instead you use a variable of a type that implements a protocol
