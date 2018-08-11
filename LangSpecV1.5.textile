@@ -592,7 +592,16 @@ switch file.type()
     case int : ...
 
 file.is_type(int) // returns true or false
+
+error E = X // where X is a variable of a type that implements the error protocol
+error E = nil // zero value is nil
 ```
 
 - A type automatically implements a protocol if it satisfies the protocol requirements
-- One cannot create a variable of the type protocol, instead you use a variable of a type that implements a protocol
+- One can create a variable of the type protocol, value is a variable of a type that implements a protocol
+- static type - protocol type
+- dynamic type - type of assigned value
+- dynamic value - actual value assigned
+- zero value = nil
+- if dynamic type is nil then only its nil
+- if dynamic type is assigned, but value is nil then the protocol is not nil
