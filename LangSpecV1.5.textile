@@ -138,7 +138,7 @@ type enum Weekdays : long
     MONDAY,
     ...
 
-enum Weekdays iso_week = Weekdays.SUNDAY
+Weekdays iso_week = Weekdays.SUNDAY
 
 iso_week = Weekdays.SUNDAY
 
@@ -147,8 +147,8 @@ int x = (int)Weekdays.SUNDAY // explicit convert to int or respective type
 switch iso_week
     case weekdays.SUNDAY : ... // all cases MUST be listed
 
-struct Person p1 = (age: 34, gender: "M") // declare variable with initial values
-struct Person p2 = (
+Person p1 = (age: 34, gender: "M") // declare variable with initial values
+Person p2 = (
     age : 34,
     ...
 )
@@ -537,6 +537,7 @@ h3. Type methods
 extend int
     def up() -> ()
         this // pointer to the object
+        *this // value of the object
 ```
 - Can be basic or user defined type, struct, union, array ???
 
