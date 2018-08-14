@@ -363,7 +363,7 @@ Import path rules :-
 h3. Strings (ok)
 
 - immutable
-- internally stored as array of bytes (unit8) whose zeroth element holds the length of the string len(s) and it is independent of the format (ASCII, utf-8, utf-16, utf-32, etc)
+- internally stored as array of bytes (unit8) whose zeroth element is 4 bytes and holds the length of the string len(s) and string array of bytes is independent of the format (ASCII, utf-8, utf-16, utf-32, etc)
 - all strings are utf-8 encoded
 - foreach loop -> each char / rune (uint32)
 - for loop -> each byte
