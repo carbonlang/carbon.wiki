@@ -608,9 +608,13 @@ error E = nil // zero value is nil
 
 h3. Extensions
 
+- Only add functions for struct and other types
+
 h3. Error handling
 
-- overflow / underflow can be checked using macros
+- overflow / underflow / divide by zero can be checked using macros
 - signal and signal handlers
-- segmentation fault - nil check and signal handlers
+- segmentation fault and out of memory errors - nil check and signal handlers
 - error protocol and errors type that implements error protocol
+- defer
+- die, panic, exit, etc
