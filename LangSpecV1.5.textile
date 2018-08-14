@@ -605,3 +605,12 @@ error E = nil // zero value is nil
 - zero value = nil
 - if dynamic type is nil then only its nil
 - if dynamic type is assigned, but value is nil then the protocol is not nil
+
+h3. Extensions
+
+h3. Error handling
+
+- overflow / underflow can be checked using macros
+- signal and signal handlers
+- segmentation fault - nil check and signal handlers
+- error protocol and errors type that implements error protocol
