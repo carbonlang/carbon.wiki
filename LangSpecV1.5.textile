@@ -1,6 +1,6 @@
 h3. Globals (ok)
 
-- Explicit global variables not allowed
+- Explicit global variables not allowed. Or access using $
 - Use module variables / constants
 
 ```
