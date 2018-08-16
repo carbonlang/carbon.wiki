@@ -618,3 +618,15 @@ h3. Error handling
 - error protocol and errors type that implements error protocol
 - defer
 - die, panic, exit, etc
+
+h3. Safe navigation operator
+
+- null condition operator
+- null coalescing operator
+
+```
+a?.b // returns null is "a" is null else returns a.b rather than throwing a segmentation fault
+a?.b?.c ?? 0 // returns "0" is either a or b is null else returns a.b.c
+a[10]?.c // if a[10] is null returns null
+```
+
