@@ -66,7 +66,7 @@ h3. New/Alloc/Calloc/Free (ok)
 ```
 ptr c1 : int
 c1 = new(int) // allocation by data type, zero out the memory
-if c1 == nil
+if c1 == null
     // error handling
 free(c1)
 
@@ -547,7 +547,7 @@ The variables are automatically defined in a variable argument function
 
 ```
 def varfunc(...) // function accepting variable arguments
-ptr va_start : byte // pointer to 1st byte of 1st argument, if no arguments then the value is nil
+ptr va_start : byte // pointer to 1st byte of 1st argument, if no arguments then the value is null
 ptr va_end : byte   // pointer to the last byte of the last argument
 ptr va_next : byte  // pointer to starting byte of next variable
 va_arg(int) // return value of the current argument and advance va_next to next argument
@@ -557,7 +557,7 @@ h3. Reference types
 
 - string - ""
 - array - []
-- pointer - nil
+- pointer - null
 
 h3. Zero values
 
@@ -594,7 +594,7 @@ switch file.type()
 file.is_type(int) // returns true or false
 
 error E = X // where X is a variable of a type that implements the error protocol
-error E = nil // zero value is nil
+error E = null // zero value is null
 ```
 
 - A type automatically implements a protocol if it satisfies the protocol requirements
@@ -602,9 +602,9 @@ error E = nil // zero value is nil
 - static type - protocol type
 - dynamic type - type of assigned value
 - dynamic value - actual value assigned
-- zero value = nil
-- if dynamic type is nil then only its nil
-- if dynamic type is assigned, but value is nil then the protocol is not nil
+- zero value = null
+- if dynamic type is null then only its null
+- if dynamic type is assigned, but value is null then the protocol is not null
 
 h3. Extensions
 
@@ -614,18 +614,20 @@ h3. Error handling
 
 - overflow / underflow / divide by zero can be checked using macros
 - signal and signal handlers
-- segmentation fault and out of memory errors - nil check and signal handlers
+- segmentation fault and out of memory errors - null check and signal handlers
 - error protocol and errors type that implements error protocol
 - defer
 - die, panic, exit, etc
 
 h3. Safe navigation operator
 
+- check for null rather than throwing a error
+- replaces == null
 - null condition operator
 - null coalescing operator
 
 ```
-a?.b // returns null is "a" is null else returns a.b rather than throwing a segmentation fault
+a?.b // returns null is "a" is null else returns a.b
 a?.b?.c ?? 0 // returns "0" is either a or b is null else returns a.b.c
 a[10]?.c // if a[10] is null returns null
 ```
