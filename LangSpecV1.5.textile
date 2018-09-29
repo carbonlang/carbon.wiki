@@ -633,11 +633,13 @@ a?.b?.c ?? 0 // returns "0" is either a or b is null else returns a.b.c
 a[10]?.c // if a[10] is null returns null
 ```
 
+```
 ptr z : int[]
 z = new(int[100]) // saves the size
 *z[10] = 1
 *z.len
 z = (ptr z : int[])calloc(sizeof(int) * 100)
+```
 
 - String is not a array, nor can it be accessed using array suffixes
 - Its a block of memory + size
