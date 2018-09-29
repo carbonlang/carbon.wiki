@@ -639,3 +639,9 @@ z = new(int[100]) // saves the size
 *z.len
 z = (ptr z : int[])calloc(sizeof(int) * 100)
 
+- String is not a array, nor can it be accessed using array suffixes
+- Its a block of memory + size
+- Its not a pointer
+- Use string methods to access elements of the string
+- string != arrays
+
