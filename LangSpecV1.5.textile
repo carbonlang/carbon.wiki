@@ -647,3 +647,14 @@ z = (ptr z : int[])calloc(sizeof(int) * 100)
 - Use string methods to access elements of the string
 - string != arrays
 
+- Slice
+
+```
+int[..] a = b.slice(1, 2)
+
+// internal implementation
+slice {
+    pointer_to_array
+    size
+}
+```
