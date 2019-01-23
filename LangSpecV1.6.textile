@@ -635,18 +635,13 @@ slice {
 h3. TODO
 
 - Error handling
-- Variable arguments
 - Null operator
 - Segmentation fault / Panic
-- Type methods
-- Function / operator overloading
-- Struct methods
 - Extension
 - Generic
 - Protocol
 - Interface
 - Nullable types
-- Modules / Import
 - Data and function attributes
 - Preprocessor
 - Templates
