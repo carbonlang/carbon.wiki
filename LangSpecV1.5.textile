@@ -517,7 +517,7 @@ def -(int a, ptr b : int) -> (....) // second parameter by reference
 
 List of op that can be overloaded ???
 
-h3. Struct / Union / Enum methods
+h3. Struct / Union / Enum methods (ok)
 
 ```
 type struct Person
@@ -532,7 +532,7 @@ extend struct Person
 
 ```
 
-h3. Type methods
+h3. Type methods (ok)
 
 ```
 extend int
