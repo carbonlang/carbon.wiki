@@ -485,37 +485,21 @@ Token Pasting (##) Operator - It permits two separate tokens in the macro defini
 
 __ LINE __, __ FILE __, __ DATE __, __ TIME __
 
-h3. TODO
+h3. Function overloading (ok)
 
-- Error handling
-- Variable arguments
-- Null operator
-- Segmentation fault / Panic
-- Type methods
-- Function / operator overloading
-- Struct methods
-- Extension
-- Generic
-- Protocol
-- Interface
-- Nullable types
-- Modules / Import
-- Data and function attributes
-- Preprocessor
-- Templates
-- type methods + method chaining
-- swift try? try!
-- function as first class object
-- D - auto, global, slice, scope, fat pointer, templates, delegate, is, variadic functions,
+- Permitted
+- Same function name with different parameters
 
-h3. Operator / Function overloading
+h3. Operator overloading (ok)
 
 ```
 def +(int a, int b) -> (....)       // both parameters by value
 def -(int a, ptr b : int) -> (....) // second parameter by reference
+def +(struct Person p, ptr q : int) -> (...)
 ```
 
-List of op that can be overloaded ???
+- Arguments can be pass by value or reference
+- List of op that can be overloaded ???
 
 h3. Struct / Union / Enum methods (ok)
 
@@ -542,7 +526,7 @@ extend int
 ```
 - Can be basic or user defined type, struct, union, array ???
 
-h3. Variable arguments
+h3. Variable arguments (ok)
 
 The variables are automatically defined in a variable argument function
 
@@ -554,13 +538,13 @@ ptr va_next : byte  // pointer to starting byte of next variable
 va_arg(int) // return value of the current argument and advance va_next to next argument
 ```
 
-h3. Reference types
+h3. Reference types (ok)
 
 - string - ""
 - array - []
 - pointer - null
 
-h3. Zero values
+h3. Zero values (ok)
 
 bool = false
 numeric  = 0 or 0.0
@@ -568,16 +552,6 @@ char = "\0"
 struct
 enum
 union
-
-h3. Function / operator overloading
-
-```
-def +(struct Person p, ptr q : int) -> (...)
-```
-
-- Arguments can be pass by value or reference
-- Same function name with different parameters
-- List of operators that can be overloaded ???
 
 h3. Protocols
 
@@ -658,3 +632,25 @@ slice {
     size
 }
 ```
+h3. TODO
+
+- Error handling
+- Variable arguments
+- Null operator
+- Segmentation fault / Panic
+- Type methods
+- Function / operator overloading
+- Struct methods
+- Extension
+- Generic
+- Protocol
+- Interface
+- Nullable types
+- Modules / Import
+- Data and function attributes
+- Preprocessor
+- Templates
+- type methods + method chaining
+- swift try? try!
+- function as first class object
+- D - auto, global, slice, scope, fat pointer, templates, delegate, is, variadic functions,
