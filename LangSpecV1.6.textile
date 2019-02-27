@@ -654,12 +654,12 @@ h3. TODO
 h3. Templates
 
 ```
-template <T, V>
+template<T, V>
 def calc(T t1, V t2)
     print(t1, t2)
 
 template<>
-def calc <char, char> (T t1, V v2)
+def calc<char, char>(T t1, V v2)
     print("Template specialization")
     print(t1, t2)
 
