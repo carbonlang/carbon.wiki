@@ -636,7 +636,7 @@ slice {
 h3. TODO
 
 - Error handling
-- Null operator
+- Operators
 - Segmentation fault / Panic
 - Extension
 - Protocol
@@ -674,6 +674,7 @@ struct Stack<T>
 h3. Nullable types
 
 - Cannot be a reference type
+- Null coalescing operator (??) is a binary operator
 
 ```
 nullable<bool> b = null / true / false
