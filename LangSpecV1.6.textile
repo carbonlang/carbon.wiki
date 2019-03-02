@@ -641,7 +641,6 @@ h3. TODO
 - Extension
 - Protocol
 - Interface
-- Nullable types
 - Data and function attributes
 - Preprocessor
 - type methods + method chaining
@@ -671,3 +670,18 @@ struct Stack<T>
     T top
     ptr next : T 
 ```
+
+h3. Nullable types
+
+- Cannot be a reference type
+
+```
+nullable<bool> b = null / true / false
+b.has_value
+b.value
+b == null
+b != null
+bool c = b ?? true // null coalescing operator
+```
+
+
