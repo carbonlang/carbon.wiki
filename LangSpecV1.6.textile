@@ -639,29 +639,35 @@ h3. TODO
 - Null operator
 - Segmentation fault / Panic
 - Extension
-- Generic
 - Protocol
 - Interface
 - Nullable types
 - Data and function attributes
 - Preprocessor
-- Templates
 - type methods + method chaining
 - swift try? try!
 - function as first class object
 - D - auto, global, slice, scope, fat pointer, templates, delegate, is, variadic functions,
 
-h3. Templates
+h3. Generics
+
+Generic functions
 
 ```
-template<T, V>
-def calc(T t1, V t2)
+def calc<T, V>(T t1, V t2)
     print(t1, t2)
 
-template<>
 def calc<char, char>(T t1, V v2)
     print("Template specialization")
     print(t1, t2)
 
 calc<int, string>(10, "Hello")
+```
+
+Generic types
+
+```
+struct Stack<T>
+    T top
+    ptr next : T 
 ```
