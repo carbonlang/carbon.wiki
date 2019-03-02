@@ -458,21 +458,20 @@ public struct ...
 
 h3. Miscellaneous (ok)
 
-- static keyword - variable that saves its state even after function exits.
-- const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
 - blank identifier - "_"
 
 h3. Type qualifiers
 
-- const
-- volatile
-- restrict
-- atomic
+- const - constant.
+- volatile - dont optimize. value many change from any other source. always do a fresh read.
+- restrict - only access through the pointer.
+- atomic - all atomic operations are a single unit.
+- const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
 
 h3. Storage class
 
-- register
-- static
+- register - hint to allot hardware register for that variable.
+- static - variable that saves its state even after function exits. zero initialized.
 
 h3. Pre-processor (todo)
 
