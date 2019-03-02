@@ -461,8 +461,18 @@ h3. Miscellaneous (ok)
 - static keyword - variable that saves its state even after function exits.
 - const restrict - if an underlying hardware mechanism updates the value every second, but the variable is not writable in the (possibly embedded) hardware.
 - blank identifier - "_"
-- Type qualifiers - const, volatile, restrict, atomic
-- Storage class - register, static
+
+h3. Type qualifiers
+
+- const
+- volatile
+- restrict
+- atomic
+
+h3. Storage class
+
+- register
+- static
 
 h3. Pre-processor (todo)
 
