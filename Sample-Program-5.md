@@ -1,15 +1,23 @@
 ```
-def calc(int c) -> (int r, err e)
-   if c < 0
-       return 0, 1
-   r = c * 100
-   return r
+type option Result
+    uint8 _tag | _option | _selection
+    Ok(int)
+    Err(string)
 
-int x = 0
-x, e = calc(1000)
-check e != null
-    case IO_ERR
-    case IO_NOT_FOUND
+type option Result<T, E>
+    uint8 _tag | _option | _selection
+    Ok(T)
+    Err(E)
+
+def calc(int c) -> (Result<int, string> r)
+    if c < 0
+        return r.Err("Error occurred")
+    int x = c * 100
+    return r.Ok(x)
+
+match calc(1000)
+    Ok =>
+    Err =>
 
 
 print "Result  = %d", x
