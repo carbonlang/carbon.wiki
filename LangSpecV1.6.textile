@@ -38,7 +38,7 @@ ptr[num] a : int // array of pointers to int
 ptr a : int[num] // pointer to an array of int where num is the size of the array of int
 ptr[num1] a : int[num2] // array of pointers to array of int
 ptr z // generic pointer
-ptr f2 : (int) -> (int) = &f1 // function pointer
+ptr f2 : (int) -> (int) = @f1 // function pointer
 (*f2)() // call a function using function pointer
 def f3(ptr a : int[num]) -> () // pass pointer to array of integers since cannot pass arrays by value
     (*a)[4] // access the array
@@ -71,8 +71,8 @@ if c1 == null
     // error handling
 free(c1)
 
-c2 = alloc(num) // allocate by size in bytes, returns generic pointer address
-c3 = calloc(num) // allocate by size in bytes, returns generic pointer address
+c2 = (ptr : int)alloc(num) // allocate by size in bytes, returns generic pointer address
+c3 = (ptr : int)calloc(num) // allocate by size in bytes, returns generic pointer address
 free(c2)
 free(c3)
 
