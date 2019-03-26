@@ -271,7 +271,7 @@ defer
 
 h3. Error handling
 
-No exceptions
+Result type
 
 h3. Label (ok)
 
