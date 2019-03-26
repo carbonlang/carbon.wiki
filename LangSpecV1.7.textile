@@ -1,3 +1,14 @@
+h3. TODO
+
+- Operators
+- Extension
+- Data and function attributes
+- Preprocessor
+- type methods + method chaining
+- swift try? try!
+- function as first class object
+- D - auto, global, slice, scope, fat pointer, templates, delegate, is, variadic functions, etc
+
 h3. Globals (ok)
 
 - Explicit global variables not allowed
@@ -613,19 +624,6 @@ slice {
     size
 }
 ```
-
-h3. TODO
-
-- Operators
-- Segmentation fault / Panic
-- Extension
-- Protocol / Interface
-- Data and function attributes
-- Preprocessor
-- type methods + method chaining
-- swift try? try!
-- function as first class object
-- D - auto, global, slice, scope, fat pointer, templates, delegate, is, variadic functions, etc
 
 h3. Generics
 
