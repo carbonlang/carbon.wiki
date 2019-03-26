@@ -528,9 +528,9 @@ def +(struct Person p, ptr q : int) -> (...)
 ```
 
 - Arguments can be pass by value or reference
-- Operators that cannot be overloaded
 
 ```
+// Operators that cannot be overloaded
 . (dot)
 ::
 ?:
