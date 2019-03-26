@@ -1,5 +1,14 @@
 h3. TODO
 
+- Operators that can be overloaded
+- enum type
+- Generic / untyped pointer
+- Result type
+- Access function from global scope
+- Import source files
+- Strings
+- Access modifiers
+
 - Operators
 - Extension
 - Data and function attributes
