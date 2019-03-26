@@ -447,9 +447,8 @@ h3. Zero values (ok)
 h3. Access modifiers (ok)
 
 - public (default, anyone can access)
-- private (access only within the same module)
-- protected (access only within the same module or sub-modules)
-- function / modules variables / structure definition
+- private (access only within the same module and sub modules)
+- Applicable for function / modules variables / structure definition
 
 ```
 public def...
