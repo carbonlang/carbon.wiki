@@ -1,6 +1,5 @@
 h3. TODO
 
-- enum type
 - Generic / untyped pointer
 - Result type
 - Access function from global scope
