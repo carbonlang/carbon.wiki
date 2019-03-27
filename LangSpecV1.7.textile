@@ -423,8 +423,8 @@ string heredoc1 = """  // string starts from next line
     data ends here
     """ // string ends on previous lines, extra space on this line is removed
 
-str.at(0)
-str.sub(0, 4)
+str.at(0) // string methods
+str.sub(0, 4) // string methods
 ```
 
 h3. Assembly (ok)
