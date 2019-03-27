@@ -391,6 +391,7 @@ h3. Strings (ok)
 - string is always pass by reference
 - each character can be mutable individual but not extension or reduction of length is permitted
 - unicode character - hex data is stored in actual file
+- access using string methods
 
 ```
 string str1
@@ -421,6 +422,9 @@ string heredoc1 = """  // string starts from next line
     start-marker if it contains { or [ like characters then it will automatically substitute the } or ] as end-marker
     data ends here
     """ // string ends on previous lines, extra space on this line is removed
+
+str.at(0)
+str.sub(0, 4)
 ```
 
 h3. Assembly (ok)
