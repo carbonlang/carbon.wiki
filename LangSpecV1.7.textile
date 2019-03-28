@@ -43,6 +43,20 @@ Notes :
 - Numbers can be split by _ character
 - Numeric literals are of type int by default hence we need to use suffix U/L/UL/LL/ULL at time of comparison/shift operations
 
+h3. Tuple (???)
+
+- Can be used to return multiple values
+- Unnammed individual members
+
+```
+(int, float) z
+z = (3, 4.5)
+def calc(int) -> (int, float)
+z = calc(10)
+x, y = calc(10)
+x, y = (3, 4.5)
+```
+
 h3. Pointers (ok)
 
 Address of - @
