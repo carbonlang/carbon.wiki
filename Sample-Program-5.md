@@ -23,8 +23,21 @@ match calc(1000)
 print "Result  = %d", x
 exit(0)
 
+// Tagged union //
+
 union Result
     @tag int
-    float Op
-    err Error
+    float output
+    error err
+
+Result r
+r = calc(100)
+
+match r
+    case r.output : return r.Op
+    case r.err : return e.Error
+
+match calc(100)
+    case .output : return .Op
+    case .err : return .Error
 ```
