@@ -38,6 +38,6 @@ match r
     case r.err : return e.Error
 
 match calc(100)
-    case .output : return .Op
-    case .err : return .Error
+    case .output : return .output 
+    case .err : return .err 
 ```
