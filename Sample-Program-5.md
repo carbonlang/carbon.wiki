@@ -40,4 +40,8 @@ match r
 match calc(100)
     case .output : return .output 
     case .err : return .err 
+
+check calc(100)
+    match .output : return .output 
+    match .err : return .err 
 ```
