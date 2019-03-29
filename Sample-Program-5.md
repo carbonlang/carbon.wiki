@@ -22,4 +22,9 @@ match calc(1000)
 
 print "Result  = %d", x
 exit(0)
+
+union Result
+    @tag int
+    float Op
+    err Error
 ```
