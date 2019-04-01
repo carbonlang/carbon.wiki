@@ -30,6 +30,10 @@ union Result
     float output
     error err
 
+union Result : tagged int
+    float output
+    error err
+
 union Result : tag int
     float output
     error err
@@ -46,10 +50,10 @@ match r
     case r.err : return e.Error
 
 match calc(100)
-    case .output : return .output 
-    case .err : return .err 
+    case this.output : return this.output 
+    case this.err : return this.err 
 
 check calc(100)
-    match .output : return .output 
-    match .err : return .err 
+    printf(this.err)
+
 ```
