@@ -25,7 +25,7 @@ exit(0)
 
 // Tagged union //
 
-union Result
+X union Result
     @tag int
     float output
     error err
