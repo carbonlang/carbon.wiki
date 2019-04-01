@@ -25,15 +25,15 @@ exit(0)
 
 // Tagged union //
 
-union Result : tagged int
+type union Result : tagged int
     float output
     error err
 
-union Result : tag int
+type union Result : tag int
     float output
     error err
 
-union Result : int
+type union Result : int
     float output
     error err
 
@@ -41,12 +41,20 @@ Result r
 r = calc(100)
 
 match r
-    case r.output : return r.Op
-    case r.err : return e.Error
+    case r.output : return r.output
+    case r.err : return e.err
 
 match calc(100)
-    case this.output : return this.output 
-    case this.err : return this.err 
+    case this.output : return this.output
+    case this.err : return this.err
+
+match r
+    case .output : return .output
+    case .err : return .err
+
+match calc(100)
+    case .output : return .output
+    case .err : return .err
 
 check calc(100)
     printf(this.err)
