@@ -155,7 +155,7 @@ const ptr x : const int
 const ptr x : const int
 ```
 
-h3. Composite datatypes - Array, Struct, Enum (ok)
+h3. Composite datatypes - Array, Struct, Enum, Union (ok)
 
 ```
 int[num] arr // Arrays
@@ -184,6 +184,27 @@ Person p2 = (
     age : 34,
     ...
 )
+
+// union 
+
+type union Result
+    float ok
+    error err
+
+// Tagged union
+
+type union Result : tag int
+    float ok
+    error err
+
+Result r = calc(100)
+match r
+    case .ok: return .ok
+    case .err : return .err
+
+match calc(100)
+    case .ok: return .ok
+    case .err : return .err
 ```
 
 h3. Structures and pointers (ok)
