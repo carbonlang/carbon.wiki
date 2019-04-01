@@ -59,4 +59,28 @@ match calc(100)
 check calc(100)
     printf(this.err)
 
+// Tagged union //
+
+type union Result : tag int
+    float output
+    error err
+
+Result r
+r = calc(100)
+
+match r
+    case r.output : return r.output
+    case r.err : return e.err
+
+match r
+    case .output : return .output
+    case .err : return .err
+
+match calc(100)
+    case .output : return .output
+    case .err : return .err
+
+check calc(100)
+    printf(.err)
+
 ```
