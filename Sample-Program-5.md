@@ -30,6 +30,14 @@ union Result
     float output
     error err
 
+union Result : tag int
+    float output
+    error err
+
+union Result : int
+    float output
+    error err
+
 Result r
 r = calc(100)
 
