@@ -46,16 +46,15 @@ Notes :
 
 h3. Tuple (???)
 
-- Can be used to return multiple values
-- Unnammed individual members
-
 ```
-(int, float) z
-z = (3, 4.5)
-def calc(int) -> (int, float)
-z = calc(10)
-x, y = calc(10)
-x, y = (3, 4.5)
+(int, float) z = (1, 1.3)
+z = (3, 3.3)
+z[0] // int
+z[1] // float
+
+x, y = calc(10) // function returning multiple values : def calc(int) -> (int, float)
+vs.
+(x, y) = calc(10) // function returning a tupple : def calc(int) -> ((int, float))
 ```
 
 h3. Pointers (ok)
