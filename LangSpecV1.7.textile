@@ -714,11 +714,23 @@ h3. Nullable types
 
 ```
 nullable<bool> b = null / true / false
+bool? b = 10
+bool? b = bull
+
 b.has_value
 b.value
 b == null
 b != null
 bool c = b ?? true // null coalescing operator
+
+b.get_value_or_default()
+b.has_value()
+b.value()
+
+// internal representation
+struct nullable<T>
+    bool hasValue;
+    T value;
 ```
 
 
