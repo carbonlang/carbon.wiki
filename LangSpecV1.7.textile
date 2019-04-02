@@ -46,11 +46,17 @@ Notes :
 
 h3. Tuple (???)
 
+- Does not create a new type like struct
+
 ```
 (int, float) z = (1, 1.3)
 z = (3, 3.3)
 z[0] // int
 z[1] // float
+
+(int x, float y) z = (6, 6.3) // named elements
+z.x
+z.y
 
 x, y = calc(10) // function returning multiple values : def calc(int) -> (int, float)
 vs.
