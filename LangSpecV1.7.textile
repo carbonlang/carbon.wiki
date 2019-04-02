@@ -729,8 +729,8 @@ b.value()
 
 // internal representation
 struct nullable<T>
-    private bool hasValue;
-    internal T value;
+    private bool hasValue
+    internal T value
 ```
 
 
