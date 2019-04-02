@@ -209,7 +209,12 @@ match r
 
 match calc(100)
     case .ok: return .ok
-    case .err : return .err
+    rematch .err : return .err
+
+check calc(100)
+    // if error execute the following cases
+    case .err.FILE_NOT_FOUND : ...
+    case .err.DISK FULL : ...
 ```
 
 h3. Structures and pointers (ok)
