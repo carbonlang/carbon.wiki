@@ -707,7 +707,7 @@ struct Stack<T>
     ptr next : T 
 ```
 
-h3. Nullable types
+h3. Nullable types (??)
 
 - Cannot be a reference type
 - Null coalescing operator (??) is a binary operator
@@ -729,8 +729,8 @@ b.value()
 
 // internal representation
 struct nullable<T>
-    bool hasValue;
-    T value;
+    private bool hasValue;
+    internal T value;
 ```
 
 
