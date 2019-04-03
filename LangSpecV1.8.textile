@@ -1,12 +1,10 @@
 h3. TODO
 
-- Generic / untyped pointer
 - Result type
 - Access function from global scope
 - Import source files
 - Strings
 - Access modifiers
-- Tuples
 - String size[]
 
 - Extension
@@ -44,25 +42,6 @@ Notes :
 - Base prefix for numbers - 16x, 10x, 8x, 2x
 - Numbers can be split by _ character
 - Numeric literals are of type int by default hence we need to use suffix U/L/UL/LL/ULL at time of comparison/shift operations
-
-h3. Tuple (???)
-
-- Does not create a new type like struct
-
-```
-(int, float) z = (1, 1.3)
-z = (3, 3.3)
-z[0] // int
-z[1] // float
-
-(int x, float y) z = (6, 6.3) // named elements
-z.x
-z.y
-
-x, y = calc(10) // function returning multiple values : def calc(int) -> (int, float)
-vs.
-(x, y) = calc(10) // function returning a tupple : def calc(int) -> ((int, float))
-```
 
 h3. Pointers (ok)
 
@@ -191,31 +170,20 @@ Person p2 = (
     ...
 )
 
-// union 
+// Enum with associated values
 
-type union Result
-    float ok
-    error err
+type enum Result<T, E>
+    ok(T)
+    err(E)
 
-// Tagged union
-
-type union Result : tag int
-    float ok
-    error err
-
-Result r = calc(100)
+Result<int, string> r = calc(100)
 match r
-    case .ok: return .ok
-    case .err : return .err
+    case .ok(int r) : ...
+    case .err(string s) : ...
 
 match calc(100)
-    case .ok: return .ok
-    rematch .err : return .err
-
-check calc(100)
-    // if error execute the following cases
-    case .err.FILE_NOT_FOUND : ...
-    case .err.DISK FULL : ...
+    case .ok(int r) : ...
+    case .err(string s) : ...
 ```
 
 h3. Structures and pointers (ok)
