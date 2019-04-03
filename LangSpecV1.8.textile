@@ -177,9 +177,15 @@ type enum Result<T, E>
     ok(T)
     err(E)
 
-Result<int, string> r = calc(100)
-match r
+Result<int, string> r1
+Result<(int, float), string> r2
+
+match r1
     case .ok(int r) : ...
+    case .err(string s) : ...
+
+match r2
+    case .ok((int x, int y)) : ...
     case .err(string s) : ...
 
 match calc(100)
