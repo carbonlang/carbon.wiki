@@ -1,6 +1,7 @@
 h3. TODO
 
 - Result type
+- Tupple
 - Access function from global scope
 - Import source files
 - Strings
@@ -178,18 +179,23 @@ type enum Result<T, E>
     err(E)
 
 Result<int, string> r1
-Result<(int, float), string> r2
+Result<(int, float), string> r2  // tupple
+Result<(int i, float f), string> r3  // tupple
+
+r2 = Result.ok((0, 3.14))
+r3 = Result.ok((0, 3.14))
+r3 = Result.ok((i = 0, f = 3.14))
 
 match r1
     case .ok(int r) : ...
     case .err(string s) : ...
 
-match r2
-    case .ok((int x, int y)) : ...
+match calc()
+    case .ok(int r) : ...
     case .err(string s) : ...
 
-match calc(100)
-    case .ok(int r) : ...
+match r2
+    case .ok((int x, float y)) : ...
     case .err(string s) : ...
 ```
 
