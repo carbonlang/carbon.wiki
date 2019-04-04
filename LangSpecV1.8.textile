@@ -180,11 +180,11 @@ type enum Result<T, E>
 
 Result<int, string> r1
 Result<(int, float), string> r2  // tupple
-Result<(int i, float f), string> r3  // tupple xxx not allowed
 
+r1 = Result.ok(0)
 r2 = Result.ok((0, 3.14))
-r3 = Result.ok((0, 3.14))
-r3 = Result.ok((i = 0, f = 3.14)) // xxx not allowed
+
+// can access only through match statements
 
 match r1
     case .ok(int r) : ...
@@ -195,7 +195,7 @@ match calc()
     case .err(string s) : ...
 
 match r2
-    case .ok((int x, float y)) : ...
+    case .ok((int x, float y)) : ... // tupple
     case .err(string s) : ...
 ```
 
