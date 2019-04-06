@@ -30,7 +30,7 @@ module global
 h3. Basic datatypes (ok)
 
 ```
-char // 8 (uint8)
+char // 8 (uint8) -> string functions
 byte // 8 (uint8)
 bool // 8 (uint8)
 (u)int // (depends on processor 32/64)
@@ -423,26 +423,28 @@ Import path rules :-
 - Full path
 - $LOAD_PATH
 
-h3. Strings (ok)
+h3. Strings and string functions (ok)
 
-- immutable
-- internally stored as array of bytes (unit8) whose first 4 bytes and holds the length of the string len(s)
-- string array of bytes storage is independent of the format (ASCII, utf-8, utf-16, utf-32, etc)
+- internally stored as array of char : char[]
+- null terminated
+- string storage is independent of the format (ASCII, utf-8, utf-16, utf-32, etc)
 - all strings are utf-8 encoded
 - foreach loop -> each char / rune (uint32)
 - for loop -> each byte
-- len(s) -> number of bytes in a string
 - % used as format specifier
 - raw string does not support unicode \u{...}
 - raw string does not support variable expansion, used in regular expressions
 - raw string no language specific interpretation
-- string is always pass by reference
 - each character can be mutable individual but not extension or reduction of length is permitted
 - unicode character - hex data is stored in actual file
-- access using string methods
+- string methods available for creating, printing, formatting, copying, manipulating, searching, etc
 
 ```
-string str1
+char c = `A` // ???
+
+char[100] c
+char[] c = ...
+char *c = ... // not permitted
 
 r'...' // raw string
 r"..." // raw string
