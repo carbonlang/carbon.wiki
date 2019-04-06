@@ -6,7 +6,7 @@ h3. TODO
 - Import source files
 - Strings
 - Access modifiers
-- String size[]
+- String size - str(20) s // 20 + 4 bytes length
 
 - Extension
 - Data and function attributes
@@ -30,6 +30,7 @@ module global
 h3. Basic datatypes (ok)
 
 ```
+char // 8 (uint8)
 byte // 8 (uint8)
 bool // 8 (uint8)
 (u)int // (depends on processor 32/64)
