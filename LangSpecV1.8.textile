@@ -1,12 +1,12 @@
 h3. TODO
 
+- Type and function attributes
 - Result type
-- Tuple
+- Tuple X
 - Access function from global scope
 - Import source files
 - Strings
 - Access modifiers
-- String size - str(20) s // 20 + 4 bytes length
 
 - Extension
 - Data and function attributes
@@ -94,9 +94,12 @@ p = @ x => @ x[zero]
 int[10] a
 int[10] b
 a = b // not permitted
-f1(a) // passing array as argument to function, not permitted
-f1(@a) // passing pointer to the array is permitted
-f1(ptr x : int[]) // definition of function receiving a array as parameter ???
+
+f1(a) // passing array as argument to function, pass by value, pass a copy of the array
+f1(@a) // passing pointer to the array, size pass separately
+
+f1(int[] x) // definition of function receiving a array as parameter ???
+f1(ptr x : int[]) // definition of function receiving a pointer to array as parameter ???
 ```
 
 h3. New/Alloc/Calloc/Free (ok)
@@ -172,7 +175,7 @@ type struct Person
     age int
     ...
 
-type enum Weekdays : long
+type enum Weekdays
     SUNDAY = 1,
     MONDAY,
     ...
