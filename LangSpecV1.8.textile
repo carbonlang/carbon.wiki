@@ -1,6 +1,6 @@
 h3. TODO
 
-- Type and function attributes
+- Type and function attributes V
 - Result type
 - Tuple X
 - Access function from global scope
