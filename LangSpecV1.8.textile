@@ -111,8 +111,10 @@ if c1 == null
     // error handling
 free(c1)
 
-c2 = (ptr : int)alloc(num) // allocate by size in bytes, returns generic pointer address
-c3 = (ptr : int)calloc(num) // allocate by size in bytes, returns generic pointer address
+// allocate by size in bytes, returns generic pointer address
+c2 = (ptr : int)alloc(num)
+// allocate by size in bytes, returns generic pointer address
+c3 = (ptr : int)calloc(num)
 free(c2)
 free(c3)
 
