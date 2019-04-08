@@ -503,10 +503,16 @@ h3. Comments (ok)
 /* multi line comment */
 ```
 
-h3. Data and function attributes (ok)
+h3. Attributes (ok)
 
 ```
-[attribute(param1, param2 = value2, ...)]
+#[Attribute-Name1(param1, param2 = value2, ...), Attribute-Name2(param1)]
+
+#[repr(unit8)]
+enum Color
+    Red
+    Green
+    Blue
 ```
 
 h3. Zero values (ok)
