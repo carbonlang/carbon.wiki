@@ -1,13 +1,13 @@
 h3. TODO
 
-- Type and function attributes V
 - Result type
 - Tuple X
 - Access function from global scope
-- Import source files
-- Strings
 - Access modifiers
 
+- Type and function attributes
+- Import source files
+- Strings
 - Extension
 - Data and function attributes
 - Preprocessor
