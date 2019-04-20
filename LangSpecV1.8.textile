@@ -471,7 +471,7 @@ print("hello world") - normal print
 printn("hello world") - print with new line added automatically at the end of line
 printf("hello world from %s", name) - print with support for formatted output
 
-string heredoc1 = """  // string starts from next line
+char[] heredoc1 = """  // string starts from next line
     data starts from here
     optional marker can be any character(s)
     start-marker if it contains { or [ like characters then it will automatically substitute the } or ] as end-marker
@@ -530,9 +530,9 @@ h3. Access modifiers (ok)
 - Applicable for function / modules variables / structure definition
 
 ```
-public def...
-public int ...
-public struct ...
+private def...
+private int ...
+private struct ...
 ```
 
 h3. Miscellaneous (ok)
@@ -634,8 +634,6 @@ va_arg(int) // return value of the current argument and advance va_next to next 
 
 h3. Reference types (ok)
 
-- string - ""
-- array - []
 - pointer - null
 
 h3. Zero values (ok)
