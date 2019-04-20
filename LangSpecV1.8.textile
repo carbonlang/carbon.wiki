@@ -679,23 +679,13 @@ z = new(int[100]) // saves the size
 z = (ptr z : int[])calloc(sizeof(int) * 100)
 ```
 
+h3. String (???)
+
 - String is not a array, nor can it be accessed using array suffixes
 - Its a block of memory + size
 - Its not a pointer
 - Use string methods to access elements of the string
 - string != arrays
-
-- Slice
-
-```
-int[..] a = b.slice(1, 2)
-
-// internal implementation
-slice {
-    pointer_to_array
-    size
-}
-```
 
 h3. Generics
 
@@ -720,7 +710,7 @@ struct Stack<T>
     ptr next : T 
 ```
 
-h3. Nullable types (??)
+h3. Nullable types (ok)
 
 - Cannot be a reference type
 - Null coalescing operator (??) is a binary operator
