@@ -381,8 +381,11 @@ module m2 = m1.x1.c1 // rename a module, scope rules apply
 - Executable program has one main() function in global scope where the execution begins
 - Library files do not have main() function
 - Module declaration comes after the import declarations in the file
-- Use fully qualified name if want to access a identifier in the parent module
-- Modules can have module level variables / constants
+- Child modules have direct access to declarations in the parent module
+- Parent module can access declarations in child module using child.declaration
+- Use fully qualified name if want to access other modules
+- Incase of any conflict use fully qualified names
+- Modules can have module level variables / constants / type definitions / functions / child modules
 - Global variables and constants not permitted, use a module called "global"
 - If you want to access a function in global scope then prepend it with a "."
 
