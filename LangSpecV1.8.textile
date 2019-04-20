@@ -1,16 +1,10 @@
 h3. TODO
 
-- Result type
-- Tuple X
+- Global
 - Access function from global scope
 - Access modifiers
+- String
 
-- Type and function attributes
-- Import source files
-- Strings
-- Extension
-- Data and function attributes
-- Preprocessor
 - type methods + method chaining
 - function as first class object
 - D - auto, global, slice, scope, fat pointer, templates, delegate, is, variadic functions, etc
