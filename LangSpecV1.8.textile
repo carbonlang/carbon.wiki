@@ -45,7 +45,7 @@ Notes :
 - Numbers can be split by _ character
 - Numeric literals are of type int by default hence we need to use suffix U/L/UL/LL/ULL at time of comparison/shift operations
 
-h3. Tuple (???)
+h3. Tuple (ok)
 
 - Does not create a new type like struct
 
