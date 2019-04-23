@@ -15,6 +15,23 @@ import "compress/gzip"
 h = compress.gzip.header()
 ```
 
+Using keyword "package"
+
+```
+# file : ./compress/gzip.crb
+package compress
+   package gzip
+
+#file : ./compress/lzw.crb
+package compress.lzw
+   print("Inside module")
+
+#file : ./sample.crb
+import "compress/gzip"
+
+h = compress.gzip.header()
+```
+
 Using keyword "ns"
 
 ```
