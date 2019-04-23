@@ -1,3 +1,5 @@
+Using keyword "module"
+
 ```
 # file : ./compress/gzip.crb
 module compress
@@ -13,13 +15,32 @@ import "compress/gzip"
 h = compress.gzip.header()
 ```
 
+Using keyword "ns"
+
 ```
 # file : ./compress/gzip.crb
 ns compress
-   module gzip
+   ns gzip
 
 #file : ./compress/lzw.crb
 ns compress.lzw
+   print("Inside module")
+
+#file : ./sample.crb
+import "compress/gzip"
+
+h = compress.gzip.header()
+```
+
+Using keyword "namespace"
+
+```
+# file : ./compress/gzip.crb
+namespace compress
+   namespace gzip
+
+#file : ./compress/lzw.crb
+namespace compress.lzw
    print("Inside module")
 
 #file : ./sample.crb
