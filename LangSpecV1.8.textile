@@ -64,23 +64,23 @@ Address of - @
 Pointer dereference - *
 
 ```
-ptr a : int
-ptr[num] a : int // array of pointers to int
-ptr a : int[num] // pointer to an array of int where num is the size of the array of int
-ptr[num1] a : int[num2] // array of pointers to array of int
+ptr : int a
+ptr[num] : int a // array of pointers to int
+ptr : int[num] a // pointer to an array of int where num is the size of the array of int
+ptr[num1] : int[num2] a // array of pointers to array of int
 ptr z // generic pointer
-ptr f2 : (int) -> (int) = @f1 // function pointer
+ptr : (int) -> (int) f2 = @f1 // function pointer
 (*f2)() // call a function using function pointer
-def f3(ptr a : int[num]) -> () // pass pointer to array of integers since cannot pass arrays by value
+def f3(ptr : int[num] a) -> () // pass pointer to array of integers since cannot pass arrays by value
     (*a)[4] // access the array
-def f4(ptr f : () -> ()) -> () // pass pointer to function since cannot pass functions by value
+def f4(ptr : () -> () f) -> () // pass pointer to function since cannot pass functions by value
 ```
 
 h3. Pointers and arrays (ok)
 
 ```
 int[num] x => @ x = @ x[zero]
-ptr p : int []
+ptr : int [] p
 p = @ x => @ x[zero]
 *p = *@ x => *@ x[zero] => x[zero]
 *(p + 1) = *(@ x + 1) => *(@ x[zero] + 1) => *(@ x[one]) => x[one]
@@ -93,13 +93,13 @@ f1(a) // passing array as argument to function, pass by value, pass a copy of th
 f1(@a) // passing pointer to the array, size pass separately
 
 f1(int[] x) // definition of function receiving a array as parameter ???
-f1(ptr x : int[]) // definition of function receiving a pointer to array as parameter ???
+f1(ptr : int[] x) // definition of function receiving a pointer to array as parameter ???
 ```
 
 h3. New/Alloc/Calloc/Free (ok)
 
 ```
-ptr c1 : int
+ptr : int c1
 c1 = new(int) // allocation by data type, zero out the memory
 if c1 == null
     // error handling
@@ -131,20 +131,20 @@ def (p1, p2) -> (r1)  // anonymous function
     ...
     () // call anonymous function
 
-ptr f1 : (p1) -> (r1) // function pointer
+ptr : (p1) -> (r1) f1 // function pointer
 f1 = @x1 // assign function pointer to point to another function
 (*f1)(a1) // function call using pointer
 
-def f1(ptr f2 : (a1) -> (r1)) // function pointer as parameter
+def f1(ptr : (a1) -> (r1) f2) // function pointer as parameter
 ```
 
 Function type = (p1, p2) -> (r1, r2)
 
-Function pointer = ptr fn : (p1, p2) -> (r1, r2)
+Function pointer = ptr : (p1, p2) -> (r1, r2) fn
 
-Pointer to array of function pointers = ptr fn : (p1, p2) -> (r1, r2) [num]
+Pointer to array of function pointers = ptr : (p1, p2) -> (r1, r2)[num] fn
 
-Array of function pointers = ptr[num] fn : (p1, p2) -> (r1, r2)
+Array of function pointers = ptr[num] : (p1, p2) -> (r1, r2) fn
 
 h3. Arguments (ok)
 
@@ -155,9 +155,9 @@ h3. Constants (ok)
 
 ```
 const int x
-const ptr x : int
-const ptr x : const int
-const ptr x : const int
+const ptr : int x
+const ptr : const int x
+const ptr : const int x
 ```
 
 h3. Composite datatypes - Array, Struct, Enum, Union (ok)
@@ -228,7 +228,7 @@ p1~>name
 h3. Generic pointer (ok)
 
 ```
-ptr z : generic // It can point to any address, no need of type cast.
+ptr : generic z // It can point to any address, no need of type cast.
 ```
 
 h3. Custom datatype (ok)
@@ -579,8 +579,8 @@ h3. Operator overloading (ok)
 
 ```
 def +(int a, int b) -> (....)       // both parameters by value
-def -(int a, ptr b : int) -> (....) // second parameter by reference
-def +(struct Person p, ptr q : int) -> (...)
+def -(int a, ptr : int b) -> (....) // second parameter by reference
+def +(struct Person p, ptr : int q) -> (...)
 ```
 
 - Arguments can be pass by value or reference
@@ -623,9 +623,9 @@ The variables are automatically defined in a variable argument function
 
 ```
 def varfunc(...) // function accepting variable arguments
-ptr va_start : byte // pointer to 1st byte of 1st argument, if no arguments then the value is null
-ptr va_end : byte   // pointer to the last byte of the last argument
-ptr va_next : byte  // pointer to starting byte of next variable
+ptr : byte va_start // pointer to 1st byte of 1st argument, if no arguments then the value is null
+ptr : byte va_end // pointer to the last byte of the last argument
+ptr : byte va_next // pointer to starting byte of next variable
 va_arg(int) // return value of the current argument and advance va_next to next argument
 ```
 
@@ -696,7 +696,7 @@ Generic types
 ```
 struct Stack<T>
     T top
-    ptr next : T 
+    ptr : T next
 ```
 
 h3. Nullable types (ok)
