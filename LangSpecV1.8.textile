@@ -725,11 +725,19 @@ struct nullable<T>
     internal T value
 ```
 
-h3. Type copy
+h3. Memory safety
+
+h4. Copy semantics
 
 Basic data type = copy data
 Tuple = copy data
 Pointer = copy the address not the data it points to
-Array = copy allowed only if size and data type is same and size known at compile time
-Function = create a pointer to the function and then copy the address
+Array = copy allowed only if size and data type is same and known at compile time
+Function = create a pointer to the function and then copy the address, otherwise not allowed
 Struct | Union | Enum = copy data
+
+h4. Pointers
+
+- Check for free() against malloc(), etc on all paths
+- No return allowed of pointers to local variables on stack that are destroyed on return
+
