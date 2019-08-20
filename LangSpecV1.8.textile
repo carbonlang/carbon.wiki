@@ -741,3 +741,23 @@ h4. Pointers
 - Check for free() against malloc(), etc on all paths
 - No return allowed of pointers to local variables on stack that are destroyed on return
 
+PENDING :
+
+D:
+
+- scope guard (exit | success | failure)
+- bitops (signed and unsigned)
+- string - str|char wstr|wchar dstr|dchar
+- CTFE
+- opDispatch
+- Attributes
+- pure functions - same input, same output and no changing any global variable
+- range
+- compile time string evaluation
+- assert, in, out, struct -> invariant
+- traits - compile time internal information
+- static if / is
+- mixin("...")
+- x(a) a.x()
+- 
+
