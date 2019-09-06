@@ -759,5 +759,16 @@ D:
 - static if / is
 - mixin("...")
 - x(a) a.x()
-- 
+
+RUBY :
+
+- blocks, procs, lambda and yield
+- Infinity / NaN
+- Symbols
+- Range (inclusive and exclusive)
+- freeze, taint & $SAFE
+- flip flop
+- iterators
+- Introspection
+
 
