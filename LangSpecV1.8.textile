@@ -771,4 +771,8 @@ RUBY :
 - iterators
 - Introspection
 
+Nim :
+
+- custom array index
+- array bound check - compile time and run time
 
