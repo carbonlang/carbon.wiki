@@ -775,4 +775,13 @@ Nim :
 
 - custom array index X
 - array bound check - compile time and run time X
-
+- let / const
+- forward declaration - function / variables
+- type conversion int32()
+- functions() that raise overflow and outofrange exception
+- reference & pointer
+- new
+- generics
+- templates
+- metatype
+- macro
