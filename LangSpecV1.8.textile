@@ -781,7 +781,7 @@ Nim :
 - functions() that raise overflow and outofrange exception V
 - reference & pointer X
 - new V
-- generics
-- templates
-- metatype
-- macro
+- generics V
+- templates X
+- metatype X
+- macro X
