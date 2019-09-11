@@ -786,6 +786,12 @@ Nim :
 - metatype X
 - macro X
 
+Rust
+
+Go
+
+Swift
+
 FINAL :
 
 - Ruby Infinity / NaN - library
