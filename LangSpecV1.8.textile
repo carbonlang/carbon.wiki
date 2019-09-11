@@ -762,13 +762,13 @@ D:
 
 RUBY :
 
-- blocks, procs, lambda and yield / next
+- blocks, procs, lambda and yield / next ?
+- Iterators ?
 - Infinity / NaN - library V
-- Symbols
-- Range (inclusive and exclusive) .. / ... implement <=> & succ
+- Symbols X
+- Range (inclusive and exclusive) .. / ... implement <=> & succ V
 - freeze, taint & $SAFE
 - flip flop X
-- Iterators
 - Introspection V
 
 Nim :
