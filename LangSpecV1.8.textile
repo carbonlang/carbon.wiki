@@ -748,12 +748,12 @@ D:
 - scope guard (exit | success | failure) X
 - bitops (signed and unsigned) V
 - string - str|char wstr|wchar dstr|dchar ?
-- CTFE - Compile Time Function Evaluation - x(a) a.x() V
-- UFCS - Uniform Function Call Syntax V
+- CTFE - Compile Time Function Evaluation V
+- UFCS - Uniform Function Call Syntax - x(a) a.x() V
 - opDispatch X
 - Attributes V
 - pure functions - same input, same output and no changing any global variable X
-- range V
+- range ?
 - compile time string evaluation X
 - assert, in, out, struct -> invariant X
 - traits - compile time internal information V
@@ -762,12 +762,12 @@ D:
 
 RUBY :
 
-- blocks, procs, lambda and yield / next ?
+- blocks, procs, lambda and yield / next ? ?
 - Iterators ?
 - Infinity / NaN - library V
 - Symbols X
-- Range (inclusive and exclusive) .. / ... implement <=> & succ V
-- freeze, taint & $SAFE
+- Range (inclusive and exclusive) .. / ... implement <=> & succ ?
+- freeze, taint & $SAFE ?
 - flip flop X
 - Introspection V
 
@@ -785,3 +785,18 @@ Nim :
 - templates X
 - metatype X
 - macro X
+
+FINAL :
+
+- Ruby Infinity / NaN - library
+- Ruby introspection / D traits
+- D bitops (signed and unsigned)
+- D Attributes
+- D CTFE - Compile Time Function Evaluation
+- Nim forward declaration - function / variables
+- Nim type conversion int32() -> use type functions : 5.to_float()
+- Nim UFCS Uniform Function Call Syntax - x(a) => a.x()
+- Nim functions() that raise overflow and outofrange exception
+- Nim new
+- Nim generics
+- Nim macro
