@@ -775,12 +775,12 @@ Nim :
 
 - custom array index X
 - array bound check - compile time and run time X
-- let / const
-- forward declaration - function / variables
-- type conversion int32()
-- functions() that raise overflow and outofrange exception
-- reference & pointer
-- new
+- let / const X
+- forward declaration - function / variables V
+- type conversion int32() -> use type functions : 5.to_float() V
+- functions() that raise overflow and outofrange exception V
+- reference & pointer X
+- new V
 - generics
 - templates
 - metatype
