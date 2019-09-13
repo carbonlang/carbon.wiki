@@ -745,17 +745,17 @@ PENDING :
 
 D:
 
-- scope guard (exit | success | failure) X
-- bitops (signed and unsigned) V
+-- scope guard (exit | success | failure) X-
+-- bitops (signed and unsigned) V-
 - string - str|char wstr|wchar dstr|dchar ?
 - CTFE - Compile Time Function Evaluation V
-- UFCS - Uniform Function Call Syntax - x(a) a.x() V
-- opDispatch X
+-- UFCS - Uniform Function Call Syntax - x(a) a.x() V-
+-- opDispatch X-
 - Attributes V
-- pure functions - same input, same output and no changing any global variable X
+-- pure functions - same input, same output and no changing any global variable X-
 - range ?
-- compile time string evaluation X
-- assert, in, out, struct -> invariant X
+-- compile time string evaluation X-
+-- assert, in, out, struct -> invariant X-
 - traits - compile time internal information V
 - static if / is ?
 - mixin("...") ?
