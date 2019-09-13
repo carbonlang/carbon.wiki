@@ -770,6 +770,7 @@ RUBY :
 - freeze, taint & $SAFE ?
 - flip flop X
 - Introspection V
+- Symbols / compile time strings ?
 
 Nim :
 
