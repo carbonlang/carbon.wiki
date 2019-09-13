@@ -342,7 +342,7 @@ h3. Operators (ok)
 
 Arithmetic operators : <notextile>+</notextile>, <notextile>-</notextile>, *, /, %
 Bitwise operators : & (AND), | (OR), ^ (XOR), &^ (AND-NOT), ~ (BITWISE NEGATION)
-Shift operators : << , >>
+Shift operators : << , >> (signed, preserve sign bit), <<<, >>> (unsigned)
 String concatenation : a <notextile>+</notextile> b, a <notextile>+=</notextile> b
 Comparison operators : ==, !=, <, >, <=, >=
 Logical operators : && (AND), || (OR), ! (NOT)
