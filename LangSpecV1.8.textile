@@ -795,15 +795,15 @@ Swift
 
 FINAL :
 
-- Ruby Infinity / NaN - library
+- V Ruby Infinity / NaN - library
 - Ruby introspection / D traits
-- D bitops (signed and unsigned)
+- V D bitops (signed and unsigned)
 - D Attributes
-- D CTFE - Compile Time Function Evaluation
+- V D CTFE - Compile Time Function Evaluation
 - Nim forward declaration - function / variables
-- Nim type conversion int32() -> use type functions : 5.to_float()
-- Nim UFCS Uniform Function Call Syntax - x(a) => a.x()
-- Nim functions() that raise overflow and outofrange exception
-- Nim new
-- Nim generics
+- V Nim type conversion int32() -> use type functions : 5.to_float()
+- V Nim UFCS Uniform Function Call Syntax - x(a) => a.x()
+- V Nim functions() that raise overflow and outofrange exception
+- V Nim new
+- V Nim generics
 - Nim macro
