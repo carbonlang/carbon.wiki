@@ -810,3 +810,4 @@ FINAL :
 - Reflection / Ruby introspection / D traits
 - Traits - get internal compiler information
 - Pragma directive
+- C# reflection (view metadata + dynamically load code + late binding)
