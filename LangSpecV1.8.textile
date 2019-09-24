@@ -806,8 +806,9 @@ FINAL :
 - Nim macro
 - Nim forward declaration - function / variables
 
-- V Annotations [DebugInfo(level = 3, color = "Red"|"Green"), Obsolete]
-- Pragma directive
-- V C# reflection (view metadata + dynamically load code + late binding) / Ruby introspection - "reflect" Module
+- V Annotations -> [DebugInfo(level = 3, color = "Red"|"Green"), Obsolete]
+- V Pragma directive -> Pre-processor
+- V C# reflection (view metadata + dynamically load code + late binding) / Ruby introspection -> "reflect" Module
 - D traits (compile time) - internal compiler information at compile time
 - Generics
+- Type functions
