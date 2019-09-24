@@ -756,3 +756,4 @@ PENDING :
 - type methods + method chaining
 - function as first class object
 - D – auto, global, slice, scope, fat pointer, templates, delegate, is, variadic functions, etc
+- packages, modules - golang
