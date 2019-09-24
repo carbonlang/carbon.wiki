@@ -803,12 +803,12 @@ FINAL :
 - V Nim functions() that raise overflow and outofrange exception
 - V Nim new
 - V Nim generics
-- Nim macro
-- Nim forward declaration - function / variables
-
 - V Annotations -> [DebugInfo(level = 3, color = "Red"|"Green"), Obsolete]
 - V Pragma directive -> Pre-processor
 - V C# reflection (view metadata + dynamically load code + late binding) / Ruby introspection -> "reflect" Module
+
+- Nim macro
+- Nim forward declaration - function / variables
 - D traits (compile time) - internal compiler information at compile time
 - Generics
 - Type functions
