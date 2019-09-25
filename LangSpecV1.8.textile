@@ -811,4 +811,4 @@ FINAL :
 - Nim forward declaration - function / variables
 - D traits (compile time) - internal compiler information at compile time
 - Generics
-- Type functions
+- Type functions Vs UFCS
