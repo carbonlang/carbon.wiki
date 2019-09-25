@@ -607,13 +607,13 @@ extend struct Person
 
 ```
 
-h3. Type methods (ok)
+h3. Type functions (ok)
 
 ```
 extend int
     def up() -> ()
-        this // pointer to the object
-        *this // value of the object
+        self // alias for dereference to pointer to the object -> internally *obj_ptr -> pass by reference
+             // if literal is given then it copies the literal value -> pass by value
 ```
 - Can be basic or user defined type, struct, union, array ???
 
