@@ -756,7 +756,7 @@ PENDING :
 - V Global variables - not permitted
 - V Access function from global scope -> .main()
 
-- Method chaining
+- Function chaining -> if only one return value then can chain functions x = a() => a().b()
 - Nim macro
 - Nim forward declaration - function / variables
 - D traits (compile time) - internal compiler information at compile time
