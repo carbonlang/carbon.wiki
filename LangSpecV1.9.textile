@@ -600,10 +600,14 @@ h3. Type functions (ok)
 
 ```
 extend int
-    def up() -> ()
+    def sqrt() -> ()
         self // alias for dereference to pointer to the object -> pass by reference
              // if literal is given then it copies the literal value -> pass by value
              // self => *object_ptr
+             // return value can be used to chain functions
+    def up!() -> ()
+        self = 100 // ! in the end of the function name warns the programmer
+                   // that function modifies the original data
 ```
 - Can be basic or user defined type, struct, union, array ???
 
@@ -737,19 +741,19 @@ PENDING :
 - V D bitops (signed and unsigned)
 - V D CTFE - Compile Time Function Evaluation
 - V Nim type conversion int32() -> use type functions : 5.to_float()
-- V Nim UFCS Uniform Function Call Syntax - x(a) => a.x()
-- V Nim functions() that raise overflow and outofrange exception
+- X Nim UFCS Uniform Function Call Syntax - x(a) => a.x() -> confusing
+- V Nim functions() that raise overflow and out of range exception
 - V Nim new
 - V Nim generics
 - V Annotations -> [DebugInfo(level = 3, color = "Red"|"Green"), Obsolete]
 - V Pragma directive -> Pre-processor
 - V C# reflection (view metadata + dynamically load code + late binding) / Ruby introspection -> "reflect" Module
+- V Type functions
 
 - Nim macro
 - Nim forward declaration - function / variables
 - D traits (compile time) - internal compiler information at compile time
 - Generics
-- Type functions
 - Global
 - Access function from global scope
 - Access modifiers
