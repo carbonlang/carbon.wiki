@@ -750,6 +750,7 @@ PENDING :
 - V C# reflection (view metadata + dynamically load code + late binding) / Ruby introspection -> "reflect" Module
 - V Type functions
 
+- Method chaining
 - Nim macro
 - Nim forward declaration - function / variables
 - D traits (compile time) - internal compiler information at compile time
@@ -758,7 +759,6 @@ PENDING :
 - Access function from global scope
 - Access modifiers
 - String
-- type methods + method chaining
 - function as first class object
 - D – auto, global, slice, scope, fat pointer, templates, delegate, is, variadic functions, etc
 - packages, modules - golang
