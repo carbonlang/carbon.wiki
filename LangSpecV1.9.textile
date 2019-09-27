@@ -753,14 +753,14 @@ PENDING :
 - V Pragma directive -> Pre-processor
 - V C# reflection (view metadata + dynamically load code + late binding) / Ruby introspection -> "reflect" Module
 - V Type functions
+- V Global variables - not permitted
+- V Access function from global scope -> .main()
 
 - Method chaining
 - Nim macro
 - Nim forward declaration - function / variables
 - D traits (compile time) - internal compiler information at compile time
 - Generics
-- Global
-- Access function from global scope
 - Access modifiers
 - String
 - function as first class object
