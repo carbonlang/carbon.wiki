@@ -760,7 +760,7 @@ PENDING :
 - Nim macro
 - Nim forward declaration - function / variables
 - D traits (compile time) - internal compiler information at compile time
-- Generics
+- Generics - space between operators is must
 - Access modifiers
 - String
 - function as first class object
