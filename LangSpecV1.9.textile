@@ -183,20 +183,20 @@ Person p2 = (
 // Enum with associated values
 
 type enum Result<T, E>
-    ok(T)
-    err(E)
+    T ok
+    E err
 
 Result<int, string> r1
 Result<(int, float), string> r2  // tuple
 
-r1 = Result.ok(0)
-r2 = Result.ok((0, 3.14))
+r1.ok = 0
+r2.err = (0, 3.14)
 
 // can access only through match statements
 
 match r1
-    case .ok(int r) : ...
-    case .err(string s) : ...
+    case .ok : r = .ok
+    case .err : s = .err
 
 match calc()
     case .ok(int r) : ...
