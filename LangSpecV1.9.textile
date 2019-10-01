@@ -149,7 +149,7 @@ const ptr : const int x
 const ptr : const int x
 ```
 
-h3. Composite datatypes - Array, Struct, Enum, Union (ok)
+h3. Composite datatypes - Array, Struct, Enum, Union, Option (ok)
 
 ```
 int[num] arr // Arrays
@@ -180,9 +180,9 @@ Person p2 = (
     ...
 )
 
-// Enum with associated values
+// Option with associated values
 
-type enum Result<T, E>
+type option Result<T, E>
     T ok
     E err
 
@@ -195,8 +195,8 @@ r2.err = (0, 3.14)
 // can access only through match statements
 
 match r1
-    case .ok : r = .ok
-    case .err : s = .err
+    .ok : r = .ok
+    .err : s = .err
 
 match calc()
     case .ok(int r) : ...
