@@ -206,6 +206,7 @@ match r2
     case .ok((int x, float y)) : ... // tuple
     case .err(string s) : ...
 ```
+There is a special option with "None" value
 
 h3. Structures and pointers (ok)
 
