@@ -156,11 +156,11 @@ int[num] arr // Arrays
 
 // When passed by value copy the values and access using "." and
 // when pass as pointer use ~> operator
-type struct Person
+struct Person
     age int
     ...
 
-type enum Weekdays
+enum Weekdays
     SUNDAY = 1,
     MONDAY,
     ...
@@ -182,7 +182,7 @@ Person p2 = (
 
 // Option with associated values
 
-type option Result<T, E>
+option Result<T, E>
     T ok
     E err
 
@@ -206,7 +206,7 @@ match r2
     case .ok((int x, float y)) : ... // tuple
     case .err(string s) : ...
 
-type option Result<T, E>
+option Result<T, E>
     ....
     int __selector // explicit size of selector
 
@@ -772,3 +772,4 @@ PENDING :
 - function as first class object
 - D – auto, global, slice, scope, fat pointer, templates, delegate, is, variadic functions, etc
 - packages, modules - golang
+- "type" word for sttucts...
