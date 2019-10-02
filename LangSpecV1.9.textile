@@ -54,9 +54,9 @@ Pointer dereference - *
 
 ```
 ptr : int a
-ptr : int a[num] // array of pointers to int
+ptr[num] : int a // array of pointers to int or array of integer pointers
 ptr : int[num] a // pointer to an array of int where num is the size of the array of int
-ptr : int[num1] a[num2] // array of pointers to array of int
+ptr[num2] : int[num1] a // array of pointers to array of int
 ptr z // generic pointer
 ptr : (int) -> (int) f2 = @f1 // function pointer
 (*f2)() // call a function using function pointer
