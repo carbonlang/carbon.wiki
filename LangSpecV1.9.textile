@@ -744,10 +744,9 @@ __ LINE __, __ FILE __, __ DATE __, __ TIME __
 
 h3. Pending
 
-- traits
-- infinity / nan library
-- runtime reflection
-- space between all operators
+- traits -> library
+- infinity / nan library -> library
+- runtime reflection -> library
 - pre-processor and macros
 
 
