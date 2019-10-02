@@ -720,8 +720,6 @@ h3. Pointers
 - Check for free() against malloc(), etc on all paths
 - No return allowed of pointers to local variables on stack that are destroyed on return
 
-h3.
-
 h3. Pre-processor & macros (todo)
 
 #define - Substitutes a preprocessor macro.
@@ -752,8 +750,9 @@ h3. Pending
 - space between all operators
 - pre-processor and macros
 
+
 ***
-***
+
 
 USEFUL FEATURES :
 
