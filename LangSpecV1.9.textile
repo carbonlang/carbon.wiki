@@ -761,15 +761,15 @@ PENDING :
 - V Type functions
 - V Global variables - not permitted
 - V Access function from global scope -> .main()
+- X Function chaining -> if return value matches parameters then can chain functions
+  x = a() => a().b() => a() \n .b()
+- V D traits (compile time) - internal compiler information at compile time
+- V Generics - space between operators is must
+- V packages, modules - golang -> modules have everything like versioning, makefiles, etc
+- V "type" word for structs, enum, union, option
 
-- Function chaining -> if return value matches parameters then can chain functions x = a() => a().b() => a() \n .b()
 - Nim macro
 - Nim forward declaration - function / variables
-- D traits (compile time) - internal compiler information at compile time
-- Generics - space between operators is must
 - Access modifiers
-- String
 - function as first class object
 - D – auto, global, slice, scope, fat pointer, templates, delegate, is, variadic functions, etc
-- packages, modules - golang
-- "type" word for structs...
