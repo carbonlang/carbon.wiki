@@ -205,6 +205,11 @@ match calc()
 match r2
     case .ok((int x, float y)) : ... // tuple
     case .err(string s) : ...
+
+type option Result<T, E>
+    ....
+    int __selector // explicit size of selector
+
 ```
 There is a special option with "None" value
 
@@ -495,9 +500,9 @@ h3. Comments (ok)
 h3. Attributes (ok)
 
 ```
-#[Attribute-Name1(param1, param2 = value2, ...), Attribute-Name2(param1)]
+[Attribute-Name1(param1, param2 = value2, ...), Attribute-Name2(param1)]
 
-#[repr(unit8)]
+[repr(unit8)]
 enum Color
     Red
     Green
