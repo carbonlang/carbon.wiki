@@ -595,7 +595,7 @@ type struct Person
         this // pointer to the object
         *this // value of the object
 
-extend struct Person
+extend Person
     def sleep(....) -> (....) // struct function defined outside of the struct
         self // alias for dereference to pointer to the object -> pass by reference
              // if literal is given then it copies the literal value -> pass by value
