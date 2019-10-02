@@ -544,27 +544,6 @@ h3. Storage class
 - register - hint to allot hardware register for that variable.
 - static - variable that saves its state even after function exits. zero initialized.
 
-h3. Pre-processor (todo)
-
-#define - Substitutes a preprocessor macro.
-#undef - Undefines a preprocessor macro.
-#ifdef - Returns true if this macro is defined.
-#ifndef - Returns true if this macro is not defined.
-#if - Tests if a compile time condition is true.
-#else - The alternative for #if.
-#elseif - #else and #if in one statement.
-#end - Ends preprocessor conditional.
-#error - Prints error message on stderr.
-#pragma - Issues special commands to the compiler, using a standardized method.
-
-Stringize (#) Operator - converts a macro parameter into a string constant surrounded by quotes.
-#define message_for(a, b) printf(#a " and " #b " : are friends!\n") => Someone and None : are friends!
-
-Token Pasting (##) Operator - It permits two separate tokens in the macro definition to be joined into a single token.
-#define sayhello(n) printf ("times " #n " = %d", greet##n) -> printf ("times 50 = %d", greet50);
-
-__ LINE __, __ FILE __, __ DATE __, __ TIME __
-
 h3. Function overloading (ok)
 
 - Permitted
@@ -727,7 +706,7 @@ type struct nullable<T>
 
 h3. Memory safety
 
-h4. Copy semantics
+h3. Copy semantics
 
 Basic data type = copy data
 Tuple = copy data
@@ -736,16 +715,47 @@ Array = copy allowed only if size and data type is same and known at compile tim
 Function = create a pointer to the function and then copy the address, otherwise not allowed
 Struct | Union | Enum = copy data
 
-h4. Pointers
+h3. Pointers
 
 - Check for free() against malloc(), etc on all paths
 - No return allowed of pointers to local variables on stack that are destroyed on return
 
+h3.
+
+h3. Pre-processor & macros (todo)
+
+#define - Substitutes a preprocessor macro.
+#undef - Undefines a preprocessor macro.
+#ifdef - Returns true if this macro is defined.
+#ifndef - Returns true if this macro is not defined.
+#if - Tests if a compile time condition is true.
+#else - The alternative for #if.
+#elseif - #else and #if in one statement.
+#end - Ends preprocessor conditional.
+#error - Prints error message on stderr.
+#pragma - Issues special commands to the compiler, using a standardized method.
+#macro - advance macros
+
+Stringize (#) Operator - converts a macro parameter into a string constant surrounded by quotes.
+#define message_for(a, b) printf(#a " and " #b " : are friends!\n") => Someone and None : are friends!
+
+Token Pasting (##) Operator - It permits two separate tokens in the macro definition to be joined into a single token.
+#define sayhello(n) printf ("times " #n " = %d", greet##n) -> printf ("times 50 = %d", greet50);
+
+__ LINE __, __ FILE __, __ DATE __, __ TIME __
+
+h3. Pending
+
+- traits
+- infinity / nan library
+- runtime reflection
+- space between all operators
+- pre-processor and macros
 
 ***
+***
 
-
-PENDING :
+USEFUL FEATURES :
 
 - V Ruby Infinity / NaN - library
 - V D bitops (signed and unsigned)
