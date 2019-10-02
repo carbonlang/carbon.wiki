@@ -156,11 +156,11 @@ int[num] arr // Arrays
 
 // When passed by value copy the values and access using "." and
 // when pass as pointer use ~> operator
-struct Person
+type struct Person
     age int
     ...
 
-enum Weekdays
+type enum Weekdays
     SUNDAY = 1,
     MONDAY,
     ...
@@ -182,7 +182,7 @@ Person p2 = (
 
 // Option with associated values
 
-option Result<T, E>
+type option Result<T, E>
     T ok
     E err
 
@@ -206,7 +206,7 @@ match r2
     case .ok((int x, float y)) : ... // tuple
     case .err(string s) : ...
 
-option Result<T, E>
+type option Result<T, E>
     ....
     int __selector // explicit size of selector
 
@@ -503,7 +503,7 @@ h3. Attributes (ok)
 [Attribute-Name1(param1, param2 = value2, ...), Attribute-Name2(param1)]
 
 [repr(unit8)]
-enum Color
+type enum Color
     Red
     Green
     Blue
@@ -575,7 +575,7 @@ h3. Operator overloading (ok)
 ```
 def +(int a, int b) -> (....)       // both parameters by value
 def -(int a, ptr : int b) -> (....) // second parameter by reference
-def +(struct Person p, ptr : int q) -> (...)
+def +(Person p, ptr : int q) -> (...)
 ```
 
 - Arguments can be pass by value or reference
@@ -694,7 +694,7 @@ calc<int, string>(10, "Hello")
 Generic types
 
 ```
-struct Stack<T>
+type struct Stack<T>
     T top
     ptr : T next
 ```
@@ -720,7 +720,7 @@ b.has_value()
 b.value()
 
 // internal representation
-struct nullable<T>
+type struct nullable<T>
     private bool hasValue
     internal T value
 ```
