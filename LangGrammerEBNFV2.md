@@ -1,284 +1,274 @@
-h3. Reserved Words
+# CARBON PROGRAMMING LANGUAGE
 
-module
-char
-bool
-int
-uint
-int8
-int16
-int32
-int64
-uint8
-uint16
-uint32
-uint64
-float32
-float64
-float128
-ptr
-generic
-new
-calloc
-alloc
-free
-def
-const
-struct
-enum
-union
-type
-if
-else
-switch
-case
-default
-for
-foreach
-in
-while
-do
-return
-break
-continue
-defer
-require
-string
-asm
-public
-private
-protect
-volatile
-restrict
-atomic
-extern
-auto
-register
-static
-true
-false
+SourceFile = { ImportDecl } { ModuleDecl | Declaration | FunctionDecl } .
+
+# Digits
+
+DecimalDigit = "0" ... "9" .
+BinaryDigit  = "0" | "1" .
+OctalDigit   = "0" ... "7" .
+HexDigit     = "0" ... "9" | "A" ... "F" | "a" ... "f" .
+
+# Letters
+
+Letter = { "A" ... "Z" | "a" ... "z" | "_" } .
+LittleUValue = "\u" HexDigit HexDigit HexDigit HexDigit .
+BigUValue    = "\U" HexDigit HexDigit HexDigit HexDigit
+                    HexDigit HexDigit HexDigit HexDigit .
+EscapeChar = "\" ( "a" | "b" | "f" | "n" | "r" | "t" | "v" | '\' | "'" | '"' ) .
+PrintableASCIIChar = \* Any printable ASCII character *\
+
+# Identifiers
+
+Identifier     = Letter { Letter | DecimalDigit } .
+IdentifierList = Identifier { "," Identifier } .
+QualifiedIdent = ModuleName "." Identifier .
+
+# Integer literals
+
+IntLit     = DecimalLit | BinaryLit | OctalLit | HexLit .
+DecimalLit = [ "10x" ] DecimalDigit { DecimalDigit } .
+BinaryLit  = "2x" BinaryDigit { BinaryDigit } .
+OctalLit   = "8x" OctalDigit { OctalDigit } .
+HexLit     = "16x" HexDigit { HexDigit } .
+
+# Floating-point literals
+
+FloatLit = Decimals "." [ Decimals ] [ Exponent ] |
+           Decimals Exponent |
+           "." Decimals [ Exponent ] .
+Decimals = DecimalDigit { DecimalDigit } .
+Exponent = ( "e" | "E" ) [ "+" | "-" ] Decimals .
+
+# Imaginary literals
+
+ImaginaryLit = ( Decimals | FloatLit ) "i" .
+
+# Char literals
+
+CharLit = "'" ( PrintableASCIIChar | EscapeChar ) "'" | "0" ... "255" .
+
+# String literals ??
+
+StringLit                = RawStringLit | InterpretedStringLit |
+                           RawHeredocStrLit | InterpretedHeredocStrLit .
+RawStringLit             = "r'" { LittleUValue | BigUValue | PrintableASCIIChar | EscapeChar } "'" .
+InterpretedStringLit     = '"' { LittleUValue | BigUValue | PrintableASCIIChar | EscapeChar } '"' .
+RawHeredocStrLit         = "r'''" { LittleUValue | BigUValue | PrintableASCIIChar | EscapeChar } "'''" .
+InterpretedHeredocStrLit = '"""' { LittleUValue | BigUValue | PrintableASCIIChar | EscapeChar } '"""' .
+FormatSpecifier          = 
+
+# Declaration
+
+Declaration = TypeDecl | TypeDefn | FunctionDefn .
+
+# TYPES
+
+Type          = [ StorageClass ] [ TypeQualifier ] TypeName .
+StorageClass  = "register" | "static" .
+TypeQualifier = "const" | "volatile" | "restrict" | "atomic" | "const" "restrict" .
+TypeName      = BoolType | CharType | NumericType | PointerType |
+                ArrayType | StructType | UnionType | EnumType | TuppleType | FunctionType .
+
+# Boolean types
+
+BoolType = "bool" .
+
+# Char type
+
+CharType = "char" .
+
+# Numeric types
+
+NumericType = "byte" | "int" | "int8" | "int16" | "int32" | "int64" |
+              "uint" | "uint8" | "uint16" | "uint32" | "uint64" |
+              "float32" | "float64" | "float128" .
+
+# Pointer types
+
+PointerType = "ptr" : BaseType .
+BaseType    = Type .
+
+# Array types
+
+ArrayType   = ElementType "[" ArrayLength "]" .
+ElementType = Type .
+ArrayLength = Expression .
+/* pending array of pointers */
+
+# Struct types
+
+StructType = Identifier .
+
+# Union types
+
+UnionType = Identifier .
+
+# Enumeration types
+
+enumType  = Identifier .
+
+# Tupple types
+
+TuppleType = "(" FieldDecl ")" .
+FieldDecl  = Type [ Identifier ] { "," Type [ Identifier ] } .
+
+# Function types
+
+FunctionType      = FuncSignature .
+FuncSignature     = FuncParameterList [ "->" FuncResultList ] .
+FuncParameterList = "(" Type [ Identifier ] { "," Type [ Identifier ] } ")" .
+FuncResultList    = "(" Type [ Identifier ] { "," Type [ Identifier ] } ")" .
+
+# TYPE DECLARATION
+
+TypeDecl = StructDecl | UnionDecl | EnumDecl .
+
+# Struct types
+
+StructDecl = "struct" FieldDecl .
+FieldDecl  = "{" "}" | Type IdentifierList .
+
+# Union types
+
+UnionDecl = "union" FieldDecl .
+FieldDecl = "{" "}" | Type IdentifierList .
+
+# Enumeration types
+
+EnumDecl  = "enum" FieldDecl .
+FieldDecl = "{" "}" | { Identifier [ TuppleType ] } .
+
+# Type definition
+
+TypeDefn = Type IdentifierList | TypeDecl IdentifierList
+
+# Function definition
+
+FunctionDefn = "def" FunctionName FunctionSignature FunctionBody .
+FunctionName = Identifier .
+FunctionBody = Block .
+
+# Operators ?? = / ++ / --
+
+expression = unary_expr | expression binary_op expression .
+unary_expr = primary_expr | unary_op unary_expr .
+
+binary_op  = arith_op | rel_op | shift_op | logical_op | bit_op .
+arith_op   = "+" | "-" | "*" | "/" | "%" .
+rel_op     = "==" | "!=" | "<" | "<=" | ">" | ">=" .
+shift_op   = ">>" | "<<" .
+logical_op = "||" | "&&" .
+bit_op     = "&" | "|" | "^" | "&^" .
+unary_op   = "+" | "-" | "!" | "~" | "*" | "@" .
+
+# Statements
+
+Statement =	Declaration | LabelStmt |
+            EmptyStmt | ExpressionStmt | IncDecStmt | Assignment |
+            ReturnStmt | BreakStmt | ContinueStmt | GotoStmt |
+            Block | IfStmt | SwitchStmt | ForStmt |
+            DeferStmt .
+
+# Empty statements
+
+EmptyStmt = .
+
+# Labeled statements
+
+LabelStmt = Label ":" Statement .
+Label     = Identifier .
+
+# Expression statements
+
+ExpressionStmt = Expression .
+
+# IncDec statements
+
+IncDecStmt = Expression ( "++" | "--" ) .
+
+# Assignments
+
+Assignment = ExpressionList AssignOp ExpressionList .
+AssignOp = [ AddOp | MulOp ] "=" .
+
+# If statements
+
+IfStmt = "if" Expression Block [ "else" ( IfStmt | Block ) ] .
+
+# Switch statements
+
+SwitchStmt = "switch" [ Expression ] CaseClause .
+CaseClause = SwitchCase ":" StatementList .
+SwitchCase = "case" ExpressionList | "default" .
+
+# For statements
+
+ForStmt   = "for" ForClause Block .
+ForClause = [ InitStmt ] ";" [ Condition ] ";" [ PostStmt ] .
+InitStmt  = SimpleStmt .
+Condition = Expression .
+PostStmt  = SimpleStmt . <<<<
+
+# While statements
+
+WhileStmt = "while" Condition Block .
+Condition = Expression .
+
+# Do-while statements
+
+DoWhileStmt = "do" Block "while" Condition .
+Condition   = Expression .
+
+# Return statements
+
+ReturnStmt = "return" [ ExpressionList ] .
+
+# Break statements
+
+BreakStmt = "break" [ Label ] .
+
+# Continue statements
+
+ContinueStmt = "continue" [ Label ] .
+
+# Goto statements
+
+GotoStmt = "goto" Label .
+
+# Defer statements
+
+DeferStmt = "defer" Expression .
+
+# Built-in functions
+
+<<<
+
+# Modules declaration
+
+ModuleDecl = "module" ModuleName ModuleBody
+ModuleName = identifier { "::" identifier }
+ModuleBody = Declaration | Function
+
+# Generics
+
+<<<
+
+# Import declarations
+
+ImportDecl = "import" [ ModuleName "from" ] ImportPath [ "as" import ] .
+ImportPath = string_lit .
+
+
+# TODO
+
+Generics
+Attributes
+Access modifiers
+Operator overloading
+Struct ... methods
+Type methods
+Variable arguments
 nil
-goto
-
-h3. Identifier
-
-"_"
-
-h3. Operators
-
-<<
->>
-==
-!=
-<=
->=
-&&
-||
-++
---
-+=
--=
-*=
-/=
-%=
-&=
-|=
-^=
->>=
-<<=
-->
-=
-+
--
-*
-/
-%
-&
-|
-^
-@
-<
->
-?
-(
-)
-[
-]
-{
-}
-,
-;
-:
-.
-~
-
-
-
-h3. Notation
-
-The syntax is specified using Extended Backus-Naur Form (EBNF):
-
-Production  = [ Expression ] ;
-
-Productions are expressions constructed from terms and the following operators, in increasing precedence:
-
-|   alternation
-()  grouping
-[]  option (0 or 1 times)
-{}  repetition (0 to n times)
-
-Lower-case production names are used to identify lexical tokens. Lexical tokens are enclosed in double quotes "".
-
-Non-terminals are in CamelCase.
-
-The form a ... b represents the set of characters from a through b as alternatives.
-
-h3. Letter and Digits
-
-letter        = { unicode_letter | "_" } ;
-decimal_digit = { "0" ... "9" } ;
-binary_digit  = { "0" | "1" } ;
-octal_digit   = { "0" ... "7" } ;
-hex_digit     = { "0" ... "9" | "A" ... "F" | "a" ... "f" } ;
-
-h3. Semicolon ??
-
-Programs may omit most of these semicolons using the following two rules:
-
-1. When the input is broken into tokens, a semicolon is automatically inserted into the token stream immediately after a line's final token if that token is
-- an identifier
-- an integer, floating-point, or string literal
-- one of the keywords break, continue, fallthrough, or return
-- one of the operators and delimiters ++, --, ), ], or }
-
-h3. Tokens
-
-- Identifiers
-- Keywords
-- Operators and delimiters
-- Literals
-
-2. To allow complex statements to occupy a single line, a semicolon may be omitted before a closing ")" or "}".
-
-h3. Identifiers
-
-Identifiers name program entities such as variables and types. An identifier is a sequence of one or more letters, digits and underscore. The first character in an identifier must be a letter.
-
-identifier = letter { letter | decimal_digit | "_" } ;
-
-h3. Reserved Keywords
-
-The following keywords are reserved and may not be used as identifiers.
-
-auto
-ref
-new
-delete
-const
-const_ptr
-func
-defer
-return
-static
-struct
-enum
-type
-if
-else
-switch
-case
-default
-for
-foreach
-while
-do
-break
-continue
-goto
-len
-sizeof
-module
-use
-include
-asm
-assert
-static_assert
-
-h3. Operators and Delimiters
-
-The following character sequences represent operators, delimiters, and other special tokens:
-
-Arithmetic operators : + , -, *, /, %
-Bitwise operators : & (AND), | (OR), ^ (XOR), &^ (AND-NOT)
-Shift operators : << , >>
-String concatenation : a + b, a + = b
-Comparison operators : ==, !=, <, >, <=, >=
-Logical operators : && (AND), || (OR), ^ (NOT)
-Increament / Decrement : i++, i—
-Assignment operators : + =, -=, *=, /=, %=, &=, |=, ^=, >>= <<=, &^=
-Address of : @
-Value pointed to : *
-Pointer declaration : ptr
-Function return values : ->
-Ternary operator : ? :
-If error operator : ? { }
-Range operator : in
-Parameter operator : (, )
-Array access operator : [, ]
-Block operator : {, }
-Multiple parameters and return separator : ,
-End of line : ;
-Structure access : .
-Type conversion : (new-type)value
-Asm register prefix : %
-Data and function attributes : :
-
-h3. Integer literals
-
-int_lit     = decimal_lit | binary_lit | octal_lit | hex_lit ;
-decimal_lit = [ "#10#" ] ( "0" ... "9" ) { decimal_digit } ;
-binary_lit  = "2#" ( "0" | "1" ) { binary_digit } ;
-octal_lit   = "8#" ( "0" ... "7" ) { octal_digit } ;
-hex_lit     = "16#" ( "0" ... "9" | "A" ... "F" | "a" ... "f" ) { hex_digit } ;
-
-h3. Floating point literals
-
-float_lit = decimals "." [ decimals ] [ exponent ]
-            | decimals exponent
-            | "." decimals [ exponent ] ;
-decimals  = decimal_digit { decimal_digit } ;
-exponent  = ( "e" | "E" ) [ "+" | "-" ] decimals ;
-
-h3. String literals
-
-string_lit             = raw_string_lit | interpreted_string_lit ;
-raw_string_lit         = "`" { unicode_char | newline } "`" ;
-interpreted_string_lit = `"` { unicode_value | byte_value } `"` ;
-
-h3. Constants
-
-h3. Variables
-
-h3. Types
-
-Defines new type.
-
-Type = "type" TypeLiteral identifier
-
-h4. Character types
-
-h4. Boolean types
-
-h4. Numeric types
-
-h4. String types
-
-h4. Array types
-
-h4. Struct types
-
-h4. Enumeration types
-
-h4. Pointer types
-
-h4. Function types
+Safe navigation operator
+Nullable types
