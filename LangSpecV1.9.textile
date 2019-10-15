@@ -10,12 +10,6 @@ module global
     const int PI = 3.14
 ```
 
-- Global variables must be preceded by a $ sign
-
-```
-int $counter = 10 // global variable
-```
-
 h3. Basic datatypes (ok)
 
 ```
