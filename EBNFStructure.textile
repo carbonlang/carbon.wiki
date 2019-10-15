@@ -1,22 +1,8 @@
-Boolean types
-Numeric types
-String types
-Array types
-Slice types
-Struct types
-Pointer types
-Function types
-Interface types
-Map types
-Channel types
+Types
 
 Identifiers
 
-Integer literals
-Floating-point literals
-Imaginary literals
-Rune literals
-String literals
+Literals
 
 Identifiers
 
@@ -24,6 +10,7 @@ Operators and punctuation
 
 Constants
 Variables
+
 Blocks
 
 Declarations
@@ -56,15 +43,10 @@ Fallthrough statements
 Defer statements
 
 Operators
-Arithmetic operators
-Comparison operators
-Logical operators
-Address operators
-Receive operator
 
-Conversions
+Type Conversions
+
 Constant expressions
-
 Index expressions
 Slice expressions
 Type assertions
