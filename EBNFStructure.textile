@@ -1,7 +1,5 @@
 Types
 
-Identifiers
-
 Literals
 
 Identifiers
