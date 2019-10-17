@@ -6,7 +6,6 @@ Identifiers
 
 Operators and punctuation
 
-Constants
 Variables
 
 Blocks
