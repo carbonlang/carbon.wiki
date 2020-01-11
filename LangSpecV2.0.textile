@@ -5,9 +5,10 @@ h3. Globals (ok)
 - Only functions and type definitions allowed in global scope
 
 ```
-module global
+module global {
     int counter
     const int PI = 3.14
+}
 ```
 
 h3. Basic datatypes (ok)
@@ -60,8 +61,9 @@ ptr[num2] : int[num1] a // array of pointers to array of int
 ptr z // generic pointer
 ptr : (int) -> (int) f2 = @f1 // function pointer
 (*f2)() // call a function using function pointer
-def f3(ptr : int[num] a) -> () // pass pointer to array of integers since cannot pass arrays by value
+def f3(ptr : int[num] a) -> () { // pass pointer to array of integers since cannot pass arrays by value
     (*a)[4] // access the array
+}
 def f4(ptr : () -> () f) -> () // pass pointer to function since cannot pass functions by value
 ```
 
@@ -90,8 +92,9 @@ h3. New/Alloc/Calloc/Free (ok)
 ```
 ptr : int c1
 c1 = new(int) // allocation by data type, zero out the memory
-if c1 == null
+if c1 == null {
     // error handling
+}
 free(c1)
 
 // allocate by size in bytes, returns generic pointer address
@@ -156,14 +159,16 @@ int[num] arr // Arrays
 
 // When passed by value copy the values and access using "." and
 // when pass as pointer use ~> operator
-type struct Person
+type struct Person {
     age int
     ...
+}
 
-type enum Weekdays
+type enum Weekdays {
     SUNDAY = 1,
     MONDAY,
     ...
+}
 
 Weekdays iso_week = Weekdays.SUNDAY
 
@@ -171,8 +176,9 @@ iso_week = Weekdays.SUNDAY
 
 int x = (int)Weekdays.SUNDAY // explicit convert to int or respective type
 
-switch iso_week
+switch iso_week {
     case weekdays.SUNDAY : ... // all cases MUST be listed
+}
 
 Person p1 = (age: 34, gender: "M") // declare variable with initial values
 Person p2 = (
@@ -182,9 +188,10 @@ Person p2 = (
 
 // Option with associated values
 
-type option Result<T, E>
+type option Result<T, E> {
     T ok
     E err
+}
 
 Result<int, string> r1
 Result<(int, float), string> r2  // tuple
@@ -194,22 +201,25 @@ r2.err = (0, 3.14)
 
 // can access only through match statements
 
-match r1
+match r1 {
     .ok : r = .ok
     .err : s = .err
+}
 
-match calc()
+match calc() {
     case .ok(int r) : ...
     case .err(string s) : ...
+}
 
-match r2
+match r2 {
     case .ok((int x, float y)) : ... // tuple
     case .err(string s) : ...
+}
 
-type option Result<T, E>
+type option Result<T, E> {
     ....
     int __selector // explicit size of selector
-
+}
 ```
 There is a special option with "None" value
 
@@ -248,15 +258,16 @@ _ = f() // blank, ignore
 h3. If statements (ok)
 
 ```
-if __
+if __ {
     ...
-
-if __
+}
+if __ {
     ...
-else if __
+} else if __ {
     ...
-else
+} else {
     ...
+}
 ```
 
 h3. Ternary operator (ok)
@@ -268,40 +279,43 @@ If condition is true, first expression is evaluated and becomes the result, if f
 h3. Switch statements (ok)
 
 ```
-switch __
+switch __ {
     case 1, 2, 3 :
     case i < 10 :
     default :
-
-switch // true
+}
+switch { // true
     ...
+}
 ```
 
 h3. For loop (ok)
 
 ```
-for
+for {
     ...
+}
+for (a < b) {
+    ...
+}
+for (i = 0; i < 10; i++) {
+    ...
+}
 
-for a < b
+foreach [index], [value] in [collection] { // collection = array, range
     ...
-
-for i = 0; i < 10; i++
-    ...
-
-foreach [index], [value] in [collection] // collection = array, range
-    ...
+}
 ```
 
 h3. While and Do - While Loops (ok)
 
 ```
-while [condition]
+while [condition] {
     ...
-
-do
+}
+do {
     ...
-while [condition]
+} while [condition]
 ```
 
 h3. Return (ok)
@@ -323,8 +337,9 @@ continue // for fall through in switch statements
 h3. Defer (ok)
 
 ```
-defer
+defer {
     ...
+}
 ```
 
 h3. Label (ok)
