@@ -1,11 +1,11 @@
 h3. Globals (ok)
 
 - Explicit global variables not allowed
-- Use module variables / constants
+- Use namespace variables / constants
 - Only functions and type definitions allowed in global scope
 
 ```
-module global {
+ns global {
     int counter
     const int PI = 3.14
 }
@@ -367,17 +367,17 @@ len()
 size()
 new(), alloc(), calloc(), free()
 
-h3. Modules (ok)
+h3. Namespaces (ok)
 
 ```
-module m2
+ns m2
     ...
 
-module m3 // nested module
-    module c3
+ns m3 // nested module
+    ns c3
         ...
 
-module linux.fs.ext4 // nested module
+ns linux.fs.ext4 // nested namespace
     ...
 
 use m1.x1 // introduce a name in current declaration thus avoid need to qualify.
@@ -385,18 +385,18 @@ use m1.x1 // introduce a name in current declaration thus avoid need to qualify.
 
 .main() // acccess function from global scope
 
-module m2 = m1.x1.c1 // rename a module, scope rules apply
+ns m2 = m1.x1.c1 // rename a namespace, scope rules apply
 ```
 
 - Executable program has one main() function in global scope where the execution begins
 - Library files do not have main() function
-- Module declaration comes after the import declarations in the file
-- Child modules have direct access to declarations in the parent module
-- Parent module can access declarations in child module using child.declaration
-- Use fully qualified name if want to access other modules
+- Namespace declaration comes after the import declarations in the file
+- Child namespace have direct access to declarations in the parent namespace
+- Parent namespace can access declarations in child namespace using child.declaration
+- Use fully qualified name if want to access other namespaces
 - Incase of any conflict use fully qualified names
-- Modules can have module level variables / constants / type definitions / functions / child modules
-- Global variables and constants not permitted, use a module called "global"
+- Namespace can have namespace level variables / constants / type definitions / functions / child namespaces
+- Global variables and constants not permitted, use a namespace called "global"
 - If you want to access a function in global scope then prepend it with a "."
 
 h3. Imports (Libraries / Source files)
@@ -405,9 +405,9 @@ Import libraries
 
 ```
 import 'app/math' // Import a entire library
-import 'trig' from 'app/math' // Import a specific module or function from a library
-import 'trig' from 'app/math' as calc // Import a specific module or function from a library and rename it
-import 'trig' from 'app/math' as . // Import a specific module or function from a library and insert in local scope
+import 'trig' from 'app/math' // Import a specific namespace or function from a library
+import 'trig' from 'app/math' as calc // Import a specific namespace or function from a library and rename it
+import 'trig' from 'app/math' as . // Import a specific namespace or function from a library and insert in local scope
 ```
 
 Import source files
@@ -421,14 +421,14 @@ import 'f1.crb' // Import as per import path rules
 
 General rules :-
 - There is one main source file per application
-- As per import statements in the source files it will automatically import all modules and source files and there is no need to compile individual files separately and link them
+- As per import statements in the source files it will automatically import all namespaces and source files and there is no need to compile individual files separately and link them
 - If you want to use any function in parent file, then will have to include the parent file also\
 - If file not found compile will fail
-- Module name is independent of file name
+- Namespace name is independent of file name
 - When compiling specify output executable file name as -o parameter
 - Import can be used anywhere within the source file ??
 - Scope rules apply
-- Access the modules using the "."
+- Access the namespaces using the "."
 
 Import path rules :-
 - Relative local path
@@ -533,8 +533,8 @@ h3. Zero values (ok)
 h3. Access modifiers (ok)
 
 - public (default, anyone can access)
-- private (access only within the same module and sub modules)
-- Applicable for function / modules variables / structure definition
+- private (access only within the same namespace and sub namespaces)
+- Applicable for function / namespaces variables / structure definition
 
 ```
 private def...
