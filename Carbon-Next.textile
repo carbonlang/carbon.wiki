@@ -1,0 +1,6 @@
+h3. Next version of carbon
+
+- Tupple
+- Anonymous function, closure, function literal, first class variable
+- Templates
+- Options
