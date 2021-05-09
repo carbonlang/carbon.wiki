@@ -4,4 +4,4 @@ h3. Next version of carbon
 - Anonymous function, closure, function literal, first class variable
 - Templates
 - Options
-- ++ & --
+- Increment and decrement operators (postfix)
