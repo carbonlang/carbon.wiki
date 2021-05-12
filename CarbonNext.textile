@@ -6,3 +6,4 @@ h3. Next version of carbon
 - Options
 - Increment and decrement operators (postfix)
 - Type casting to use () instead of []
+- switch statement : continue -> fallthrough
