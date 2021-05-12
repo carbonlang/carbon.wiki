@@ -5,3 +5,4 @@ h3. Next version of carbon
 - Templates
 - Options
 - Increment and decrement operators (postfix)
+- Type casting to use () instead of []
