@@ -8,4 +8,4 @@ h3. Next version of carbon
 - Type casting to use () instead of []
 - switch statement : continue -> fallthrough
 - Using
-- Change template from <: :> to < >
+- Change template from "<:" ":>" to < >
