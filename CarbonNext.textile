@@ -2,11 +2,10 @@ h3. Next version of carbon
 
 - Tupple
 - Anonymous function, closure, function literal, first class variable
-- Templates
 - Options
 - Increment and decrement operators (postfix)
 - Type casting to use () instead of []
-- switch statement : continue -> fallthrough
-- Using
 - Change template from "<:" ":>" to < >
 - Expression statement
+- switch statement : continue -> fallthrough ?
+- Using ?
