@@ -9,3 +9,4 @@ h3. Next version of carbon
 - switch statement : continue -> fallthrough
 - Using
 - Change template from "<:" ":>" to < >
+- Expression statement
