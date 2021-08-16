@@ -257,7 +257,7 @@ for (i = 0; i < 10; i++) {
     ...
 }
 
-foreach [index], [value] in [collection] { // collection = array, range
+foreach ([index], [value]) in [collection] { // collection = array, range
     ...
 }
 ```
